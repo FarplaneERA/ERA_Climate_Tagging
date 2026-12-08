@@ -1,0 +1,166 @@
+\begin{filecontents*}[overwrite]{uc7_references.bib}
+@book{cockburn2001,
+  author    = {Cockburn, Alistair},
+  title     = {Writing Effective Use Cases},
+  publisher = {Addison-Wesley},
+  address   = {Boston},
+  year      = {2001}
+}
+@misc{ng2025,
+  author       = {Ng, Andrew},
+  title        = {Agentic {AI}},
+  howpublished = {Online course, DeepLearning.AI},
+  year         = {2025}
+}
+\end{filecontents*}
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.6em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{UC-7: Tag emissions, targets and measurement themes}
+\author{Andrew Terhorst\\CSIRO Technology}
+\date{11 November 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Purpose}
+
+This document specifies UC-7, the sub-use case for the emissions, targets and measurement agent in the workflow defined by UC-1, Tag a climate statement by theme. It follows the fully dressed use case form of \citet{cockburn2001}, with two additional sections: the cross-agent dependencies of the agent, and the edge cases already observed. The agent receives the metrics and targets pillar packet and returns every passage in it that addresses one of its seven themes, together with a coverage outcome for each theme. UC-7 is the authoritative specification of the agent. Its skill, the instructions and reference files sent to the model, is derived from it and is revised only after UC-7 has been revised.
+
+UC-7 is deliberately lean. It contains the main success scenario and only those extensions supported by earlier validation work or by distinctions the theme definitions already require. Further extensions will be added from the error analysis of pilot runs, in line with the practice of building a workflow quickly and letting observed errors guide its improvement \citep{ng2025}. Each extension states a decision. Where that decision has not yet been agreed, the extension is marked as proposed.
+
+\section{Use case summary}
+
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}L@{}}
+\toprule
+Use case & UC-7: Tag emissions, targets and measurement themes \\
+Goal in context & The agent identifies every passage in the metrics and targets pillar packet that addresses one of its seven themes, and assigns a coverage outcome to each theme. \\
+Scope & The emissions, targets and measurement agent. \\
+Level & Subfunction, called from step 6 of UC-1. \\
+Primary actor & Harness. \\
+Supporting actor & Azure OpenAI model service. \\
+Trigger & The harness sends the metrics and targets pillar packet to the agent. \\
+\bottomrule
+\end{tabularx}
+
+\section{Stakeholders and interests}
+
+The stakeholders of UC-1 apply here. Two internal stakeholders are added. The review agent, UC-10, needs proposals that are complete and precisely bounded, so that it can judge each one without searching the statement again. The other cross-industry metrics agent, UC-8, receives the same packet, so the two agents must keep to their own themes for coverage outcomes while still tagging passages that concern the other, as Section~\ref{sec:dependencies} describes.
+
+\section{Themes owned}
+
+Table~\ref{tab:themes} lists the seven themes for which the agent must return a coverage outcome. The AASB S2 Climate-related Disclosures references are given to identify the scope of each theme. The agent tags themes, not individual paragraphs.
+
+\begin{table}[ht]
+\centering
+\caption{Themes owned by UC-7}
+\label{tab:themes}
+\begin{tabularx}{\textwidth}{@{}lLl@{}}
+\toprule
+Theme identifier & Scope & AASB S2 references \\
+\midrule
+MT.ghg\_emissions & Absolute gross Scope 1, Scope 2 and Scope 3 greenhouse gas (GHG) emissions in tonnes of carbon dioxide equivalent, split between the consolidated group and other investees, location-based Scope 2 emissions and relevant contractual instruments. & 29(a)(i), (iv)--(v), B30--B31 \\
+MT.ghg\_methodology & How emissions are measured: the measurement approach, inputs, assumptions, emission factors, changes of method and their reasons, and the Scope 3 measurement framework and data characteristics. & 29(a)(ii)--(iii), 29(a)(vi)(1), B19--B29, B32--B36, B38--B57 \\
+MT.financed\_emissions & Additional emissions information for asset management, commercial banking and insurance activities. & 29(a)(vi)(2), B37, B58--AusB63.1 \\
+MT.targets & Each climate-related target: metric, objective, scope, period, base period, milestones, absolute or intensity basis, relationship to the latest international climate agreement, validation, review, monitoring and revisions; and, for each GHG emissions target, the gases covered, the scopes covered, gross or net basis, and whether derived using a sectoral decarbonisation approach. & 33(a)--(h), 34(a)--(d), 36(a)--(d), B68--B69, AusB67.1 \\
+MT.target\_performance & Performance against each target and analysis of trends or changes. & 35 \\
+MT.carbon\_credits & Planned use of carbon credits to offset GHG emissions and achieve a net target, including the verification scheme, credit type and integrity considerations. & 36(e), B70--B71 \\
+MT.other\_metrics & Metrics taken from other sources or developed by the entity, with their definitions, methods, inputs, limitations and assumptions. & D49, D50, D53 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Preconditions}
+
+The harness has assembled the metrics and targets pillar packet under UC-2, keeping the original line numbers. The packet may contain lines from anywhere in the statement, including lines that the pillar agent placed in several pillars and lines that no pillar agent claimed. The theme definitions in Table~\ref{tab:themes}, the permitted evidence roles and the permitted coverage outcomes are fixed for the run.
+
+\section{Guarantees}
+
+The minimal guarantee is that the agent returns either a response in the required output schema or nothing, so that the harness can record the failure under extension *a of UC-1. The agent never returns text from the packet beyond the first and last line of each passage.
+
+The success guarantees define what UC-11 scores. Every proposal cites a start line and an end line that lie within the packet, each with the exact text of that line. Every proposal carries at least one theme identifier and an evidence role. Every one of the seven owned themes has a coverage outcome, with a short note and the identifiers of the proposals that support it. A theme is reported as located only if at least one proposal supports it, and as not located only if no proposal does.
+
+\section{Main success scenario}
+\label{sec:mss}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item The agent reads the packet and the definitions of its seven themes.
+\item For each theme, the agent identifies every passage in the packet that addresses it, including passages in tables, table notes and footnotes, and statements that something is not done or not disclosed.
+\item For each passage, the agent records the start and end lines with the exact text of those two lines, every theme the passage addresses, and its evidence role.
+\item Where a passage also addresses a theme owned by another agent, the agent adds that theme identifier to the proposal.
+\item For each owned theme, the agent assigns a coverage outcome, writes a short note explaining it, and lists the supporting proposals.
+\item The agent records any explicit cross-reference to content outside the statement as a candidate cross-reference.
+\item The agent returns the proposals, the seven coverage outcomes and the candidate cross-references in the required output schema.
+\end{enumerate}
+
+Four rules apply throughout. A passage is the smallest run of consecutive lines that addresses a theme on its own. A table that addresses one theme is one passage, and a table whose parts address different themes is split at those parts. The agent reports only what the statement says and does not infer facts it does not state. The agent does not judge whether the entity complies with AASB S2. A coverage outcome is a finding about what the packet contains, not a compliance conclusion.
+
+\section{Extensions}
+
+Each extension is numbered by the step at which its condition arises.
+
+\begin{description}[leftmargin=1.2cm,labelwidth=1cm,style=sameline]
+\item[2a.] The same figures appear in more than one place, for example in a summary table and again in a detailed table. The agent tags every occurrence as a separate proposal. It does not choose one occurrence over another.
+\item[2b.] Emissions are reported both as an aggregate figure and itemised, for example by scope, by Scope 3 category or by business unit. The agent tags the itemised passage as well as the aggregate one. Earlier validation work found a tendency to report only the aggregate figure, so the agent must search for itemised tables before completing step 5.
+\item[2c.] A statement says that something is not done, for example that the entity has not set a target or does not intend to use carbon credits. The agent tags it as primary evidence for the theme, with the evidence role negative statement. The theme is located.
+\item[2d.] A passage states that a transition relief is used, for example that Scope 3 emissions are not disclosed in the first reporting period. The agent tags it under MT.ghg\_emissions with the evidence role relief or exemption, and also tags the transition reliefs theme owned by UC-9. If Scope 1 and Scope 2 emissions are disclosed, MT.ghg\_emissions is located and the note records the relief. (Proposed.)
+\item[2e.] Scope 1 and Scope 2 emissions are reported only as a combined figure. The agent tags the passage under MT.ghg\_emissions and sets the outcome to partially located, with a note that the scopes are not separated. (Proposed.)
+\item[2f.] A target is stated on a net basis. The agent tags it under MT.targets and MT.carbon\_credits. If an associated gross target is stated, the agent tags that passage too. If none is found, the note on MT.carbon\_credits records its absence.
+\item[2g.] An emissions intensity or another entity-defined metric is reported. The agent tags it under MT.other\_metrics, and also under MT.targets if a target is set for it.
+\item[2h.] Emissions figures for a prior period are restated, or a change of measurement method is described. The agent tags the passage under MT.ghg\_methodology, and also tags the comparatives and restatements theme owned by UC-9.
+\item[5a.] No passage in the packet addresses MT.financed\_emissions, and nothing in the packet indicates that the entity carries out asset management, commercial banking or insurance activities. The agent sets the outcome to not applicable, with a note giving that reason. If the packet shows such activities, the outcome is not located.
+\item[5b.] No passage addresses a theme other than MT.financed\_emissions. Before setting the outcome to not located, the agent searches the packet again, including tables, table notes and footnotes. The note states that the outcome rests on the packet alone, so that the review agent can search the rest of the statement. Earlier validation work found that content reported as not disclosed was sometimes present but hard to find.
+\item[5c.] Relevant material is found, but it does not appear to address the whole theme, for example a target stated without a base period. The agent sets the outcome to partially located and names the missing element in the note.
+\item[6a.] The packet refers the reader to another document for content on an owned theme, for example a separate sustainability report for the Scope 3 methodology. The agent records a candidate cross-reference and sets the outcome to located by cross-reference, unless the packet itself also addresses the theme.
+\end{description}
+
+\section{Cross-agent dependencies}
+\label{sec:dependencies}
+
+The agent owns its seven themes, but its packet regularly contains passages that also concern themes owned by other agents. Under step 4 it tags those themes too, and the review agent reconciles the overlap. Table~\ref{tab:dependencies} lists the dependencies known so far. The dependency on UC-2 runs in the other direction. Emissions and target content often appears outside the section an entity labels metrics and targets, for example in a transition plan within the strategy section. The pillar agent must therefore include such content in the metrics and targets packet, or the theme agent cannot see it. An error of this kind is attributed to the pillar agent in the error analysis.
+
+\begin{table}[ht]
+\centering
+\caption{Cross-agent dependencies of UC-7}
+\label{tab:dependencies}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Agent & Shared subject matter \\
+\midrule
+UC-2 & Emissions and target content outside the metrics and targets section must reach the packet. \\
+UC-3 & Oversight of targets by the board or management. \\
+UC-4 & Transition plans and how targets will be achieved. \\
+UC-8 & Executive remuneration linked to emissions targets, internal carbon prices and capital deployed towards emissions reduction. UC-8 receives the same packet. \\
+UC-9 & Transition reliefs, comparatives and restatements, and measurement uncertainty in emissions estimates. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Known edge cases}
+
+Three cases from the earlier validation of the field extraction pipeline bear on this agent. The tendency to report aggregate rather than itemised figures is covered by extension 2b. The tendency to report content as not disclosed when it was present but hard to find is covered by extension 5b. The case in which several passages each validly answered a question that expected one answer does not arise in this design, because every qualifying passage is tagged, as extension 2a states. A fourth case, in which a classification returned a valid shorthand instead of the official term, is prevented by the output schema, which accepts only the theme identifiers, evidence roles and coverage outcomes defined in configuration.
+
+\section{Open issues}
+
+Four matters remain open. The first is whether the proposed decisions in extensions 2d and 2e are agreed. The second is whether the passage granularity rule in Section~\ref{sec:mss} is precise enough for the analyst marking the gold standard and the agent to bound passages the same way, which the first pilot run will test. The third is how UC-11 counts a match between a proposal and a gold standard passage when their line ranges overlap but differ. The fourth, observed in the pilot, is that a proposal whose start or end line fails independent verification can still remain among a theme's supporting proposals: the harness's reflection pass noted the mismatch in a finding's free-text note without using any of its structured correction fields, so no removal was applied, and nothing in UC-7 or the harness otherwise excludes an unverified proposal from supporting\_proposals on its own. The guarantee in Section~3 that a theme is located only if at least one proposal supports it is silent on whether that proposal must itself have verified. A decision is needed on whether an unverified proposal should be barred from supporting\_proposals by the harness directly, rather than left for the review agent or the reflection pass to catch.
+
+\bibliographystyle{agsm}
+\bibliography{uc7_references}
+
+\end{document}

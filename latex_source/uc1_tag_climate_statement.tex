@@ -1,0 +1,175 @@
+\begin{filecontents*}[overwrite]{uc_references.bib}
+@book{cockburn2001,
+  author    = {Cockburn, Alistair},
+  title     = {Writing Effective Use Cases},
+  publisher = {Addison-Wesley},
+  address   = {Boston},
+  year      = {2001}
+}
+@misc{ng2025,
+  author       = {Ng, Andrew},
+  title        = {Agentic {AI}},
+  howpublished = {Online course, DeepLearning.AI},
+  year         = {2025}
+}
+\end{filecontents*}
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.6em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{UC-1: Tag a climate statement by theme}
+\author{Andrew Terhorst\\CSIRO Technology}
+\date{11 November 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Purpose}
+
+This document specifies the main use case for the multi-agent workflow that tags the climate statement in an annual report against the themes of the Australian Accounting Standards Board (AASB) standard AASB S2 Climate-related Disclosures. It follows the fully dressed use case form of \citet{cockburn2001}. The main use case describes the workflow as a whole, from the transcribed climate statement to a set of verified, theme-tagged evidence passages. Each step that requires a model is specified separately as a sub-use case, and each sub-use case is implemented as an agent skill. The deterministic steps, such as numbering lines, verifying line references and cutting text from the source, are carried out by the harness in ordinary code and need no sub-use case. The agents follow the linear communication pattern described by \citet{ng2025}, extended with parallel branches. The five pillar agents run in parallel, the theme agents then run in parallel, and the review agent runs once at the end. The sequence is fixed in the harness code, so no agent plans the workflow or coordinates the work of another agent. No agent communicates with another directly. Each agent returns its output to the harness, which verifies it and passes it on, and overlaps between agents are reconciled by the review agent rather than by exchange between agents.
+
+The extensions in Section~\ref{sec:extensions} carry most of the value of this specification. The main success scenario describes what happens when every agent behaves as intended. The extensions state what the workflow does when a report, an agent or the model service does not behave as intended, so that each such case is decided once and recorded, rather than left to individual prompts or to the judgement of a model at run time.
+
+\section{Use case summary}
+
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}L@{}}
+\toprule
+Use case & UC-1: Tag a climate statement by theme \\
+Goal in context & The analyst obtains, for one climate statement, every passage that addresses each AASB S2 theme, with each passage verified against the source text, and a coverage outcome for every theme. \\
+Scope & The tagging pipeline: the harness and the agents it calls. \\
+Level & User goal. The sub-use cases UC-2 to UC-10 are at subfunction level. \\
+Primary actor & Analyst (the person running the pipeline). \\
+Supporting actors & Helper agent (the transcription tool that locates and transcribes the climate section). Azure OpenAI model service. \\
+Trigger & The analyst starts a run for one report. \\
+Frequency & Once per report, and again whenever a sub-use case, prompt or model deployment changes. \\
+\bottomrule
+\end{tabularx}
+
+\section{Stakeholders and interests}
+
+The AASB wants evidence it can trust and check: every tagged passage must exist in the report exactly as quoted, every theme must have an explicit outcome, and a theme reported as not located must be a considered finding rather than an omission by the pipeline. The analyst wants runs that can be repeated, failures that are visible rather than silent, and results that show which agent caused an error. The reporting entity, although not involved in a run, has an interest in its statement being represented faithfully, so that disclosed material is not reported as missing and nothing is attributed to the statement that it does not contain.
+
+\section{Preconditions}
+
+The helper agent has supplied the climate section of the report as page-by-page transcribed text. The theme taxonomy, the pillar definitions and the mapping of pillars to theme agents are fixed for the run. Each agent skill has a recorded version, and each agent has an assigned Azure OpenAI model deployment.
+
+\section{Guarantees}
+
+The minimal guarantees hold whether or not the run succeeds. The source text is never altered after it is frozen in step 2. Every raw model response is saved unchanged, together with the model deployment, skill version and taxonomy version that produced it. No text enters the output unless the line numbers that locate it have been verified against the source. Every failure, rejection and inconsistency is recorded as an issue.
+
+The success guarantees hold when the run completes. Every theme in the taxonomy has a final coverage outcome. Every accepted evidence passage is verified and can be traced to exact lines of the source. Every line of the source either falls within accepted evidence or is listed as unassigned, so no part of the statement disappears from view. Every explicit cross-reference found is recorded with a resolution status. The run can be repeated with the same source, skill versions, taxonomy version and model deployments.
+
+\section{Main success scenario}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item The analyst starts a run for one report, supplying the report identifier and the climate section transcribed by the helper agent.
+\item The harness assigns a fixed line number to every line, computes a hash of the numbered text and freezes it as the source for the run.
+\item The harness sends the source to the five pillar agents (UC-2), one for each pillar: governance, strategy, risk management, metrics and targets, and general disclosures.
+\item Each pillar agent returns the line ranges that belong to its pillar, with the text of the first and last line of each range.
+\item The harness verifies each range against the source and assembles one pillar packet per pillar from the accepted ranges, keeping the original line numbers.
+\item The harness sends each pillar packet to the theme agents mapped to that pillar (UC-3 to UC-9), as set out in Table~\ref{tab:mapping}.
+\item Each theme agent returns evidence proposals and a coverage outcome for every theme it owns. Each proposal gives start and end line numbers with the text of those lines, one or more theme tags and an evidence role.
+\item The harness verifies every evidence proposal against the source.
+\item The harness sends the source, the verified proposals and all coverage outcomes to the review agent (UC-10).
+\item The review agent returns a decision on each proposal, any additional evidence it has found, and a final coverage outcome for every theme.
+\item The harness verifies any additional evidence, applies the review decisions and assembles the run output: the accepted evidence with its text cut from the source, the final theme coverage, the unassigned lines, the cross-references and the issues.
+\item The analyst checks every recorded issue and a sample of not located outcomes against the source, and records any errors found.
+\end{enumerate}
+
+\section{Extensions}
+\label{sec:extensions}
+
+Each extension is numbered by the step at which its condition arises. An asterisk marks a condition that can arise at any step. Each extension ends with the basis for its decision. Observed means that the condition has been seen in the test reports. Design means that the decision is taken from the workflow design documents. Proposed means that the decision is a working choice not yet supported by evidence or by the workflow design. Proposed decisions stand until the pilot error analysis gives a reason to change them. Most extensions describe how the harness code responds to a failure, which is a matter of design whatever the frequency of the failure. The extensions that rest on assumptions about how reports or models behave are the ones the pilot should test first.
+
+\begin{description}[leftmargin=1.2cm,labelwidth=1cm,style=sameline]
+\item[*a.] The model service fails, or a model response does not conform to the required output schema. The harness retries up to the configured limit. If the call still fails, the harness saves the raw response, records an issue and ends the run. (Proposed.)
+\item[1a.] The helper agent reports that the section contains no climate statement. The harness records an issue and ends the run. (Proposed.)
+\item[1b.] The statement is prepared under a framework other than AASB S2. The analyst records the stated framework with the run and decides whether to proceed. (Observed.)
+\item[2a.] One or more lines exceed the maximum line length set for the harness, which indicates a transcription fault such as a runaway table line. The harness records an issue and ends the run. The analyst has the transcription corrected and restarts at step 1. The harness never alters the source itself. (Observed.)
+\item[2b.] The source hash differs from that of an earlier run under the same report identifier. The harness treats the source as new, and the earlier results are not compared with this run. (Proposed.)
+\item[4a.] The returned text of the first or last line of a range does not match the source. The harness rejects the range and records an issue. (Design.)
+\item[4b.] Some lines fall within no accepted range of any pillar. The harness adds those lines to every pillar packet and flags them as unassigned at tier 1, so that no theme agent is denied text that may concern it. (Proposed.)
+\item[4c.] A line falls within ranges for more than one pillar. The harness includes it in every corresponding packet. This is expected and is not an issue. (Design.)
+\item[5a.] A pillar packet is empty. The harness does not call the theme agents mapped to that pillar. It sets every theme they own to not located, flags each outcome as resting on an empty packet, and passes them to the review agent to challenge. (Proposed.)
+\item[7a.] A theme agent tags a passage with a theme owned by another agent. The harness keeps the tag as a cross-agent proposal for the review agent. This is expected and is not an issue. (Design.)
+\item[7b.] A theme agent returns no coverage outcome for a theme it owns. The harness records an issue and sets the outcome to uncertain. (Design.)
+\item[7c.] A theme agent reports an explicit cross-reference to another section or document. The harness records the cross-reference with the status pending. The referenced content is not retrieved in this run. (Design.)
+\item[8a.] The returned text of the start or end line of a proposal does not match the source. The harness excludes the proposal and records an issue. If feedback is enabled, the harness first returns the failure to the agent once, with the actual text of the cited lines, and accepts the corrected proposal only if it then verifies. (Design.)
+\item[8b.] A proposal lies wholly or partly outside the pillar packet the agent received. The harness excludes the proposal and records an issue, because the agent could not have seen those lines. (Proposed.)
+\item[10a.] The review agent rejects a proposal. The proposal stays in the saved raw response and is excluded from the output. (Design.)
+\item[10b.] The review agent changes a not located outcome to located. The change must rest on additional evidence. If that evidence fails verification in step 11, the harness sets the outcome to uncertain and records an issue. (Proposed.)
+\item[11a.] A final coverage outcome disagrees with the accepted evidence, for example a theme reported as located with no accepted evidence, or as not located with accepted evidence. The harness records a coverage inconsistency and sets the outcome to uncertain. (Design.)
+\item[12a.] The source check shows that a not located outcome is contradicted by the source. The analyst records the error and adds the case as an extension to the sub-use case that owns the theme. (Design.)
+\item[12b.] The source check shows that an accepted passage does not address the theme it is tagged with. The analyst records the error and adds the case as an extension to the sub-use case that proposed the passage. (Proposed.)
+\end{description}
+
+\section{Failures not yet specified}
+
+Five further kinds of failure are likely on the test reports but are not yet specified as extensions, because there is no evidence yet of how often they occur or how they present. The first is a wrong statement boundary, where the helper agent includes material from outside the climate statement or omits part of it. One test file, for example, opens with the end of the independent auditor's report on the financial report before the climate statement begins. The second is context length. Some statements run to more than 80 pages, and sending a whole statement to each pillar agent may exceed model limits or reduce the reliability of the response. The third is a degenerate pillar agent that claims nearly the whole statement for its pillar, which gives complete recall but a packet of no use to the theme agents. The fourth is transcription artefacts, such as running page headers and footers repeated as lines, and tables split across pages. The fifth is variation between runs, where the same input and configuration give different results. The pilot error analysis should look for each of these specifically. A failure of one of these kinds becomes an extension only once it has been observed, with a decision based on what the observation shows.
+
+\section{Technology and data variations}
+
+All agents call models through Azure OpenAI. The model deployment is set per agent, so that a different model can be tried for one agent without changing the others. The theme taxonomy, the pillar definitions and the pillar-to-agent mapping are held as configuration, from which the harness also derives the theme lists given to each agent and the set of themes that must receive a coverage outcome.
+
+\section{Coverage outcomes and evidence roles}
+
+A coverage outcome records what the pipeline found for a theme. It is a retrieval finding, not a conclusion about compliance with AASB S2. The permitted outcomes are located, partially located, not located, not applicable, uncertain and located by cross-reference. Partially located means that relevant material exists but does not appear to address the whole theme. An evidence role records how a passage relates to a theme. The permitted roles are primary, supporting, methodology, negative statement, relief or exemption, cross-reference and context only. A negative statement, such as a statement that the entity does not use an internal carbon price, counts as evidence for its theme.
+
+\section{Sub-use cases and pillar mapping}
+
+Table~\ref{tab:mapping} lists the sub-use cases and the pillar packet each theme agent receives. Each theme is owned by exactly one theme agent, which must return a coverage outcome for it. A theme agent may still tag a passage with a theme owned by another agent, as extension 7a describes. The detailed cross-agent dependencies are specified in each sub-use case.
+
+\begin{table}[ht]
+\centering
+\caption{Sub-use cases of UC-1 and the pillar packet each receives}
+\label{tab:mapping}
+\begin{tabularx}{\textwidth}{@{}lLlr@{}}
+\toprule
+Identifier & Sub-use case & Input & Themes owned \\
+\midrule
+UC-2 & Retrieve pillar content (run once per pillar) & Source & -- \\
+UC-3 & Tag governance themes & Governance packet & 2 \\
+UC-4 & Tag risks, opportunities and effects themes & Strategy packet & 6 \\
+UC-5 & Tag scenario analysis and climate resilience themes & Strategy packet & 2 \\
+UC-6 & Tag risk management themes & Risk management packet & 2 \\
+UC-7 & Tag emissions, targets and measurement themes & Metrics and targets packet & 7 \\
+UC-8 & Tag other cross-industry metrics themes & Metrics and targets packet & 4 \\
+UC-9 & Tag general and conditional disclosure themes & General packet & 4 \\
+UC-10 & Review and reconcile & Source and all outputs & -- \\
+\midrule
+ & & Total & 27 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The evaluation of a run against a hand-marked gold standard is a related use case, UC-11, and is specified separately. It uses the saved outputs of UC-1 and does not change them.
+
+\section{Pilot coverage}
+
+The pilot runs UC-1 on three reports: TPG Telecom, Telix Pharmaceuticals and Woodside. It exercises steps 1 to 8, 11 and 12 with two sub-use cases only: UC-2 for the metrics and targets pillar, and UC-7. Steps 9 and 10 are not run, so step 11 assembles the output from the verified proposals of UC-7 without review decisions. Because only one pillar agent runs, extension 4b cannot arise in the pilot.
+
+The pilot builds the workflow quickly and lets observed errors, rather than anticipated ones, drive its improvement \citep{ng2025}. It proceeds in six stages. First, UC-7 is written in lean form, with its goal, its main success scenario and only those extensions already known from earlier validation work. Second, the analyst marks the gold standard passages for the seven themes of UC-7 in the three reports. Third, the harness is built and the two agents are run. Fourth, the analyst reads the intermediate outputs of every run and records, in an error analysis table, each missed or wrong passage against the step that caused it: transcription by the helper agent, the pillar agent or the theme agent. An error is attributed to the earliest step that caused it, so a passage absent from the pillar packet counts against the pillar agent and not against the theme agent. Fifth, the errors that occur most often are addressed by adding extensions to the relevant sub-use case and revising its skill. Sixth, the agents are run again and scored under UC-11, separately for each tier and for the workflow as a whole.
+
+\section{Open issues}
+
+Five matters remain to be settled. The first is the format of the pillar packet passed from tier 1 to tier 2. The second is the Azure OpenAI model deployment for each agent. The third is the maximum line length used in extension 2a and the retry limit used in extension *a. The fourth is the size of the sample of not located outcomes checked by the analyst in step 12. The fifth is whether feedback on failed line references, described in extension 8a, is enabled, which the pilot error analysis should decide.
+
+\bibliographystyle{agsm}
+\bibliography{uc_references}
+
+\end{document}

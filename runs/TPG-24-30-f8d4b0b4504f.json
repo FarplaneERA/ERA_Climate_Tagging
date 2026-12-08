@@ -1,0 +1,1247 @@
+{
+  "report_id": "TPG",
+  "pages": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "locate_agent": null,
+  "source_id": "TPG-24-30-f8d4b0b4504f",
+  "hash": "f8d4b0b4504fd5433db53366779eb49b6ee747a9e8b0635b3d1dcdd6775a5e92",
+  "skill": "uc7-emissions-targets",
+  "locate_skill": null,
+  "tag_model": "gpt-6-luna",
+  "proposals": [
+    {
+      "id": "p1",
+      "start_line": 156,
+      "start_text": "TPG Telecom discloses its climate-related metrics through this report and within the notes to the climate statements, located on the Investor Relations section of our website. Calculation methodologies and definitions of relevant terms can be found in the notes to the climate statements.",
+      "end_line": 156,
+      "end_text": "TPG Telecom discloses its climate-related metrics through this report and within the notes to the climate statements, located on the Investor Relations section of our website. Calculation methodologies and definitions of relevant terms can be found in the notes to the climate statements.",
+      "themes": [
+        "MT.ghg_methodology",
+        "MT.other_metrics"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p2",
+      "start_line": 158,
+      "start_text": "TPG Telecom has targets associated with renewable electricity and greenhouse gas (GHG) emissions, set in alignment with the Science Based Target initiative (SBTi) Corporate Net Zero Standard. The targets are reviewed periodically or when significant changes to the business occur. Any material adjustments to the targets are provided to the Board for approval. Progress against the targets is monitored throughout the year, with public updates reported annually. The company does not apply an internal carbon price in its decision-making processes.",
+      "end_line": 158,
+      "end_text": "TPG Telecom has targets associated with renewable electricity and greenhouse gas (GHG) emissions, set in alignment with the Science Based Target initiative (SBTi) Corporate Net Zero Standard. The targets are reviewed periodically or when significant changes to the business occur. Any material adjustments to the targets are provided to the Board for approval. Progress against the targets is monitored throughout the year, with public updates reported annually. The company does not apply an internal carbon price in its decision-making processes.",
+      "themes": [
+        "MT.targets",
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p3",
+      "start_line": 162,
+      "start_text": "In 2021, we set a group-wide target to achieve 100 per cent renewable electricity by the end of 2025. The aim is to match all electricity used in our operations with electricity from renewable sources.",
+      "end_line": 162,
+      "end_text": "In 2021, we set a group-wide target to achieve 100 per cent renewable electricity by the end of 2025. The aim is to match all electricity used in our operations with electricity from renewable sources.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p4",
+      "start_line": 164,
+      "start_text": "In 2024, TPG Telecom entered two renewable power purchase agreements (PPAs) which, together with the purchase and surrender of Large-scale Generation Certificates (LGCs), enabled us to achieve 50 per cent renewable electricity from 1 January 2025. Additional LGC arrangements implemented in the latter part of the year allowed us to source 100 per cent renewable electricity for all operations to meet our target of achieving 100 per cent renewable electricity by the end of 2025 Our renewable electricity procurement strategy centres on long-term PPAs and LGCs, aligned with our Energy Management Policy and guided by availability and cost considerations. We continue to assess opportunities to expand on-site solar capacity where feasible.",
+      "end_line": 164,
+      "end_text": "In 2024, TPG Telecom entered two renewable power purchase agreements (PPAs) which, together with the purchase and surrender of Large-scale Generation Certificates (LGCs), enabled us to achieve 50 per cent renewable electricity from 1 January 2025. Additional LGC arrangements implemented in the latter part of the year allowed us to source 100 per cent renewable electricity for all operations to meet our target of achieving 100 per cent renewable electricity by the end of 2025 Our renewable electricity procurement strategy centres on long-term PPAs and LGCs, aligned with our Energy Management Policy and guided by availability and cost considerations. We continue to assess opportunities to expand on-site solar capacity where feasible.",
+      "themes": [
+        "MT.targets",
+        "MT.target_performance",
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p5",
+      "start_line": 169,
+      "start_text": "| % of renewable electricity \u2013 Australia (as at 31 December 2025) | 100 % |",
+      "end_line": 170,
+      "end_text": "| --- | --- |",
+      "themes": [
+        "MT.targets",
+        "MT.target_performance"
+      ],
+      "evidence_role": "table"
+    },
+    {
+      "id": "p6",
+      "start_line": 173,
+      "start_text": "We have put measures in place to maintain this going forward, meaning we will continue to match 100 per cent electricity purchased and used in our operations with electricity added to the market from renewable sources.",
+      "end_line": 173,
+      "end_text": "We have put measures in place to maintain this going forward, meaning we will continue to match 100 per cent electricity purchased and used in our operations with electricity added to the market from renewable sources.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p7",
+      "start_line": 179,
+      "start_text": "Targets covering the full TPG Telecom Group were validated by the SBTi in October 2023. The SBTi classified our targets as aligned with the goals of the Paris Agreement to limit global temperature increases to $1.5^{\\circ} \\mathrm{C}$ . These targets support Australia's 2050 net-zero target under the Climate Change Act 2022.",
+      "end_line": 179,
+      "end_text": "Targets covering the full TPG Telecom Group were validated by the SBTi in October 2023. The SBTi classified our targets as aligned with the goals of the Paris Agreement to limit global temperature increases to $1.5^{\\circ} \\mathrm{C}$ . These targets support Australia's 2050 net-zero target under the Climate Change Act 2022.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p8",
+      "start_line": 181,
+      "start_text": "- committed to reaching net zero GHG emissions across our value chain by 2050.",
+      "end_line": 181,
+      "end_text": "- committed to reaching net zero GHG emissions across our value chain by 2050.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p9",
+      "start_line": 185,
+      "start_text": "- committed to reducing absolute scope 1 and 2 GHG emissions by 95 per cent by 2030, from a 2021 base year.",
+      "end_line": 185,
+      "end_text": "- committed to reducing absolute scope 1 and 2 GHG emissions by 95 per cent by 2030, from a 2021 base year.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p10",
+      "start_line": 187,
+      "start_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 30 per cent by 2030, from a 2021 base year.",
+      "end_line": 187,
+      "end_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 30 per cent by 2030, from a 2021 base year.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p11",
+      "start_line": 191,
+      "start_text": "- committed to maintaining at least 95 per cent absolute scope 1 and 2 GHG emissions reductions from 2030 through 2050,from a 2021 base year.",
+      "end_line": 191,
+      "end_text": "- committed to maintaining at least 95 per cent absolute scope 1 and 2 GHG emissions reductions from 2030 through 2050,from a 2021 base year.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p12",
+      "start_line": 193,
+      "start_text": "- We intend to achieve our scope 1 and 2 emissions reduction targets by maintaining our 100 per cent renewable electricity commitment, as electricity consumption accounts for approximately 98 per cent of our base year scope 1 and 2 emissions.",
+      "end_line": 193,
+      "end_text": "- We intend to achieve our scope 1 and 2 emissions reduction targets by maintaining our 100 per cent renewable electricity commitment, as electricity consumption accounts for approximately 98 per cent of our base year scope 1 and 2 emissions.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p13",
+      "start_line": 195,
+      "start_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 90 per cent by 2050, from a 2021 base year.",
+      "end_line": 195,
+      "end_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 90 per cent by 2050, from a 2021 base year.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p14",
+      "start_line": 197,
+      "start_text": "Comprising approximately 89 per cent of our carbon footprint, scope 3 emissions are the most significant part of our emissions profile. Approximately 97 per cent are in two areas:",
+      "end_line": 197,
+      "end_text": "Comprising approximately 89 per cent of our carbon footprint, scope 3 emissions are the most significant part of our emissions profile. Approximately 97 per cent are in two areas:",
+      "themes": [
+        "MT.ghg_emissions"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p15",
+      "start_line": 199,
+      "start_text": "We do not currently intend to use carbon offsets to meet our science-based targets. However, under the SBTi Corporate Net-Zero Standard, up to 10 per cent of residual emissions may be neutralised through high-quality carbon credits to achieve our net-zero target in 2050.",
+      "end_line": 199,
+      "end_text": "We do not currently intend to use carbon offsets to meet our science-based targets. However, under the SBTi Corporate Net-Zero Standard, up to 10 per cent of residual emissions may be neutralised through high-quality carbon credits to achieve our net-zero target in 2050.",
+      "themes": [
+        "MT.carbon_credits",
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p16",
+      "start_line": 201,
+      "start_text": "- Emissions from suppliers in the manufacture and delivery of goods and services we procure. These include the building and maintaining of our mobile and fixed networks, as well as devices we sell to our customers.",
+      "end_line": 203,
+      "end_text": "- Emissions from our customers using the products and services we provide.",
+      "themes": [
+        "MT.ghg_emissions",
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p17",
+      "start_line": 205,
+      "start_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
+      "end_line": 205,
+      "end_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p18",
+      "start_line": 211,
+      "start_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "end_line": 211,
+      "end_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "themes": [
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p19",
+      "start_line": 213,
+      "start_text": "Energy (TJ) and GHG emissions $\\mathrm{(k t C O_{2}-e)}$",
+      "end_line": 226,
+      "end_text": "Note: Detailed calculation methodology can be found within the notes to the climate statements, located on the Investor Relations section of our website.",
+      "themes": [
+        "MT.ghg_emissions",
+        "MT.target_performance",
+        "MT.ghg_methodology"
+      ],
+      "evidence_role": "table"
+    },
+    {
+      "id": "p20",
+      "start_line": 228,
+      "start_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
+      "end_line": 228,
+      "end_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
+      "themes": [
+        "MT.ghg_emissions"
+      ],
+      "evidence_role": "footnote"
+    },
+    {
+      "id": "p21",
+      "start_line": 230,
+      "start_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
+      "end_line": 230,
+      "end_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
+      "themes": [
+        "MT.ghg_emissions",
+        "MT.target_performance"
+      ],
+      "evidence_role": "footnote"
+    },
+    {
+      "id": "p22",
+      "start_line": 232,
+      "start_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
+      "end_line": 232,
+      "end_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
+      "themes": [
+        "MT.ghg_emissions"
+      ],
+      "evidence_role": "footnote"
+    },
+    {
+      "id": "p23",
+      "start_line": 234,
+      "start_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
+      "end_line": 234,
+      "end_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
+      "themes": [
+        "MT.ghg_methodology",
+        "MT.ghg_emissions"
+      ],
+      "evidence_role": "relief_or_exemption"
+    },
+    {
+      "id": "p24",
+      "start_line": 236,
+      "start_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
+      "end_line": 236,
+      "end_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
+      "themes": [
+        "MT.other_metrics",
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p25",
+      "start_line": 238,
+      "start_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "end_line": 238,
+      "end_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "themes": [
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p26",
+      "start_line": 240,
+      "start_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
+      "end_line": 240,
+      "end_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
+      "themes": [
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    }
+  ],
+  "verified": [
+    {
+      "start_line": 156,
+      "end_line": 156,
+      "verified": true,
+      "actual_start_text": "TPG Telecom discloses its climate-related metrics through this report and within the notes to the climate statements, located on the Investor Relations section of our website. Calculation methodologies and definitions of relevant terms can be found in the notes to the climate statements.",
+      "actual_end_text": "TPG Telecom discloses its climate-related metrics through this report and within the notes to the climate statements, located on the Investor Relations section of our website. Calculation methodologies and definitions of relevant terms can be found in the notes to the climate statements.",
+      "id": "p1"
+    },
+    {
+      "start_line": 158,
+      "end_line": 158,
+      "verified": true,
+      "actual_start_text": "TPG Telecom has targets associated with renewable electricity and greenhouse gas (GHG) emissions, set in alignment with the Science Based Target initiative (SBTi) Corporate Net Zero Standard. The targets are reviewed periodically or when significant changes to the business occur. Any material adjustments to the targets are provided to the Board for approval. Progress against the targets is monitored throughout the year, with public updates reported annually. The company does not apply an internal carbon price in its decision-making processes.",
+      "actual_end_text": "TPG Telecom has targets associated with renewable electricity and greenhouse gas (GHG) emissions, set in alignment with the Science Based Target initiative (SBTi) Corporate Net Zero Standard. The targets are reviewed periodically or when significant changes to the business occur. Any material adjustments to the targets are provided to the Board for approval. Progress against the targets is monitored throughout the year, with public updates reported annually. The company does not apply an internal carbon price in its decision-making processes.",
+      "id": "p2"
+    },
+    {
+      "start_line": 162,
+      "end_line": 162,
+      "verified": true,
+      "actual_start_text": "In 2021, we set a group-wide target to achieve 100 per cent renewable electricity by the end of 2025. The aim is to match all electricity used in our operations with electricity from renewable sources.",
+      "actual_end_text": "In 2021, we set a group-wide target to achieve 100 per cent renewable electricity by the end of 2025. The aim is to match all electricity used in our operations with electricity from renewable sources.",
+      "id": "p3"
+    },
+    {
+      "start_line": 164,
+      "end_line": 164,
+      "verified": true,
+      "actual_start_text": "In 2024, TPG Telecom entered two renewable power purchase agreements (PPAs) which, together with the purchase and surrender of Large-scale Generation Certificates (LGCs), enabled us to achieve 50 per cent renewable electricity from 1 January 2025. Additional LGC arrangements implemented in the latter part of the year allowed us to source 100 per cent renewable electricity for all operations to meet our target of achieving 100 per cent renewable electricity by the end of 2025 Our renewable electricity procurement strategy centres on long-term PPAs and LGCs, aligned with our Energy Management Policy and guided by availability and cost considerations. We continue to assess opportunities to expand on-site solar capacity where feasible.",
+      "actual_end_text": "In 2024, TPG Telecom entered two renewable power purchase agreements (PPAs) which, together with the purchase and surrender of Large-scale Generation Certificates (LGCs), enabled us to achieve 50 per cent renewable electricity from 1 January 2025. Additional LGC arrangements implemented in the latter part of the year allowed us to source 100 per cent renewable electricity for all operations to meet our target of achieving 100 per cent renewable electricity by the end of 2025 Our renewable electricity procurement strategy centres on long-term PPAs and LGCs, aligned with our Energy Management Policy and guided by availability and cost considerations. We continue to assess opportunities to expand on-site solar capacity where feasible.",
+      "id": "p4"
+    },
+    {
+      "start_line": 169,
+      "end_line": 170,
+      "verified": true,
+      "actual_start_text": "| % of renewable electricity \u2013 Australia (as at 31 December 2025) | 100 % |",
+      "actual_end_text": "| --- | --- |",
+      "id": "p5"
+    },
+    {
+      "start_line": 173,
+      "end_line": 173,
+      "verified": true,
+      "actual_start_text": "We have put measures in place to maintain this going forward, meaning we will continue to match 100 per cent electricity purchased and used in our operations with electricity added to the market from renewable sources.",
+      "actual_end_text": "We have put measures in place to maintain this going forward, meaning we will continue to match 100 per cent electricity purchased and used in our operations with electricity added to the market from renewable sources.",
+      "id": "p6"
+    },
+    {
+      "start_line": 179,
+      "end_line": 179,
+      "verified": true,
+      "actual_start_text": "Targets covering the full TPG Telecom Group were validated by the SBTi in October 2023. The SBTi classified our targets as aligned with the goals of the Paris Agreement to limit global temperature increases to $1.5^{\\circ} \\mathrm{C}$ . These targets support Australia's 2050 net-zero target under the Climate Change Act 2022.",
+      "actual_end_text": "Targets covering the full TPG Telecom Group were validated by the SBTi in October 2023. The SBTi classified our targets as aligned with the goals of the Paris Agreement to limit global temperature increases to $1.5^{\\circ} \\mathrm{C}$ . These targets support Australia's 2050 net-zero target under the Climate Change Act 2022.",
+      "id": "p7"
+    },
+    {
+      "start_line": 181,
+      "end_line": 181,
+      "verified": true,
+      "actual_start_text": "- committed to reaching net zero GHG emissions across our value chain by 2050.",
+      "actual_end_text": "- committed to reaching net zero GHG emissions across our value chain by 2050.",
+      "id": "p8"
+    },
+    {
+      "start_line": 185,
+      "end_line": 185,
+      "verified": true,
+      "actual_start_text": "- committed to reducing absolute scope 1 and 2 GHG emissions by 95 per cent by 2030, from a 2021 base year.",
+      "actual_end_text": "- committed to reducing absolute scope 1 and 2 GHG emissions by 95 per cent by 2030, from a 2021 base year.",
+      "id": "p9"
+    },
+    {
+      "start_line": 187,
+      "end_line": 187,
+      "verified": true,
+      "actual_start_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 30 per cent by 2030, from a 2021 base year.",
+      "actual_end_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 30 per cent by 2030, from a 2021 base year.",
+      "id": "p10"
+    },
+    {
+      "start_line": 191,
+      "end_line": 191,
+      "verified": true,
+      "actual_start_text": "- committed to maintaining at least 95 per cent absolute scope 1 and 2 GHG emissions reductions from 2030 through 2050,from a 2021 base year.",
+      "actual_end_text": "- committed to maintaining at least 95 per cent absolute scope 1 and 2 GHG emissions reductions from 2030 through 2050,from a 2021 base year.",
+      "id": "p11"
+    },
+    {
+      "start_line": 193,
+      "end_line": 193,
+      "verified": true,
+      "actual_start_text": "- We intend to achieve our scope 1 and 2 emissions reduction targets by maintaining our 100 per cent renewable electricity commitment, as electricity consumption accounts for approximately 98 per cent of our base year scope 1 and 2 emissions.",
+      "actual_end_text": "- We intend to achieve our scope 1 and 2 emissions reduction targets by maintaining our 100 per cent renewable electricity commitment, as electricity consumption accounts for approximately 98 per cent of our base year scope 1 and 2 emissions.",
+      "id": "p12"
+    },
+    {
+      "start_line": 195,
+      "end_line": 195,
+      "verified": true,
+      "actual_start_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 90 per cent by 2050, from a 2021 base year.",
+      "actual_end_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 90 per cent by 2050, from a 2021 base year.",
+      "id": "p13"
+    },
+    {
+      "start_line": 197,
+      "end_line": 197,
+      "verified": true,
+      "actual_start_text": "Comprising approximately 89 per cent of our carbon footprint, scope 3 emissions are the most significant part of our emissions profile. Approximately 97 per cent are in two areas:",
+      "actual_end_text": "Comprising approximately 89 per cent of our carbon footprint, scope 3 emissions are the most significant part of our emissions profile. Approximately 97 per cent are in two areas:",
+      "id": "p14"
+    },
+    {
+      "start_line": 199,
+      "end_line": 199,
+      "verified": true,
+      "actual_start_text": "We do not currently intend to use carbon offsets to meet our science-based targets. However, under the SBTi Corporate Net-Zero Standard, up to 10 per cent of residual emissions may be neutralised through high-quality carbon credits to achieve our net-zero target in 2050.",
+      "actual_end_text": "We do not currently intend to use carbon offsets to meet our science-based targets. However, under the SBTi Corporate Net-Zero Standard, up to 10 per cent of residual emissions may be neutralised through high-quality carbon credits to achieve our net-zero target in 2050.",
+      "id": "p15"
+    },
+    {
+      "start_line": 201,
+      "end_line": 203,
+      "verified": true,
+      "actual_start_text": "- Emissions from suppliers in the manufacture and delivery of goods and services we procure. These include the building and maintaining of our mobile and fixed networks, as well as devices we sell to our customers.",
+      "actual_end_text": "- Emissions from our customers using the products and services we provide.",
+      "id": "p16"
+    },
+    {
+      "start_line": 205,
+      "end_line": 205,
+      "verified": true,
+      "actual_start_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
+      "actual_end_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
+      "id": "p17"
+    },
+    {
+      "start_line": 211,
+      "end_line": 211,
+      "verified": true,
+      "actual_start_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "actual_end_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "id": "p18"
+    },
+    {
+      "start_line": 213,
+      "end_line": 226,
+      "verified": true,
+      "actual_start_text": "Energy (TJ) and GHG emissions $\\mathrm{(k t C O_{2}-e)}$",
+      "actual_end_text": "Note: Detailed calculation methodology can be found within the notes to the climate statements, located on the Investor Relations section of our website.",
+      "id": "p19"
+    },
+    {
+      "start_line": 228,
+      "end_line": 228,
+      "verified": true,
+      "actual_start_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
+      "actual_end_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
+      "id": "p20"
+    },
+    {
+      "start_line": 230,
+      "end_line": 230,
+      "verified": true,
+      "actual_start_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
+      "actual_end_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
+      "id": "p21"
+    },
+    {
+      "start_line": 232,
+      "end_line": 232,
+      "verified": true,
+      "actual_start_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
+      "actual_end_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
+      "id": "p22"
+    },
+    {
+      "start_line": 234,
+      "end_line": 234,
+      "verified": true,
+      "actual_start_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
+      "actual_end_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
+      "id": "p23"
+    },
+    {
+      "start_line": 236,
+      "end_line": 236,
+      "verified": true,
+      "actual_start_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
+      "actual_end_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
+      "id": "p24"
+    },
+    {
+      "start_line": 238,
+      "end_line": 238,
+      "verified": true,
+      "actual_start_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "actual_end_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "id": "p25"
+    },
+    {
+      "start_line": 240,
+      "end_line": 240,
+      "verified": true,
+      "actual_start_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
+      "actual_end_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
+      "id": "p26"
+    }
+  ],
+  "citation_corrections": [
+    "p19"
+  ],
+  "coverage": [
+    {
+      "theme": "MT.ghg_emissions",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 219
+        },
+        {
+          "n": 2,
+          "status": "absent"
+        }
+      ],
+      "note": "The table reports Scope 1, location- and market-based Scope 2, and Scope 3 emissions for 2025, 2024 and the 2021 base year. Group versus other-investee split for Scopes 1 and 2 is not stated. Scope 3 transition relief is claimed at line 234.",
+      "supporting_proposals": [
+        "p14",
+        "p16",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23"
+      ],
+      "outcome": "partially_disclosed",
+      "unmet_essentials": [
+        2
+      ]
+    },
+    {
+      "theme": "MT.ghg_methodology",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "pointer_only",
+          "line": 226
+        },
+        {
+          "n": 2,
+          "status": "absent"
+        }
+      ],
+      "note": "Calculation methodology is pointed to in the notes, and Scope 3 methodology is stated to remain the same as prior years under the claimed transition relief. The measurement basis/standard actually used and the general boundary are not otherwise specified in this packet.",
+      "supporting_proposals": [
+        "p1",
+        "p19",
+        "p23"
+      ],
+      "outcome": "partially_disclosed",
+      "unmet_essentials": [
+        1,
+        2
+      ]
+    },
+    {
+      "theme": "MT.financed_emissions",
+      "packet_status": "out_of_scope",
+      "note": "The packet identifies TPG Telecom as a telecommunications company, not an asset manager, commercial bank or insurer.",
+      "supporting_proposals": [],
+      "outcome": "not_applicable"
+    },
+    {
+      "theme": "MT.targets",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 2,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 3,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 4,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 5,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 6,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 7,
+          "status": "present",
+          "line": 199
+        }
+      ],
+      "note": "The packet states group-wide renewable electricity and GHG targets, including scope, objective, endpoints and base year for emissions-reduction targets. The net-zero target is stated, and line 199 says carbon offsets are not currently intended for the science-based targets while allowing possible credits for residual emissions toward the 2050 net-zero target.",
+      "supporting_proposals": [
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p15"
+      ],
+      "outcome": "disclosed"
+    },
+    {
+      "theme": "MT.target_performance",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 211
+        }
+      ],
+      "note": "The packet reports renewable electricity target achievement and emissions figures over multiple years, with narrative changes in energy and emissions. It does not give an individual performance update for every stated target.",
+      "supporting_proposals": [
+        "p2",
+        "p4",
+        "p5",
+        "p18",
+        "p19",
+        "p21",
+        "p24",
+        "p25",
+        "p26"
+      ],
+      "outcome": "disclosed"
+    },
+    {
+      "theme": "MT.carbon_credits",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 199
+        },
+        {
+          "n": 2,
+          "status": "absent"
+        }
+      ],
+      "note": "The packet says offsets are not currently intended for the science-based targets, while up to 10 per cent of residual emissions may be neutralised with high-quality carbon credits for the 2050 net-zero target. Credit type and certifying/verification scheme are not stated.",
+      "supporting_proposals": [
+        "p4",
+        "p15"
+      ],
+      "outcome": "partially_disclosed",
+      "unmet_essentials": [
+        2
+      ]
+    },
+    {
+      "theme": "MT.other_metrics",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 236
+        },
+        {
+          "n": 2,
+          "status": "pointer_only",
+          "line": 156
+        }
+      ],
+      "note": "The quantified 8 per cent energy-consumption reduction is presented as a climate-related metric, but its own definition or the entity's stated judgement/rationale for using it is not given in-packet. Methodologies and definitions are generically pointed to elsewhere.",
+      "supporting_proposals": [
+        "p1",
+        "p24"
+      ],
+      "outcome": "partially_disclosed",
+      "unmet_essentials": [
+        2
+      ]
+    }
+  ],
+  "review_skill": "review-tagging",
+  "reflect_model": "Kimi-K2.6-2",
+  "reflection_findings": [
+    {
+      "theme": "MT.carbon_credits",
+      "severity": "medium",
+      "note": "Proposal p4 (line 164) discusses renewable power purchase agreements and Large-scale Generation Certificates (LGCs). LGCs are renewable energy certificates, not carbon credits, and the passage contains no discussion of offsetting, carbon credits, or neutralisation of emissions. It is therefore not valid supporting evidence for MT.carbon_credits and should be dropped from its supporting proposals. The partially_disclosed outcome remains grounded on p15 (line 199), which is independently verified and correctly addresses essential 1.",
+      "proposal_ids": [
+        "p4"
+      ],
+      "invalid_supporting_proposals": [
+        "p4"
+      ]
+    }
+  ],
+  "final_proposals": [
+    {
+      "id": "p1",
+      "start_line": 156,
+      "start_text": "TPG Telecom discloses its climate-related metrics through this report and within the notes to the climate statements, located on the Investor Relations section of our website. Calculation methodologies and definitions of relevant terms can be found in the notes to the climate statements.",
+      "end_line": 156,
+      "end_text": "TPG Telecom discloses its climate-related metrics through this report and within the notes to the climate statements, located on the Investor Relations section of our website. Calculation methodologies and definitions of relevant terms can be found in the notes to the climate statements.",
+      "themes": [
+        "MT.ghg_methodology",
+        "MT.other_metrics"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p2",
+      "start_line": 158,
+      "start_text": "TPG Telecom has targets associated with renewable electricity and greenhouse gas (GHG) emissions, set in alignment with the Science Based Target initiative (SBTi) Corporate Net Zero Standard. The targets are reviewed periodically or when significant changes to the business occur. Any material adjustments to the targets are provided to the Board for approval. Progress against the targets is monitored throughout the year, with public updates reported annually. The company does not apply an internal carbon price in its decision-making processes.",
+      "end_line": 158,
+      "end_text": "TPG Telecom has targets associated with renewable electricity and greenhouse gas (GHG) emissions, set in alignment with the Science Based Target initiative (SBTi) Corporate Net Zero Standard. The targets are reviewed periodically or when significant changes to the business occur. Any material adjustments to the targets are provided to the Board for approval. Progress against the targets is monitored throughout the year, with public updates reported annually. The company does not apply an internal carbon price in its decision-making processes.",
+      "themes": [
+        "MT.targets",
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p3",
+      "start_line": 162,
+      "start_text": "In 2021, we set a group-wide target to achieve 100 per cent renewable electricity by the end of 2025. The aim is to match all electricity used in our operations with electricity from renewable sources.",
+      "end_line": 162,
+      "end_text": "In 2021, we set a group-wide target to achieve 100 per cent renewable electricity by the end of 2025. The aim is to match all electricity used in our operations with electricity from renewable sources.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p4",
+      "start_line": 164,
+      "start_text": "In 2024, TPG Telecom entered two renewable power purchase agreements (PPAs) which, together with the purchase and surrender of Large-scale Generation Certificates (LGCs), enabled us to achieve 50 per cent renewable electricity from 1 January 2025. Additional LGC arrangements implemented in the latter part of the year allowed us to source 100 per cent renewable electricity for all operations to meet our target of achieving 100 per cent renewable electricity by the end of 2025 Our renewable electricity procurement strategy centres on long-term PPAs and LGCs, aligned with our Energy Management Policy and guided by availability and cost considerations. We continue to assess opportunities to expand on-site solar capacity where feasible.",
+      "end_line": 164,
+      "end_text": "In 2024, TPG Telecom entered two renewable power purchase agreements (PPAs) which, together with the purchase and surrender of Large-scale Generation Certificates (LGCs), enabled us to achieve 50 per cent renewable electricity from 1 January 2025. Additional LGC arrangements implemented in the latter part of the year allowed us to source 100 per cent renewable electricity for all operations to meet our target of achieving 100 per cent renewable electricity by the end of 2025 Our renewable electricity procurement strategy centres on long-term PPAs and LGCs, aligned with our Energy Management Policy and guided by availability and cost considerations. We continue to assess opportunities to expand on-site solar capacity where feasible.",
+      "themes": [
+        "MT.targets",
+        "MT.target_performance",
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p5",
+      "start_line": 169,
+      "start_text": "| % of renewable electricity \u2013 Australia (as at 31 December 2025) | 100 % |",
+      "end_line": 170,
+      "end_text": "| --- | --- |",
+      "themes": [
+        "MT.targets",
+        "MT.target_performance"
+      ],
+      "evidence_role": "table"
+    },
+    {
+      "id": "p6",
+      "start_line": 173,
+      "start_text": "We have put measures in place to maintain this going forward, meaning we will continue to match 100 per cent electricity purchased and used in our operations with electricity added to the market from renewable sources.",
+      "end_line": 173,
+      "end_text": "We have put measures in place to maintain this going forward, meaning we will continue to match 100 per cent electricity purchased and used in our operations with electricity added to the market from renewable sources.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p7",
+      "start_line": 179,
+      "start_text": "Targets covering the full TPG Telecom Group were validated by the SBTi in October 2023. The SBTi classified our targets as aligned with the goals of the Paris Agreement to limit global temperature increases to $1.5^{\\circ} \\mathrm{C}$ . These targets support Australia's 2050 net-zero target under the Climate Change Act 2022.",
+      "end_line": 179,
+      "end_text": "Targets covering the full TPG Telecom Group were validated by the SBTi in October 2023. The SBTi classified our targets as aligned with the goals of the Paris Agreement to limit global temperature increases to $1.5^{\\circ} \\mathrm{C}$ . These targets support Australia's 2050 net-zero target under the Climate Change Act 2022.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p8",
+      "start_line": 181,
+      "start_text": "- committed to reaching net zero GHG emissions across our value chain by 2050.",
+      "end_line": 181,
+      "end_text": "- committed to reaching net zero GHG emissions across our value chain by 2050.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p9",
+      "start_line": 185,
+      "start_text": "- committed to reducing absolute scope 1 and 2 GHG emissions by 95 per cent by 2030, from a 2021 base year.",
+      "end_line": 185,
+      "end_text": "- committed to reducing absolute scope 1 and 2 GHG emissions by 95 per cent by 2030, from a 2021 base year.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p10",
+      "start_line": 187,
+      "start_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 30 per cent by 2030, from a 2021 base year.",
+      "end_line": 187,
+      "end_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 30 per cent by 2030, from a 2021 base year.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p11",
+      "start_line": 191,
+      "start_text": "- committed to maintaining at least 95 per cent absolute scope 1 and 2 GHG emissions reductions from 2030 through 2050,from a 2021 base year.",
+      "end_line": 191,
+      "end_text": "- committed to maintaining at least 95 per cent absolute scope 1 and 2 GHG emissions reductions from 2030 through 2050,from a 2021 base year.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p12",
+      "start_line": 193,
+      "start_text": "- We intend to achieve our scope 1 and 2 emissions reduction targets by maintaining our 100 per cent renewable electricity commitment, as electricity consumption accounts for approximately 98 per cent of our base year scope 1 and 2 emissions.",
+      "end_line": 193,
+      "end_text": "- We intend to achieve our scope 1 and 2 emissions reduction targets by maintaining our 100 per cent renewable electricity commitment, as electricity consumption accounts for approximately 98 per cent of our base year scope 1 and 2 emissions.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p13",
+      "start_line": 195,
+      "start_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 90 per cent by 2050, from a 2021 base year.",
+      "end_line": 195,
+      "end_text": "- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 90 per cent by 2050, from a 2021 base year.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p14",
+      "start_line": 197,
+      "start_text": "Comprising approximately 89 per cent of our carbon footprint, scope 3 emissions are the most significant part of our emissions profile. Approximately 97 per cent are in two areas:",
+      "end_line": 197,
+      "end_text": "Comprising approximately 89 per cent of our carbon footprint, scope 3 emissions are the most significant part of our emissions profile. Approximately 97 per cent are in two areas:",
+      "themes": [
+        "MT.ghg_emissions"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p15",
+      "start_line": 199,
+      "start_text": "We do not currently intend to use carbon offsets to meet our science-based targets. However, under the SBTi Corporate Net-Zero Standard, up to 10 per cent of residual emissions may be neutralised through high-quality carbon credits to achieve our net-zero target in 2050.",
+      "end_line": 199,
+      "end_text": "We do not currently intend to use carbon offsets to meet our science-based targets. However, under the SBTi Corporate Net-Zero Standard, up to 10 per cent of residual emissions may be neutralised through high-quality carbon credits to achieve our net-zero target in 2050.",
+      "themes": [
+        "MT.carbon_credits",
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p16",
+      "start_line": 201,
+      "start_text": "- Emissions from suppliers in the manufacture and delivery of goods and services we procure. These include the building and maintaining of our mobile and fixed networks, as well as devices we sell to our customers.",
+      "end_line": 203,
+      "end_text": "- Emissions from our customers using the products and services we provide.",
+      "themes": [
+        "MT.ghg_emissions",
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p17",
+      "start_line": 205,
+      "start_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
+      "end_line": 205,
+      "end_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p18",
+      "start_line": 211,
+      "start_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "end_line": 211,
+      "end_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "themes": [
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p19",
+      "start_line": 213,
+      "start_text": "Energy (TJ) and GHG emissions $\\mathrm{(k t C O_{2}-e)}$",
+      "end_line": 227,
+      "end_text": "Note: Detailed calculation methodology can be found within the notes to the climate statements, located on the Investor Relations section of our website.",
+      "themes": [
+        "MT.ghg_emissions",
+        "MT.target_performance",
+        "MT.ghg_methodology"
+      ],
+      "evidence_role": "table"
+    },
+    {
+      "id": "p20",
+      "start_line": 228,
+      "start_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
+      "end_line": 228,
+      "end_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
+      "themes": [
+        "MT.ghg_emissions"
+      ],
+      "evidence_role": "footnote"
+    },
+    {
+      "id": "p21",
+      "start_line": 230,
+      "start_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
+      "end_line": 230,
+      "end_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
+      "themes": [
+        "MT.ghg_emissions",
+        "MT.target_performance"
+      ],
+      "evidence_role": "footnote"
+    },
+    {
+      "id": "p22",
+      "start_line": 232,
+      "start_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
+      "end_line": 232,
+      "end_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
+      "themes": [
+        "MT.ghg_emissions"
+      ],
+      "evidence_role": "footnote"
+    },
+    {
+      "id": "p23",
+      "start_line": 234,
+      "start_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
+      "end_line": 234,
+      "end_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
+      "themes": [
+        "MT.ghg_methodology",
+        "MT.ghg_emissions"
+      ],
+      "evidence_role": "relief_or_exemption"
+    },
+    {
+      "id": "p24",
+      "start_line": 236,
+      "start_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
+      "end_line": 236,
+      "end_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
+      "themes": [
+        "MT.other_metrics",
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p25",
+      "start_line": 238,
+      "start_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "end_line": 238,
+      "end_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "themes": [
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p26",
+      "start_line": 240,
+      "start_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
+      "end_line": 240,
+      "end_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
+      "themes": [
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    }
+  ],
+  "final_coverage": [
+    {
+      "theme": "MT.ghg_emissions",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 219
+        },
+        {
+          "n": 2,
+          "status": "absent"
+        }
+      ],
+      "note": "The table reports Scope 1, location- and market-based Scope 2, and Scope 3 emissions for 2025, 2024 and the 2021 base year. Group versus other-investee split for Scopes 1 and 2 is not stated. Scope 3 transition relief is claimed at line 234.",
+      "supporting_proposals": [
+        "p14",
+        "p16",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23"
+      ],
+      "outcome": "partially_disclosed",
+      "unmet_essentials": [
+        2
+      ]
+    },
+    {
+      "theme": "MT.ghg_methodology",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "pointer_only",
+          "line": 226
+        },
+        {
+          "n": 2,
+          "status": "absent"
+        }
+      ],
+      "note": "Calculation methodology is pointed to in the notes, and Scope 3 methodology is stated to remain the same as prior years under the claimed transition relief. The measurement basis/standard actually used and the general boundary are not otherwise specified in this packet.",
+      "supporting_proposals": [
+        "p1",
+        "p19",
+        "p23"
+      ],
+      "outcome": "partially_disclosed",
+      "unmet_essentials": [
+        1,
+        2
+      ]
+    },
+    {
+      "theme": "MT.financed_emissions",
+      "packet_status": "out_of_scope",
+      "note": "The packet identifies TPG Telecom as a telecommunications company, not an asset manager, commercial bank or insurer.",
+      "supporting_proposals": [],
+      "outcome": "not_applicable"
+    },
+    {
+      "theme": "MT.targets",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 2,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 3,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 4,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 5,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 6,
+          "status": "present",
+          "line": 185
+        },
+        {
+          "n": 7,
+          "status": "present",
+          "line": 199
+        }
+      ],
+      "note": "The packet states group-wide renewable electricity and GHG targets, including scope, objective, endpoints and base year for emissions-reduction targets. The net-zero target is stated, and line 199 says carbon offsets are not currently intended for the science-based targets while allowing possible credits for residual emissions toward the 2050 net-zero target.",
+      "supporting_proposals": [
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p15"
+      ],
+      "outcome": "disclosed"
+    },
+    {
+      "theme": "MT.target_performance",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 211
+        }
+      ],
+      "note": "The packet reports renewable electricity target achievement and emissions figures over multiple years, with narrative changes in energy and emissions. It does not give an individual performance update for every stated target.",
+      "supporting_proposals": [
+        "p2",
+        "p4",
+        "p5",
+        "p18",
+        "p19",
+        "p21",
+        "p24",
+        "p25",
+        "p26"
+      ],
+      "outcome": "disclosed"
+    },
+    {
+      "theme": "MT.carbon_credits",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 199
+        },
+        {
+          "n": 2,
+          "status": "absent"
+        }
+      ],
+      "note": "The packet says offsets are not currently intended for the science-based targets, while up to 10 per cent of residual emissions may be neutralised with high-quality carbon credits for the 2050 net-zero target. Credit type and certifying/verification scheme are not stated. [corrected by reflection: Proposal p4 (line 164) discusses renewable power purchase agreements and Large-scale Generation Certificates (LGCs). LGCs are renewable energy certificates, not carbon credits, and the passage contains no discussion of offsetting, carbon credits, or neutralisation of emissions. It is therefore not valid supporting evidence for MT.carbon_credits and should be dropped from its supporting proposals. The partially_disclosed outcome remains grounded on p15 (line 199), which is independently verified and correctly addresses essential 1.]",
+      "supporting_proposals": [
+        "p15"
+      ],
+      "outcome": "partially_disclosed",
+      "unmet_essentials": [
+        2
+      ]
+    },
+    {
+      "theme": "MT.other_metrics",
+      "packet_status": "has_content",
+      "essentials": [
+        {
+          "n": 1,
+          "status": "present",
+          "line": 236
+        },
+        {
+          "n": 2,
+          "status": "pointer_only",
+          "line": 156
+        }
+      ],
+      "note": "The quantified 8 per cent energy-consumption reduction is presented as a climate-related metric, but its own definition or the entity's stated judgement/rationale for using it is not given in-packet. Methodologies and definitions are generically pointed to elsewhere.",
+      "supporting_proposals": [
+        "p1",
+        "p24"
+      ],
+      "outcome": "partially_disclosed",
+      "unmet_essentials": [
+        2
+      ]
+    }
+  ],
+  "candidate_cross_references": [
+    {
+      "theme": "MT.ghg_methodology",
+      "line": 156,
+      "refers_to": "the notes to the climate statements, located on the Investor Relations section of the TPG Telecom website"
+    },
+    {
+      "theme": "MT.ghg_methodology",
+      "line": 226,
+      "refers_to": "the notes to the climate statements, located on the Investor Relations section of the website"
+    }
+  ]
+}

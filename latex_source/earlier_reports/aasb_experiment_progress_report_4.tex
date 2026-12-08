@@ -1,0 +1,328 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage[toc,page]{appendix}
+\usepackage{tocbibind}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{longtable,booktabs,xcolor,pifont,multirow}
+\newcommand{\cmark}{\ding{51}}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{fvextra}
+\usepackage{csquotes}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[C]{\textcolor{red}{\textsf{\textbf{OFFICIAL}}}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{AASB S2 Tagging Experiments -- Progress Report 4}
+\author{Andrew Terhorst}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\large
+\textbf{SUMMARY POINTS}
+\end{center}
+
+\begin{itemize}
+  \item A systematic two-step assessment of the AASB~S2 guidance landscape was conducted across 15 documents: six illustrative example publications and nine general guidance documents.
+  \item Step~1 established which AASB~S2 disclosure clauses are cited in each document. Step~2 used an LLM to assess the quality of explanation where citations exist, with one LLM call per document covering all cited clauses simultaneously.
+  \item Combining these two steps, each of the 122 leaf-level disclosure clauses was classified into one of three categories: no guidance exists (Category~A, 14 clauses), guidance exists but is inadequate (Category~B, 15 clauses), or guidance exists and is adequate (Category~C, 93 clauses).
+  \item Strategy and Metrics~\&~Targets are equally affected, each with approximately 27\% of leaf clauses lacking adequate guidance. Risk Management is fully covered; Governance has no confirmed gaps.
+  \item The most critical Category~A gaps centre on quantitative scenario analysis sub-clauses (\texttt{S2.22(a)(iii)}, \texttt{S2.22(b)(ii)}) and one climate risk identification sub-clause (\texttt{S2.9(e)}), none of which is cited or explained in any assessed document.
+  \item A key finding from the quality assessment is that citation does not imply adequate explanation: several Category~B clauses are cited in five or more documents yet score zero out of six because documents reference clause numbers in passing without providing interpretive content.
+  \item For preparers and automated systems requiring comprehensive illustrative guidance, KPMG and EY Quality Holdings are the strongest primary references, supplemented by the ISSB Transition Plan Guidance for Strategy pillar requirements.
+\end{itemize}
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+\section{Introduction}
+
+This report is the fourth in a series documenting a research programme at CSIRO Data61 in collaboration with the Australian Accounting Standards Board (AASB), investigating the use of AI for climate-related financial disclosure analysis under AASB~S2.
+
+Progress Report~1 evaluated whether embedding models alone could identify AASB~S2 disclosure obligations from report text. Four models were tested --- a commercial general-purpose model (\texttt{text-embedding-3-large}), an open-source general-purpose model (GTE-large), and two domain-specialised models trained on legal and climate corpora (LegalBERT and ClimateBERT). The key finding was that embedding-based retrieval plateaus at approximately 30\% recall at the page level, regardless of model choice or text segmentation strategy. This hard ceiling indicated that retrieval alone is insufficient for reliable automated tagging.
+
+Progress Report~2 introduced a full multi-stage LLM pipeline to break this ceiling. The pipeline combines hybrid retrieval (dense embeddings and BM25) with structured LLM-based clause assignment, achieving F1~$=$~0.552 on the AirTrunk Climate and Nature-Related Risk Report (2025). To ground the LLM in concrete examples of how AASB~S2 requirements are expressed in practice, an EY illustrative disclosure example \citep{EY2025AASBS2Illustrative} was indexed as a source of few-shot examples during the tagging stage. Clause-level diagnostic analysis identified 19 clauses with systematic miss rates above 50\%, attributable to two root causes: structural presentation of disclosures in dense multi-row tables, and insufficient illustrative grounding for specific sub-clauses in the EY document.
+
+Progress Report~3 extended the pipeline evaluation to the Woodside Energy Annual Report 2025, using the same EY illustrative grounding. Overall performance generalised across reporting entities (F1~$=$~0.512), and nine clauses replicated as high-miss failures across both reports. Because these failures appear in two independent entities from different sectors and reporting styles, the root causes are structural --- reflecting genuine gaps in AASB~S2 guidance and illustrative materials rather than limitations of the underlying model.
+
+This report follows directly from that conclusion. Rather than continuing to tune the pipeline, the investigation turns to the guidance corpus itself. Two questions motivate the assessment. First: what guidance currently exists for AASB~S2 preparers, and how comprehensive is it across the 122 leaf-level disclosure obligations? Second: was the EY illustrative document used in Progress Reports~2 and~3 an adequate source of few-shot grounding, and where did it leave specific clauses without substantive illustrative support?
+
+The assessment covers 15 documents across two types, described in Section~\ref{sec:method}. The findings are presented in Sections~\ref{sec:results} and \ref{sec:gaps}. Section~\ref{sec:implications} draws out implications for guidance development and provides concrete recommendations on which documents preparers should prioritise.
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{The AASB S2 Taxonomy}
+
+AASB~S2 is structured as a hierarchy of disclosure obligations. At the highest level, requirements are organised into four thematic pillars defined by the standard: Governance, Strategy, Risk Management, and Metrics~\&~Targets. This four-pillar structure originates in the Task Force on Climate-related Financial Disclosures (TCFD) recommendations and was formally consolidated into the ISSB framework with the publication of IFRS~S1 and IFRS~S2 in 2023.
+
+Within each pillar, disclosure requirements are expressed as numbered paragraphs, which may be further decomposed into lettered and numbered sub-clauses to varying depths. For example, paragraph~29 of AASB~S2 includes sub-clauses \texttt{S2.29(a)} through \texttt{S2.29(g)}, and \texttt{S2.29(a)} itself contains further nested sub-clauses down to \texttt{S2.29(a)(i)(1)}.
+
+To support systematic assessment, this hierarchical structure is represented as a formal taxonomy. The taxonomy enumerates all prescriptive disclosure obligations in AASB~S2 and encodes their relationships (pillar membership and parent--child structure), providing the reference space against which guidance coverage can be evaluated.
+
+For the purposes of this analysis, the unit of assessment is the \emph{leaf clause}: the terminal node of the taxonomy hierarchy, representing the most granular independently verifiable disclosure obligation. Parent clauses are not assessed directly when they have children, as their requirements are fully specified by those lower-level clauses.
+
+The taxonomy comprises 122 leaf clauses across the four pillars: Governance (9 clauses), Strategy (56 clauses), Risk Management (10 clauses), and Metrics~\&~Targets (47 clauses). Each clause is annotated with its paragraph anchor, parent hierarchy, and thematic pillar. In addition, a plain-English explanation of each clause's disclosure intent was generated using a large language model and appended to the clause text. This enrichment makes the practical meaning of each requirement explicit and supports the quality assessment in Step~2.
+
+This taxonomy constitutes the reference inventory against which all coverage and quality findings in this report are measured. Provisions that do not form part of the prescriptive disclosure hierarchy --- such as transitional arrangements or appendix guidance --- are out of scope.
+
+\subsection{Two Types of Guidance}
+
+AASB~S2 preparers can draw on two distinct types of published guidance, each serving a different purpose.
+
+\textit{Illustrative example documents} are worked-example reports that show how an entity might structure its climate disclosures. They are built around specific disclosure requirements: each section of the example report is explicitly linked to one or more AASB~S2 clauses, typically through margin annotations or inline references. Their purpose is to demonstrate what a compliant disclosure looks like in practice. Six such documents were assessed, published by KPMG, EY (two publications), PwC, the ISSB, and an Australian sustainability reporting service.
+
+\textit{General guidance documents} explain the intent, rationale, and regulatory context of the standard. Documents in this category are written to help preparers understand \textit{why} requirements exist and how they relate to one another, rather than to show \textit{what} a compliant disclosure looks like. They do not systematically annotate specific clauses. Nine such documents were assessed, spanning Australian regulatory guidance \citep{ASICRG280}, ISSB interpretive material \citep{ISSBBfC2023}, ISSB educational materials on transition plans, GHG emissions, and financial effects, Australian prudential guidance, and two further documents on material information disclosure.
+
+This distinction has a direct consequence for assessment. For an illustrative document, the absence of a clause citation is meaningful: a document designed to demonstrate compliance that does not reference a particular clause almost certainly does not illustrate it. For a general guidance document, the relationship between citation frequency and coverage is weaker: a document may explain a requirement thoroughly without ever citing its paragraph number. A purely quantitative citation count is therefore an insufficient instrument for either document type --- which motivates the two-step assessment described below.
+
+\subsection{Step 1 --- Clause Citation Coverage}
+
+An automated extraction pipeline identified AASB~S2 clause references in each PDF document. The pipeline handles the full range of citation styles observed across document types: prefixed margin annotations (\texttt{AASB S2.14(a)(i)--(v)}), IFRS-prefixed citations normalised to AASB paragraph numbering (which is identical for core content), bare clause references (\texttt{S2.14(b)}), and inline body text references such as \textit{paragraph~14(b) of AASB S2}. A taxonomy-guided disambiguation step resolves ambiguous continuation tokens by testing all candidate resolutions against the known taxonomy and selecting the match that corresponds to a valid clause anchor.
+
+The result of Step~1 is a coverage matrix: for each of the 122 leaf-level disclosure clauses, which documents cite it and on which pages.
+
+\subsection{Step 2 --- Quality Scoring}
+
+Citation establishes that a clause is present in a document, but not that it is explained well. A clause may be annotated in the margin of an illustrative report yet receive only a passing mention in the surrounding text. A general guidance document may discuss the intent of a requirement in depth without ever naming its paragraph number. Step~2 addresses this by assessing the quality of explanation for every cited clause in every document.
+
+For each document, the text of all pages that contain citations was extracted and submitted together with the full list of cited clauses to a large language model (\texttt{gpt-4.1}, Azure OpenAI). This design --- one LLM call per document covering all cited clauses simultaneously --- makes the assessment tractable while preserving the full document context available for each clause. The LLM was provided with the clause text and its plain-English explanation, and assessed each cited clause on three dimensions:
+
+\begin{itemize}
+  \item \textbf{Substantiveness} (0--2): does the document provide meaningful interpretive content beyond restating the clause text? A score of 0 indicates the passage adds no interpretive value; 1 indicates some interpretation is present; 2 indicates substantive explanation of what the clause requires in practice.
+  \item \textbf{Worked example} (0--2): does the document include a concrete, realistic example of how the clause applies? A score of 0 indicates no example; 1 indicates a partial or implicit example; 2 indicates a complete, realistic worked example.
+  \item \textbf{Sub-clause differentiation} (0--2): where the clause has sub-clauses, are their individual obligations clearly distinguished? A score of 0 indicates sub-clauses are conflated or not individually addressed; 1 indicates partial differentiation; 2 indicates clear individual treatment. Clauses with no sub-clauses receive a score of 2 automatically.
+\end{itemize}
+
+Scores across the three dimensions are summed to give a total quality score out of 6 per document--clause pair. The highest score achieved by any document for a given clause is taken as the best available explanation of that clause in the assessed corpus.
+
+\subsection{Classification into Categories}
+
+Combining Steps~1 and~2, each of the 122 leaf clauses was assigned to one of three categories based on the best guidance available across all 15 documents:
+
+\begin{itemize}
+  \item \textbf{Category A --- No guidance exists.} The clause is not cited in any of the 15 assessed documents. The absence of citation is itself sufficient to confirm a guidance gap.
+  \item \textbf{Category B --- Guidance exists but is inadequate.} The clause is cited in at least one document, but the best quality score achieved across all citing documents is 2 or below out of 6. While the clause has some presence in the guidance corpus, no document explains it with sufficient substantiveness, worked examples, or sub-clause differentiation to be genuinely useful to a preparer.
+  \item \textbf{Category C --- Guidance exists and is adequate.} The clause is cited in at least one document and the best quality score achieved is above 2 out of 6, indicating that at least one document provides a reasonably substantive explanation.
+\end{itemize}
+
+Categories A and B together constitute confirmed guidance gaps. Category C does not imply that guidance is comprehensive or uniformly good --- only that adequate guidance exists in at least one place.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Overall Distribution}
+
+Table~\ref{tab:overall} summarises the distribution of clauses across the three categories by pillar.
+
+\begin{table}[H]
+\centering
+\caption{Distribution of AASB S2 leaf clauses by guidance adequacy category.}
+\label{tab:overall}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Pillar} & \textbf{Total leaves} & \textbf{Cat A} & \textbf{Cat B} & \textbf{Cat C} \\
+\midrule
+Governance          & 9  & 0  & 0  & 9  \\
+Strategy            & 56 & 10 & 5  & 41 \\
+Risk Management     & 10 & 0  & 1  & 9  \\
+Metrics \& Targets  & 47 & 4  & 9  & 34 \\
+\midrule
+\textbf{Total}      & \textbf{122} & \textbf{14} & \textbf{15} & \textbf{93} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across the full standard, 29 of 122 leaf clauses (24\%) have inadequate guidance. Governance has complete coverage. Risk Management has one Category~B clause. Strategy and Metrics~\&~Targets are equally affected, with 27\% of their leaf clauses lacking adequate guidance.
+
+\subsection{Illustrative Document Coverage}
+
+Table~\ref{tab:illustrative} reports clause citation coverage across the six illustrative documents, disaggregated by pillar.
+
+\begin{table}[H]
+\centering
+\caption{Illustrative document leaf coverage by AASB S2 disclosure pillar (\%).}
+\label{tab:illustrative}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Pillar (leaves)} & \textbf{KPMG} & \textbf{EY QH} & \textbf{EY GG} & \textbf{PwC} & \textbf{ISSB} & \textbf{SR 2025} \\
+\midrule
+Governance (9)          & 100.0 & 88.9 & 88.9 & 77.8 & 77.8 & 55.6 \\
+Strategy (56)           & 60.7  & 44.6 & 41.1 & 37.5 & 33.9 & 46.4 \\
+Risk Management (10)    & 90.0  & 90.0 & 90.0 & 80.0 & 70.0 & 90.0 \\
+Metrics \& Targets (47) & 76.6  & 70.2 & 68.1 & 55.3 & 51.1 & 21.3 \\
+\midrule
+\textbf{Overall (122)}  & \textbf{72.1} & \textbf{61.5} & \textbf{59.0} & \textbf{50.8} & \textbf{46.7} & \textbf{41.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Coverage ranges from 41.0\% to 72.1\%. No single document covers the full taxonomy. The Strategy pillar is consistently the weakest: even KPMG at 60.7\% leaves approximately 22 Strategy leaf clauses without any illustrative grounding.
+
+\subsection{General Guidance Document Coverage}
+
+Table~\ref{tab:guidance} reports citation coverage for the nine general guidance documents.
+
+\begin{table}[H]
+\centering
+\caption{General guidance document coverage against the AASB S2 taxonomy (122 leaf nodes).}
+\label{tab:guidance}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Document} & \textbf{Refs found} & \textbf{Leaves matched} & \textbf{Leaf coverage} \\
+\midrule
+ISSB Transition Plan Guidance (2025)              & 38 & 19 & 15.6\% \\
+ISSB Basis for Conclusions on IFRS S2 (2023)      & 35 & 15 & 12.3\% \\
+ISSB Accompanying Guidance Part B (2023)          & 22 & 9  & 7.4\%  \\
+ASIC Regulatory Guide 280 (2025)                  & 16 & 7  & 5.7\%  \\
+CRROS: Disclosure of Material Information (2026)  & 9  & 6  & 4.9\%  \\
+ISSB GHG Emissions Educational Material (2025)    & 6  & 4  & 3.3\%  \\
+ISSB Nature and Social Aspects (2023)             & 5  & 2  & 1.6\%  \\
+ISSB Anticipated Financial Effects (2025)         & 3  & 2  & 1.6\%  \\
+APRA CPG 229 Climate Change Financial Risks       & 2  & 1  & 0.8\%  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Clause-citation coverage is low across all general guidance documents (0.8--15.6\%). As discussed in Section~\ref{sec:method}, this reflects the nature of these documents rather than inadequacy: they explain interpretive intent and regulatory context, and do not cite clauses systematically. The transition plan guidance is the strongest performer, with 15.6\% leaf coverage and particular strength in the Strategy pillar (23.2\% of Strategy leaves), directly relevant to the identified gap clusters.
+
+\section{Guidance Gaps}
+\label{sec:gaps}
+
+\subsection{Category A --- No Guidance Exists}
+
+Table~\ref{tab:cat_a} lists the 14 clauses not cited in any of the 15 assessed documents.
+
+\begin{table}[H]
+\centering
+\caption{Category A clauses --- not cited in any assessed document.}
+\label{tab:cat_a}
+\begin{tabular}{llp{7.5cm}}
+\toprule
+\textbf{Clause} & \textbf{Pillar} & \textbf{Subject matter} \\
+\midrule
+S2.9(e)           & Strategy           & Climate risk identification: changes in assessment \\
+S2.18(a)          & Strategy           & Climate resilience: assumptions used \\
+S2.21(a)          & Strategy           & Current financial effects: basis of presentation \\
+S2.22(a)(iii)(2)  & Strategy           & Scenario analysis: quantitative inputs and assumptions \\
+S2.22(a)(iii)(3)  & Strategy           & Scenario analysis: quantitative outputs \\
+S2.22(b)(ii)(1)   & Strategy           & Scenario analysis: time horizons \\
+S2.22(b)(ii)(2)   & Strategy           & Scenario analysis: scenario assumptions \\
+S2.22(b)(ii)(3)   & Strategy           & Scenario analysis: scenario outputs \\
+S2.22(b)(ii)(4)   & Strategy           & Scenario analysis: financial position impacts \\
+S2.22(b)(ii)(5)   & Strategy           & Scenario analysis: strategic response \\
+S2.28(a)          & Metrics \& Targets & Transition risk metrics: type and basis \\
+S2.28(b)          & Metrics \& Targets & Transition risk metrics: calculation methodology \\
+S2.30             & Metrics \& Targets & Remuneration linked to climate considerations \\
+S2.31             & Metrics \& Targets & Industry-based metrics: cross-industry \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dominant cluster is quantitative scenario analysis outputs: \texttt{S2.22(a)(iii)(2/3)} and \texttt{S2.22(b)(ii)(1--5)} require quantitative outputs, assumptions, and time horizon disclosures absent from all 15 assessed documents. These are among the most technically demanding requirements in the standard. Three further clauses --- \texttt{S2.9(e)}, \texttt{S2.18(a)}, and \texttt{S2.21(a)} --- relate to the methodological basis of climate risk identification and financial effects assessment, areas where preparers would most benefit from concrete worked examples.
+
+\subsection{Category B --- Guidance Exists but is Inadequate}
+
+Table~\ref{tab:cat_b} lists the 15 clauses cited in at least one document but with a best quality score of 2 or below out of 6.
+
+\begin{table}[H]
+\centering
+\caption{Category B clauses --- cited but inadequately explained (best score $\leq$ 2/6).}
+\label{tab:cat_b}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Clause} & \textbf{Pillar} & \textbf{Docs citing} & \textbf{Best score} & \textbf{Best document} \\
+\midrule
+S2.12             & Strategy           & 5 & 2/6 & EY QH  \\
+S2.19(a)          & Strategy           & 2 & 2/6 & RG280  \\
+S2.23             & Strategy           & 3 & 2/6 & EY QH  \\
+S2.9(b)           & Strategy           & 1 & 0/6 & ISSB Trans \\
+S2.9(d)           & Strategy           & 1 & 0/6 & ISSB Trans \\
+S2.26             & Risk Management    & 4 & 0/6 & EY QH  \\
+S2.29(g)(i)       & Metrics \& Targets & 3 & 2/6 & KPMG   \\
+S2.29(g)(ii)      & Metrics \& Targets & 3 & 2/6 & KPMG   \\
+S2.32             & Metrics \& Targets & 3 & 2/6 & KPMG   \\
+S2.33(b)          & Metrics \& Targets & 5 & 0/6 & KPMG   \\
+S2.33(e)          & Metrics \& Targets & 5 & 0/6 & KPMG   \\
+S2.36(b)          & Metrics \& Targets & 3 & 2/6 & KPMG   \\
+S2.36(c)          & Metrics \& Targets & 3 & 2/6 & KPMG   \\
+S2.36(e)(iii)     & Metrics \& Targets & 2 & 1/6 & EY QH  \\
+S2.37             & Metrics \& Targets & 1 & 0/6 & APRA   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A critical pattern emerges: several clauses score zero out of six in their best document despite being cited multiple times. \texttt{S2.9(b)} and \texttt{S2.9(d)} appear only in a mapping table in the ISSB transition plan guidance, with no accompanying explanation. \texttt{S2.33(b)} and \texttt{S2.33(e)} are cited in five documents each yet consistently receive zero scores --- the LLM assessment found that surrounding text describes capital allocation and target-setting at a high level without addressing the specific sub-clause obligations. This confirms the central finding of the quality assessment: citation frequency is not a reliable proxy for guidance quality.
+
+\section{Implications for Guidance Development}
+\label{sec:implications}
+
+The findings identify three guidance development priorities ordered by severity.
+
+\textbf{Develop new illustrative examples for Category~A clauses.} The 14 Category~A clauses have no illustrative or explanatory grounding anywhere in the assessed corpus. Priority should be given to the quantitative scenario analysis sub-clauses (\texttt{S2.22(a)(iii)}, \texttt{S2.22(b)(ii)}), which require worked examples showing how quantitative scenario outputs, assumptions, and time horizons should be presented. The transition risk metrics sub-clauses (\texttt{S2.28(a/b)}) and remuneration linkage (\texttt{S2.30}) are also absent from all guidance despite being substantive disclosure requirements.
+
+\textbf{Address the citation-without-explanation problem in Category~B.} For clauses such as \texttt{S2.33(b)}, \texttt{S2.33(e)}, \texttt{S2.9(b)}, and \texttt{S2.9(d)}, existing guidance cites the clause number without providing meaningful content. Simply adding more documents that cite these clauses will not address the gap. What is needed is targeted explanatory content --- worked examples that demonstrate the specific disclosure obligation, distinct from adjacent sub-clauses.
+
+\textbf{Recognise the appropriate role of general guidance.} General guidance documents explain intent and regulatory context; their low citation counts are not evidence of inadequacy. The transition plan guidance is the strongest general guidance document assessed, with 19 leaves covered and meaningful Strategy pillar content. However, even this document contributes primarily through mapping tables rather than substantive explanation, as evidenced by the zero scores for \texttt{S2.9(b)} and \texttt{S2.9(d)}.
+
+\section{Summary and Recommendations}
+
+This report presents a systematic assessment of the AASB~S2 guidance landscape across 122 leaf-level disclosure clauses and 15 documents. Using a two-step methodology combining automated clause-citation extraction with LLM-based quality scoring, each clause was classified as having no guidance (Category~A, 14 clauses), inadequate guidance (Category~B, 15 clauses), or adequate guidance (Category~C, 93 clauses).
+
+The 29 confirmed guidance gaps (24\% of the standard) are split between the Strategy and Metrics~\&~Targets pillars. The central finding is that citation frequency understates the true guidance deficit: several Category~B clauses are cited across five or more documents yet receive zero quality scores, because references are passing rather than substantive. Adequate guidance requires not just citation but explanation, worked examples, and sub-clause differentiation.
+
+\subsection{Recommended Documents for Preparers}
+
+Based on the assessment, the following guidance hierarchy is recommended for AASB~S2 preparers.
+
+\textbf{Primary illustrative references.} KPMG's IFRS S2 Implementation Guidance (2025) is the strongest single document assessed, covering 72.1\% of leaf clauses with comprehensive Governance (100\%), Risk Management (90\%), and Metrics~\&~Targets (76.6\%) coverage. The EY Quality Holdings AASB~S2 illustrative report (2025) provides the best available grounding for Australian-specific disclosure context at 61.5\% leaf coverage. Together, these two documents provide the broadest combined illustrative coverage currently available and are recommended as the primary reference set for preparers and for automated tagging pipelines requiring few-shot grounding.
+
+\textbf{Strategy pillar supplement.} The ISSB Transition Plan Guidance (2025) is the strongest general guidance document for Strategy pillar requirements, covering 23.2\% of Strategy leaves and providing interpretive context for transition planning and scenario analysis disclosures. It should be used alongside the illustrative references for Strategy-heavy disclosures, with the caveat that it contributes mapping tables rather than worked examples for the most granular sub-clauses.
+
+\textbf{Regulatory context.} ASIC Regulatory Guide~280 and the ISSB Basis for Conclusions on IFRS~S2 provide important regulatory and interpretive context respectively, though neither should be relied upon as a primary source of clause-level guidance. RG~280 in particular provides useful interpretation of proportionality mechanisms and enforcement expectations that sit outside the scope of illustrative documents.
+
+\textbf{Gaps no document addresses.} For the 14 Category~A clauses and the 15 Category~B clauses with zero or near-zero quality scores, no currently available document provides adequate guidance. Preparers working with quantitative scenario analysis (\texttt{S2.22(a)(iii)}, \texttt{S2.22(b)(ii)}), transition risk metrics (\texttt{S2.28(a/b)}), and climate risk identification process disclosures (\texttt{S2.9(b)--(e)}) should be aware that they are operating without established illustrative precedent and will need to exercise significant judgement.
+
+\subsection{Next Steps}
+
+\begin{itemize}
+  \item \textbf{Develop targeted illustrative examples for Category~A clauses.} Priority: \texttt{S2.22(a)(iii)}, \texttt{S2.22(b)(ii)} (quantitative scenario analysis outputs), \texttt{S2.28(a/b)} (transition risk metrics), and \texttt{S2.30} (remuneration linkage to climate). These are technically demanding requirements for which preparers currently have no concrete reference point.
+
+  \item \textbf{Develop substantive explanatory content for zero-scoring Category~B clauses.} Focus on \texttt{S2.33(b)}, \texttt{S2.33(e)}, \texttt{S2.9(b)}, and \texttt{S2.9(d)} --- clauses that are widely cited but never substantively explained. New content should demonstrate each specific obligation independently of adjacent sub-clauses, with explicit examples showing what compliant disclosure looks like.
+
+  \item \textbf{Update the pipeline illustrative grounding.} Progress Reports~2 and~3 used the EY Quality Holdings document as the sole source of few-shot grounding. Based on this assessment, replacing or supplementing this with KPMG's ISG document --- which covers 12 additional leaf clauses and scores higher on quality for Strategy and M\&T --- would be expected to reduce miss rates for the identified high-miss clauses.
+
+  \item \textbf{Expand the document corpus.} Apply the assessment pipeline to additional illustrative documents from Deloitte and Grant Thornton to test whether the identified gaps are consistent across a broader range of published guidance.
+
+  \item \textbf{Extend to industry-specific guidance.} SASB standards for relevant industries may address some Metrics~\&~Targets gaps, particularly for transition risk metrics (\texttt{S2.28}) and industry-based metrics (\texttt{S2.37}).
+\end{itemize}
+
+\bibliography{references}
+\bibliographystyle{apalike}
+
+\end{document}

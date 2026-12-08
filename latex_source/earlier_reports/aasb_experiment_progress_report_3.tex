@@ -1,0 +1,258 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage[toc,page]{appendix}
+\usepackage{tocbibind}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{longtable,booktabs,xcolor,pifont,multirow}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{fvextra}
+\usepackage{csquotes}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[C]{\textcolor{red}{\textsf{\textbf{OFFICIAL}}}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{AASB S2 Tagging Experiments -- Progress Report 3}
+\author{Andrew Terhorst}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\large
+\textbf{SUMMARY POINTS}
+\end{center}
+
+\begin{itemize}
+  \item The multi-stage LLM tagging pipeline was applied to a second climate disclosure report --- the Woodside Energy Annual Report 2025 --- to test whether findings from the AirTrunk evaluation generalise across reporting entities.
+  \item Overall F1 on Woodside (0.512) is comparable to AirTrunk (0.552), despite Woodside being a substantially denser disclosure task (13.3 gold tags per page vs 7.9 for AirTrunk).
+  \item Nine clauses exhibit high miss rates on both reports. These replicated failures represent strong evidence of systematic gaps in AASB S2 guidance and illustrative examples, independent of any single entity's disclosure style.
+  \item The pillar pattern differs markedly between reports --- Governance performance drops from F1 0.933 (AirTrunk) to 0.576 (Woodside), while Strategy improves from 0.494 to 0.503 --- suggesting that pillar-level performance is sensitive to disclosure style and scope rather than reflecting stable pipeline characteristics.
+\end{itemize}
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+\section{Purpose and Scope}
+
+Progress Reports 1 and 2 established an embedding and LLM-based tagging pipeline for AASB~S2 climate disclosure assessment, evaluated on the AirTrunk Climate and Nature-Related Risk Report (2025). Progress Report~1 tested embedding model selection and established a retrieval baseline. Progress Report~2 introduced a full multi-stage LLM pipeline achieving F1~$= 0.552$ on AirTrunk, and identified 19 clauses with systematic miss rates attributable to disclosure structure and illustrative coverage gaps.
+
+This report extends the evaluation to a second report --- the Woodside Energy Annual Report 2025 --- to address two questions:
+
+\begin{enumerate}
+  \item Does the pipeline generalise? That is, does overall tagging performance hold up on a different report with a different disclosure style and scope?
+  \item Do the same clauses fail? If high miss rates replicate across two independent reports, this is strong evidence that the root cause lies in the standard or its guidance rather than in any one entity's disclosure approach.
+\end{enumerate}
+
+No changes were made to the pipeline between the two evaluations. The same model, retrieval parameters, prompts, and illustrative examples were used throughout.
+
+\section{Dataset Comparison}
+
+Table~\ref{tab:datasets} summarises key differences between the two evaluation datasets.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of evaluation datasets.}
+\label{tab:datasets}
+\begin{tabular}{lcc}
+\toprule
+& \textbf{AirTrunk} & \textbf{Woodside} \\
+\midrule
+Report & Climate and Nature-Related Risk Report 2025 & Annual Report 2025 \\
+Pages evaluated & 29 & 27 \\
+Evaluable gold tags & 230 & 358 \\
+Gold tags per page (avg) & 7.9 & 13.3 \\
+Unique clauses in gold & 83 & 77 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Woodside's higher tag density reflects a more comprehensive disclosure scope and a more integrated reporting style. Notably, Woodside's climate disclosures are embedded within the Annual Report rather than a standalone climate report, which means disclosure content is spread across a wider range of page types and narrative contexts.
+
+\section{Overall Performance Comparison}
+
+Table~\ref{tab:overall} reports overall pipeline performance on both reports.
+
+\begin{table}[H]
+\centering
+\caption{Overall pipeline performance by report.}
+\label{tab:overall}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Report} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+AirTrunk  & 0.609 & 0.549 & 0.552 \\
+Woodside  & 0.563 & 0.514 & 0.512 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The F1 drop from 0.552 to 0.512 is modest given that Woodside presents a substantially harder retrieval task --- 68\% more gold tags per page means the pipeline must recover more clauses per page to achieve the same recall. The result indicates that the pipeline generalises reasonably well across reporting entities and disclosure styles.
+
+\section{Performance by Pillar}
+
+Table~\ref{tab:pillar} reports performance disaggregated by AASB~S2 disclosure pillar for both reports.
+
+\begin{table}[H]
+\centering
+\caption{Performance by AASB S2 disclosure pillar.}
+\label{tab:pillar}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Pillar} & \textbf{AT Precision} & \textbf{AT F1} & \textbf{WDS Precision} & \textbf{WDS F1} \\
+\midrule
+Governance          & 0.875 & 0.933 & 0.542 & 0.576 \\
+Metrics and Targets & 0.883 & 0.820 & 0.562 & 0.484 \\
+Risk Management     & 0.639 & 0.745 & 0.492 & 0.451 \\
+Strategy            & 0.577 & 0.494 & 0.564 & 0.503 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pillar pattern shifts substantially between reports. Governance drops from F1~0.933 to 0.576. This reflects the difference in scope: AirTrunk's evaluation set contained only one Governance page, making the high F1 unrepresentative. Woodside has four Governance pages and provides a more robust estimate of pipeline performance on this pillar.
+
+Strategy is the most stable pillar across reports (0.494 vs 0.503), suggesting the pipeline handles strategic planning disclosures consistently regardless of reporting entity. Risk Management and Metrics~\&~Targets both decline on Woodside, consistent with the higher tag density on those pages requiring the pipeline to recover more clauses simultaneously.
+
+\section{Clause-Level Diagnostic: Woodside}
+\label{sec:wds_diagnostics}
+
+A clause-level analysis was conducted on the Woodside results using the same methodology as Progress Report~2. Table~\ref{tab:wds_clauses} summarises clauses with miss rates exceeding 50\%, grouped by root cause.
+
+\begin{table}[H]
+\centering
+\caption{Woodside high-miss clauses ($>$50\% miss rate) by root cause category.}
+\label{tab:wds_clauses}
+\begin{tabular}{llc}
+\toprule
+\textbf{Root cause} & \textbf{Clause} & \textbf{Miss rate} \\
+\midrule
+\multirow{7}{*}{Insufficient illustrative examples}
+  & S2.25(a)(vi)         & 100\% \\
+  & S2.9(a)              & 90\% \\
+  & S2.22(a)(iii)(1)     & 80\% \\
+  & S2.22(a)(i)          & 75\% \\
+  & S2.22(a)(ii)         & 69\% \\
+  & S2.22(b)(ii)(4)      & 67\% \\
+  & S2.33(e)             & 67\% \\
+\midrule
+\multirow{7}{*}{Disclosure structure mismatch}
+  & S2.14(a)(i)          & 100\% \\
+  & S2.34(d)             & 100\% \\
+  & S2.10(a)             & 92\% \\
+  & S2.13(a)             & 79\% \\
+  & S2.13(b)             & 70\% \\
+  & S2.14(a)(iv)         & 70\% \\
+  & S2.15(a)             & 57\% \\
+\midrule
+\multirow{15}{*}{Cross-pillar conceptual overlap}
+  & S2.14(b)             & 100\% \\
+  & S2.14(c)             & 100\% \\
+  & S2.22(a)(iii)(3)     & 100\% \\
+  & S2.25(a)(i)          & 100\% \\
+  & S2.25(a)(iii)        & 100\% \\
+  & S2.29(e)             & 100\% \\
+  & S2.33(b)             & 100\% \\
+  & S2.33(c)             & 100\% \\
+  & S2.35                & 100\% \\
+  & S2.28(c)             & 86\% \\
+  & S2.9(c)              & 80\% \\
+  & S2.33(f)             & 75\% \\
+  & S2.34(c)             & 71\% \\
+  & S2.6(b)(ii)          & 67\% \\
+  & S2.36(b)             & 60\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Compared to AirTrunk, Woodside shows a greater proportion of misses attributable to cross-pillar conceptual overlap (15 clauses vs 0 on AirTrunk). This likely reflects Woodside's more integrated disclosure style, where Strategy, Risk Management, and Metrics~\&~Targets content is frequently co-located on the same pages, increasing the difficulty of precise clause-level attribution.
+
+\section{Replicated Failures: Evidence of Guidance Gaps}
+\label{sec:replicated}
+
+Table~\ref{tab:replicated} identifies the nine clauses that exhibit miss rates above 50\% on both reports. These replicated failures are the most policy-relevant finding of this report.
+
+\begin{table}[H]
+\centering
+\caption{Clauses with $>$50\% miss rate on both AirTrunk and Woodside.}
+\label{tab:replicated}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Clause} & \textbf{Pillar} & \textbf{AT miss rate} & \textbf{WDS miss rate} \\
+\midrule
+S2.10(a)        & Strategy            & 75\%  & 92\% \\
+S2.13(a)        & Strategy            & 75\%  & 79\% \\
+S2.13(b)        & Strategy            & 100\% & 70\% \\
+S2.14(a)(iv)    & Strategy            & 67\%  & 70\% \\
+S2.14(b)        & Strategy            & 88\%  & 100\% \\
+S2.14(c)        & Strategy            & 89\%  & 100\% \\
+S2.15(a)        & Strategy            & 80\%  & 57\% \\
+S2.28(c)        & Metrics \& Targets  & 100\% & 86\% \\
+S2.34(c)        & Metrics \& Targets  & 100\% & 71\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seven of the nine replicated high-miss clauses sit within the Strategy pillar, and six relate specifically to scenario analysis (\texttt{S2.10}, \texttt{S2.13}, \texttt{S2.14}) or risk financial effects (\texttt{S2.15}). The two Metrics~\&~Targets clauses (\texttt{S2.28(c)}, \texttt{S2.34(c)}) relate to transition risk metrics and climate-related targets methodology respectively.
+
+Because these failures replicate across two reports from different entities, sectors, and reporting styles, they cannot be explained by entity-specific disclosure choices. The root causes are structural:
+
+\begin{itemize}
+  \item \textbf{Disclosure structure mismatch:} \texttt{S2.10(a)}, \texttt{S2.13(a/b)}, \texttt{S2.14(a)(iv)}, \texttt{S2.15(a)} are predominantly disclosed in multi-row scenario or risk tables. The pipeline cannot reliably disaggregate multiple clause obligations from a single table DU.
+  \item \textbf{Cross-pillar conceptual overlap:} \texttt{S2.14(b/c)}, \texttt{S2.28(c)}, \texttt{S2.34(c)} involve content that straddles Strategy and Metrics~\&~Targets boundaries, producing systematic pillar confusion in both retrieval and tagging.
+\end{itemize}
+
+It is worth clarifying where in the pipeline these failures occur. The pipeline first retrieves a shortlist of 15 candidate clauses using hybrid similarity search; the LLM then selects from that shortlist. For the replicated high-miss clauses, the failure is at the retrieval stage: the correct clause does not appear in the shortlist, so the LLM never has the opportunity to assign it. This matters for interpretation. A failure at the final LLM step could be attributed to prompting --- a solvable engineering problem. A failure at retrieval cannot: it means the clause text in the standard and the disclosure text in the report are not semantically or lexically close enough for similarity-based search to connect them. That gap is most plausibly explained by conceptual or linguistic ambiguity in the standard --- either in how clause boundaries are drawn, or in the absence of concrete language that preparers can draw on when drafting disclosures.
+
+\section{Implications for AASB S2 Guidance}
+
+The cross-report replication analysis sharpens the guidance implications identified in Progress Report~2. The nine replicated clauses define a minimum remediation agenda that is robust to reporting entity variation.
+
+\textbf{Provide structured disclosure templates for scenario analysis tables.} Six of the nine replicated misses (\texttt{S2.10(a)}, \texttt{S2.13(a/b)}, \texttt{S2.14(a)(iv/b/c)}) involve scenario analysis content disclosed in tables with variable column structures. Recommended table formats with explicit column-to-clause mappings would substantially improve both automated and manual clause identification.
+
+\textbf{Clarify the Strategy--Metrics boundary for financial effects disclosures.} \texttt{S2.15(a)}, \texttt{S2.28(c)}, and \texttt{S2.34(c)} all involve quantitative disclosures of climate-related financial effects that sit at the boundary between strategic assessment and metrics reporting. Explicit guidance on how to classify and present these integrated disclosures would reduce ambiguity for preparers, assessors, and automated systems.
+
+\textbf{Add targeted illustrative examples for S2.22 scenario analysis sub-clauses.} The Woodside results show that \texttt{S2.22(a)(i)}, \texttt{S2.22(a)(ii)}, and \texttt{S2.22(a)(iii)} sub-variants are poorly grounded in illustrative examples. These sub-clauses require specific worked examples demonstrating how quantitative scenario outputs should be presented and distinguished.
+
+\textbf{Extend evaluation to a third report.} The two-report comparison provides strong evidence of systematic patterns, but a third entity would further distinguish entity-specific from standard-level effects, particularly for the cross-pillar overlap category which increased substantially on Woodside.
+
+
+\section{Summary}
+
+The pipeline achieves F1~$= 0.512$ on Woodside, a modest decline from F1~$= 0.552$ on AirTrunk that is consistent with the substantially higher disclosure density of the Woodside report. The pipeline generalises across reporting entities without modification.
+
+The central finding of this report is the identification of nine clauses that replicate as high-miss failures across both reports. This replication is the strongest evidence to date that the failure modes identified in Progress Report~2 reflect genuine gaps in AASB~S2 guidance and illustrative materials rather than artefacts of any single entity's disclosure approach. These nine clauses --- concentrated in scenario analysis and the Strategy--Metrics boundary --- define a concrete, evidence-based agenda for guidance improvement.
+
+It is important to distinguish between \emph{pipeline artefacts} and \emph{standard artefacts} when interpreting these failures. Guidance limitations and pipeline limitations are not mutually exclusive explanations; however, they operate at different points in the analysis and imply different remediation pathways.
+
+\emph{Pipeline artefacts} arise from the abstractions required to operationalise the standard for automated retrieval and classification. The pipeline necessarily represents disclosure requirements as atomic units and evaluates them largely in isolation—an approach that diverges from how preparers and assessors read the standard, where clauses are interpreted in the context of adjacent provisions and overarching disclosure objectives. This abstraction introduces pipeline‑specific failure modes that should not be conflated with deficiencies in the standard itself.
+
+Two such pipeline artefacts are particularly salient. First, where multiple disclosure obligations are expressed within a single table row, the current disclosure unit decomposition emits a single unit for the entire row. This forces the pipeline to assign multiple clause references to a single, information‑dense input; row‑level decomposition of structured tables may therefore recover a subset of misses currently attributed to disclosure structure mismatch. Second, cross‑pillar confusion may partly reflect the pipeline’s treatment of clauses in isolation. A human reader interpreting \texttt{S2.14} alongside \texttt{S2.28} would naturally draw a boundary between strategic planning disclosures and metrics reporting, whereas the pipeline evaluates each clause independently.
+
+By contrast, \emph{standard artefacts} reflect genuine conceptual or linguistic ambiguity in AASB~S2 itself, including unclear clause boundaries or the absence of concrete, shared language that preparers draw on when drafting disclosures. Failures that persist after addressing pipeline artefacts provide stronger evidence of such guidance gaps.
+
+Disentangling these two sources of error requires targeted pipeline modification and re‑evaluation. For this reason, investigation of table‑aware disclosure unit extraction and expanded retrieval context is identified as a priority next step, alongside the guidance improvements proposed in Section~\ref{sec:replicated}.
+
+\end{document}

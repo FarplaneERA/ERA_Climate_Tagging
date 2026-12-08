@@ -1,0 +1,342 @@
+  {
+  "_comment": "AASB S2 segmentation taxonomy v1.1 (9 October 2026). Themes are TAGS on document blocks, not a partition: one block may carry several themes. Pillar is the code prefix. 's2' lists the AASB S2 paragraphs each theme collects (checked against the AASBS2 standards MCP text). Input is assumed to be the climate statement only; 'block_kinds' classify its parts.",
+  "version": "1.1",
+  "block_kinds": {
+    "disclosure": "Climate-related disclosures and the material that supports them: basis of preparation, the governance, strategy, risk management and metrics and targets content, notes, methodology and data tables.",
+    "declaration": "A directors' declaration on the climate statement.",
+    "assurance": "An independent assurance, review or audit report over the climate statement or its metrics.",
+    "index": "A content or cross-reference index mapping AASB S2 (or ISSB / TCFD) requirements to pages.",
+    "ancillary": "Anything else: cover, contents, glossary, abbreviations, disclaimers, forward-looking statements, directory, and any section the entity marks as voluntary or outside its climate disclosures."
+  },
+  "themes": [
+    {
+      "code": "GEN.basis_of_preparation",
+      "pillar": "General",
+      "label": "Basis of preparation and compliance",
+      "s2": [
+        "D72",
+        "D73",
+        "D22",
+        "D64",
+        "D66",
+        "AusC1.1",
+        "DB36"
+      ],
+      "cues": "statement of compliance with AASB S2; reporting entity and period; link to the related financial statements; authorisation for issue; exemptions used (law or regulation, commercially sensitive opportunity); mention of what assurance covers"
+    },
+    {
+      "code": "GEN.transition_reliefs",
+      "pillar": "General",
+      "label": "Transition reliefs",
+      "s2": [
+        "C3",
+        "C4(a)",
+        "C4(b)",
+        "C5"
+      ],
+      "cues": "first-year reliefs: no comparatives, continued non-GHG-Protocol method, Scope 3 (and financed emissions) not disclosed or voluntarily disclosed"
+    },
+    {
+      "code": "GEN.judgements_uncertainty",
+      "pillar": "General",
+      "label": "Judgements and measurement uncertainty",
+      "s2": [
+        "D74",
+        "D75",
+        "D77",
+        "D78",
+        "D81"
+      ],
+      "cues": "significant judgements; amounts subject to high measurement uncertainty; data limitations and estimation uncertainty; sources of uncertainty"
+    },
+    {
+      "code": "GEN.comparatives_restatement",
+      "pillar": "General",
+      "label": "Comparatives, restatements and metric changes",
+      "s2": [
+        "D70",
+        "D52",
+        "D83",
+        "DB53",
+        "DB54",
+        "DB58"
+      ],
+      "cues": "comparative information; restated prior-period figures; corrected errors; redefined or replaced metrics; base-year recalculation"
+    },
+    {
+      "code": "GOV.oversight_body",
+      "pillar": "Governance",
+      "label": "Governance body oversight",
+      "s2": [
+        "5",
+        "6(a)(i)",
+        "6(a)(ii)",
+        "6(a)(iii)",
+        "6(a)(iv)",
+        "6(a)(v)",
+        "7"
+      ],
+      "cues": "board and board committees; charters and terms of reference; skills and competencies; how and how often informed; consideration in strategy, major transactions and risk; trade-offs; oversight of targets"
+    },
+    {
+      "code": "GOV.management_role",
+      "pillar": "Governance",
+      "label": "Management's role",
+      "s2": [
+        "6(b)(i)",
+        "6(b)(ii)"
+      ],
+      "cues": "CEO, executive committee, management-level committees and positions; delegation; controls and procedures; integration with internal functions"
+    },
+    {
+      "code": "STR.risks_opportunities",
+      "pillar": "Strategy",
+      "label": "Climate-related risks and opportunities",
+      "s2": [
+        "9(a)",
+        "10(a)",
+        "10(b)",
+        "10(c)",
+        "11"
+      ],
+      "cues": "descriptions of individual risks and opportunities; physical (acute/chronic) or transition classification; the horizon over which each is expected to occur; risk registers and risk/opportunity tables"
+    },
+    {
+      "code": "STR.time_horizons",
+      "pillar": "Strategy",
+      "label": "Time horizon definitions",
+      "s2": [
+        "10(d)",
+        "D31"
+      ],
+      "cues": "definitions of short, medium and long term and how they link to planning horizons"
+    },
+    {
+      "code": "STR.business_model_value_chain",
+      "pillar": "Strategy",
+      "label": "Business model and value chain effects",
+      "s2": [
+        "9(b)",
+        "13(a)",
+        "13(b)"
+      ],
+      "cues": "current and anticipated effects on the business model and value chain; where risks are concentrated (geographies, facilities, asset types, supply chain)"
+    },
+    {
+      "code": "STR.strategy_decision_making",
+      "pillar": "Strategy",
+      "label": "Strategy and decision-making response",
+      "s2": [
+        "9(c)",
+        "14(a)(i)",
+        "14(a)(ii)",
+        "14(a)(iii)",
+        "14(a)(v)",
+        "14(b)",
+        "14(c)"
+      ],
+      "cues": "changes to business model and resource allocation; direct and indirect mitigation and adaptation; decarbonisation actions and projects; how targets will be achieved; resourcing; progress against previously disclosed plans"
+    },
+    {
+      "code": "STR.transition_plan",
+      "pillar": "Strategy",
+      "label": "Climate-related transition plan",
+      "s2": [
+        "14(a)(iv)"
+      ],
+      "cues": "a named transition or climate action plan; its key assumptions and dependencies; decarbonisation pathway or roadmap presented as a plan"
+    },
+    {
+      "code": "STR.financial_effects",
+      "pillar": "Strategy",
+      "label": "Current and anticipated financial effects",
+      "s2": [
+        "9(d)",
+        "15(a)",
+        "15(b)",
+        "16(a)",
+        "16(b)",
+        "16(c)",
+        "16(d)",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "cues": "effects on financial position, performance and cash flows; significant risk of material adjustment to carrying amounts; expected changes over horizons; investment, disposal and funding plans; reasons for not quantifying; affected line items; combined effects"
+    },
+    {
+      "code": "STR.climate_resilience",
+      "pillar": "Strategy",
+      "label": "Climate resilience assessment",
+      "s2": [
+        "9(e)",
+        "22(a)(i)",
+        "22(a)(ii)",
+        "22(a)(iii)"
+      ],
+      "cues": "the entity's conclusion on resilience; implications for strategy; significant areas of uncertainty; capacity to adjust - financial resources, asset redeployment, investments"
+    },
+    {
+      "code": "STR.scenario_analysis",
+      "pillar": "Strategy",
+      "label": "Scenario analysis method, inputs and assumptions",
+      "s2": [
+        "22(b)(i)",
+        "22(b)(ii)",
+        "22(b)(iii)",
+        "25(a)(ii)",
+        "25(b)"
+      ],
+      "cues": "scenarios used and their sources; temperature outcomes; Paris-aligned scenario; why chosen; horizons; scope of operations; key assumptions (policy, macro, local variables, energy, technology); when performed; use in identifying risks and opportunities"
+    },
+    {
+      "code": "RM.processes",
+      "pillar": "Risk management",
+      "label": "Processes to identify, assess, prioritise and monitor",
+      "s2": [
+        "24",
+        "25(a)(i)",
+        "25(a)(iii)",
+        "25(a)(iv)",
+        "25(a)(v)",
+        "25(a)(vi)",
+        "25(b)"
+      ],
+      "cues": "risk identification and assessment process; inputs and data sources; likelihood and magnitude criteria; prioritisation; monitoring; changes since the prior period; opportunity processes"
+    },
+    {
+      "code": "RM.integration",
+      "pillar": "Risk management",
+      "label": "Integration with overall risk management",
+      "s2": [
+        "25(c)",
+        "26"
+      ],
+      "cues": "how climate risk sits within the enterprise risk management framework; risk classes; principal risks; three lines of defence"
+    },
+    {
+      "code": "MT.ghg_emissions",
+      "pillar": "Metrics and targets",
+      "label": "GHG emissions amounts",
+      "s2": [
+        "29(a)(i)",
+        "29(a)(iv)",
+        "29(a)(v)",
+        "29(a)(vi)(1)"
+      ],
+      "cues": "Scope 1, Scope 2 (location- and market-based) and Scope 3 tCO2e; Scope 3 by category; consolidated group vs other investees; contractual instruments"
+    },
+    {
+      "code": "MT.ghg_methodology",
+      "pillar": "Metrics and targets",
+      "label": "GHG measurement approach",
+      "s2": [
+        "29(a)(ii)",
+        "29(a)(iii)",
+        "B19",
+        "B29",
+        "B32",
+        "B56",
+        "B57"
+      ],
+      "cues": "GHG Protocol or other method (NGER); organisational and operational boundary; consolidation approach; emission factors; inputs and assumptions; changes and reasons; Scope 3 categories included or excluded; measurement framework; different reporting periods"
+    },
+    {
+      "code": "MT.financed_emissions",
+      "pillar": "Metrics and targets",
+      "label": "Financed emissions (asset management, banking, insurance)",
+      "s2": [
+        "29(a)(vi)(2)",
+        "B37",
+        "B58-B63"
+      ],
+      "cues": "financed or facilitated emissions; AUM or exposure covered; attribution; PCAF; sector breakdowns"
+    },
+    {
+      "code": "MT.vulnerability_alignment",
+      "pillar": "Metrics and targets",
+      "label": "Assets or activities vulnerable or aligned",
+      "s2": [
+        "29(b)",
+        "29(c)",
+        "29(d)",
+        "30"
+      ],
+      "cues": "amount and percentage of assets or business activities vulnerable to transition or physical risk, or aligned with opportunities"
+    },
+    {
+      "code": "MT.capital_deployment",
+      "pillar": "Metrics and targets",
+      "label": "Capital deployment",
+      "s2": [
+        "29(e)"
+      ],
+      "cues": "capital expenditure, financing or investment deployed towards climate-related risks and opportunities; decarbonisation spend"
+    },
+    {
+      "code": "MT.internal_carbon_price",
+      "pillar": "Metrics and targets",
+      "label": "Internal carbon price",
+      "s2": [
+        "29(f)"
+      ],
+      "cues": "whether and how a carbon price is applied in decision-making; price per tonne; a statement that no internal carbon price is used"
+    },
+    {
+      "code": "MT.remuneration",
+      "pillar": "Metrics and targets",
+      "label": "Climate-linked remuneration",
+      "s2": [
+        "29(g)(i)",
+        "29(g)(ii)",
+        "6(a)(v)"
+      ],
+      "cues": "climate-related measures in STI or LTI; percentage of executive remuneration linked to climate; statement that no climate link exists"
+    },
+    {
+      "code": "MT.targets",
+      "pillar": "Metrics and targets",
+      "label": "Climate-related targets and target-setting",
+      "s2": [
+        "28(c)",
+        "33",
+        "34",
+        "36(a)-(d)",
+        "Aus37.1",
+        "AusB67.1"
+      ],
+      "cues": "targets (GHG, renewable, intensity, net zero); metric, objective, scope, period, base year, milestones, absolute or intensity; how the Paris Agreement informed it; third-party validation (SBTi); review process; revisions; gases and scopes covered; gross or net; sectoral approach"
+    },
+    {
+      "code": "MT.target_performance",
+      "pillar": "Metrics and targets",
+      "label": "Performance against targets",
+      "s2": [
+        "35"
+      ],
+      "cues": "progress against each target; trend analysis; reasons for movements"
+    },
+    {
+      "code": "MT.carbon_credits",
+      "pillar": "Metrics and targets",
+      "label": "Carbon credits and offsets",
+      "s2": [
+        "36(e)(i)-(iv)"
+      ],
+      "cues": "planned use of credits to meet net targets; schemes; nature-based or technological; removal or reduction; credits retired or surrendered"
+    },
+    {
+      "code": "MT.other_metrics",
+      "pillar": "Metrics and targets",
+      "label": "Other and entity-specific climate metrics",
+      "s2": [
+        "D49",
+        "D50",
+        "D53"
+      ],
+      "cues": "energy consumption; renewable electricity share; emissions intensity; industry metrics; entity-developed metrics and their definitions"
+    }
+  ]
+}

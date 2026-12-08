@@ -1,0 +1,352 @@
+# Design notes: agentic tagging pipeline (demo + experiment)
+
+Working notes from design discussion, 2026-11-22. Grounded in `usecases/uc1_tag_climate_statement.pdf`
+and `usecases/uc7_emissions_targets_measurement.pdf`. See `uml/uc1_pipeline_sequence.puml` for the
+full-pipeline sequence diagram (that diagram shows the whole design — the pilot below is a slice of
+it).
+
+## Goal
+
+Demonstrate that an agentic approach — one narrow sub-agent plus a verification step — de-risks the
+tagging task compared to a single bulk model pass. Not aiming for agent autonomy: a harness controls
+sequencing, the agent doesn't plan or coordinate anything.
+
+## Origin
+
+UC-1 and UC-7 descend from Andrew's own concept note, `latex_source/multi_agent.tex`
+("A Multi-Agent Approach to Climate Disclosure Extraction," 14 August 2026) — written before the
+Coursera courses, so the terminology below (MCP primitives, Skill anatomy, RECIPE) postdates it, but
+the core idea it argues for — replace one large extraction prompt with multiple narrowly scoped
+agents, each specified as a Cockburn narrative use case before its prompt is written — is unchanged
+and is what this whole design still rests on.
+
+The note's evidence: errors in the prior single-prompt extraction clustered by **task type**
+(enumerated values, counts, null handling, classification), not by report section — narrative and
+figure extraction were comparatively reliable regardless of topic. That's the actual argument for
+decomposing into agents at all.
+
+It also raised a fork this design resolved without saying so explicitly: agent boundaries could
+follow the **AASB S2 pillar structure** (governance/strategy/risk/metrics-and-targets — what UC-1
+through UC-9 actually use) or the **task-type** the evidence pointed to (exact value / list /
+classification / narrative extraction). The note argued task-type was stronger on the evidence but
+less intuitive to document and cuts across both the standard and the schema; pillar won out for UC-1
+onward because it matches how reports are written and keeps the spec legible to an accounting
+audience. Worth remembering if a theme agent's errors turn out to cluster by extraction task rather
+than by theme — that would be the note's predicted failure mode re-surfacing.
+
+The note is also the origin of two UC-7 structural pieces already in use: the cross-agent-dependency
+field (UC-7 §9/Table 2) and the known-edge-cases-in-extensions field (UC-7 §8), both proposed here as
+additions to the standard use-case template, before UC-7 existed.
+
+## MCP primitives used here
+
+Per the `mcp` course (module 4): MCP has three primitives, each controlled by a different part of the
+app — **tools** are model-controlled (the model itself decides to call one), **resources** are
+app-controlled (your own code decides when to fetch one), **prompts** are user-controlled (a
+predefined workflow a person triggers). In this design, the harness — not any model — decides when to
+freeze the source, verify a citation, or build a packet, so those are **resources**, not tools. The
+analyst starting a run (UC-1 step 1) is a **prompt** — a predefined workflow the user triggers. There
+is no model-controlled tool call in the current design; a theme agent returns proposals, it doesn't
+itself decide to invoke anything mid-reasoning. Worth revisiting only if a later agent design actually
+needs the model to decide, on its own, to call something.
+
+**Flagged departure from the `mcp` course's mechanics, not just its terminology.** The course's actual
+`@mcp.resource` pattern (module 3, `docs://documents/{doc_id}`) is a simple URI-keyed lookup with at
+most one scalar path param — it doesn't fit `freeze_source`'s list of pages or `verify_lines`'
+list of citation ranges. The course's `@mcp.tool` pattern (module 2) has exactly the typed-argument
+mechanics these two need. So `mcp_server.py` registers both as `@mcp.tool`, even though by the
+primitives rule just above they're conceptually resources, not tools — a deliberate, explicit
+override of the mechanical SDK choice, not the control-model reasoning, with the harness (never the
+model) as the only intended caller. Also pinned `mcp<2` in the venv: the current SDK major version
+renamed `FastMCP` to `MCPServer`, which isn't what the course teaches.
+
+## Pilot scope — build this first
+
+Matches UC-1 §12. Deliberately small: one report, one pillar, one theme agent, no review agent yet.
+
+- **Reports**: all three — TPG Telecom, Telix Pharmaceuticals (TLX), Woodside (WDS). Matches UC-1
+  §12's pilot scope.
+- **Pillar**: metrics and targets only.
+- **Agent**: one skill, `uc7-emissions-targets`, covering UC-7's seven themes.
+- **No review agent, no other pillar/theme agents yet.** Those exist only on paper (see "Later" below)
+  until this slice works end to end.
+
+### MCP resources to build first
+
+Just the two that make the core demo point — "the agent's citations are independently checked, not
+trusted". These are harness-controlled (the harness decides when to call them), so per the MCP
+primitives above they're **resources**, not tools:
+
+- `freeze_source(report_id, pages) → {source_id, hash, numbered_text}` — number lines, hash,
+  lock as the one fixed source for the run. No persistence: the harness holds the returned
+  `numbered_text` for the run and passes it on to `verify_lines` itself (nothing is cached to
+  disk, since nothing else needs to find a snapshot by id independently yet). `report_id` is
+  resolved to a data file by globbing `data/{report_id}-*.json` rather than a hardcoded full
+  filename (which had `2025` baked in and would've silently stopped matching on the next annual
+  report). There's no separate hardcoded allow-list of report ids either — an earlier pass added
+  one (`KNOWN_REPORT_IDS`), but it was just a second, hand-maintained copy of the same fact
+  `data/` already encodes, so it was removed: an unknown `report_id` is now whatever has no
+  matching file in `data/`, and the error message lists the known ids by scanning the directory
+  itself, not a literal in the code. The tool's own `report_id` argument description (shown to
+  whatever calls it) is generated from that same scan too, so there's exactly one place — the
+  contents of `data/` — that knows which report ids exist.
+- `verify_lines(numbered_text, ranges) → [{start_line, end_line, verified, actual_start_text,
+  actual_end_text}]` — checks a proposal's cited start/end line text against the source. Takes
+  `numbered_text` directly rather than looking it up by `source_id`, matching `freeze_source`'s
+  no-persistence design: the harness holds the snapshot from the run and passes it straight
+  through. Only checks the start and end lines, per `SKILL.md`'s "never quote text beyond the
+  first and last line of a passage" rule — a proposal never cites the lines in between, so
+  there's nothing there to verify.
+
+Both built directly in `mcp_server.py` as `@mcp.tool`s (see the flagged override above) — no
+separate `resources/` module. An earlier pass split the logic into plain functions under
+`resources/` with `mcp_server.py` as a thin decorator wrapper, for unit-testability outside the
+MCP transport; collapsed back into one file since the course itself never splits a server this
+way (module 2's `mcp_server.py` defines tool/resource logic directly in the decorated function),
+and the split was judged redundant for two tools this size.
+
+Add more resources later, only when a concrete step needs one (see "Later").
+
+### The one skill to build first — built
+
+Built at `skills/uc7-emissions-targets/`, matching the official Skill anatomy from the
+`agent_skills` course (module 3) and written using the module 4 RECIPE framework (Request, Ideal
+result, Concrete steps, Presentation, Examples):
+
+```
+skills/uc7-emissions-targets/
+  SKILL.md               # frontmatter (name, description) + body: the 7 concrete steps and 4
+                          # rules from UC-7 §7, the output schema (Presentation), the
+                          # other-agents'-themes tagging rule, a reminder to search for itemised
+                          # emissions tables (known failure mode, extension 2b), and a
+                          # table-completeness check -- list every table by its starting line
+                          # and confirm each one has a proposal (whole tables, not just itemised-
+                          # emissions ones, were getting skipped when scanning for prose)
+  references/
+    extensions.md        # UC-7's extensions (2a-2h, 5a-5c, 6a) as worked input -> correct-tagging
+                          # examples (Examples), looked up when a matching case comes up
+    themes.json           # the seven owned themes -> scope -> AASB S2 refs, looked up per theme
+```
+
+Single request ("tag the metrics-and-targets packet"), so per the course's guidance for a
+one-request skill everything needed lives directly in `SKILL.md` rather than a table-of-contents
+style split. No `scripts/` or `assets/` — nothing here needs the agent to run code or fill in a
+template. `cross_agent_refs.json` and per-agent versioning are still left out until cross-agent
+handoff actually comes up.
+
+### Reflection for the pilot
+
+Just one layer for now: if `verify_lines` fails on a proposal, bounce it back to the agent once with
+the actual line text, accept only if it then verifies (UC-1 extension 8a -- not UC-7; UC-7 only
+has 7 main-scenario steps and extensions 2a-2h/5a-5c/6a, none numbered 8). This is self-correction
+against ground truth, not self-critique, and it's cheap. Built in `harness.py` as
+`retry_unverified_proposals`, run after `verify_proposals` and before the optional reflection pass.
+
+Resolves open issue 2 (model deployment per agent): the tagging model is `gpt-6-luna`. Tested
+against `gpt-4.1-mini` and `gpt-4.1` on all three pilot reports (TPG, TLX, WDS) -- citation-line
+verification went from 0-33% (mini, noisy run to run) to 57% on one `gpt-4.1` run to 97% across all
+three on `gpt-6-luna`, with retry closing the remaining gap to 100%. The retry loop stays in either
+way: it's cheap and still catches whatever a model gets wrong, now a rare case rather than most of
+them.
+
+The independent review-agent pass (UC-10) — a second model reading everything back — is the "later"
+layer. Skip it for the pilot; nothing to reconcile yet with only one theme agent running.
+
+### Metrics for the pilot
+
+Keep it to two numbers that tell the demo story, computed per report and then across all three:
+
+1. **Did it find the right things?** Recall and precision against a hand-marked gold standard for
+   each report's metrics-and-targets section.
+2. **Did it stay honest?** Citation accuracy — what share of proposals' line citations verified
+   against the source on the first try.
+
+Everything else below (decomposition-vs-bulk comparison, cost/time breakdowns, repeatability) is a
+"later" metric — worth having in the back pocket for the final report, not something to track while
+getting the first agent running.
+
+**Citation accuracy, final (`gpt-6-luna`, retry enabled, three runs each):**
+
+| Report | Run 1 | Run 2 | Run 3 (table-completeness check added) |
+|---|---|---|---|
+| TPG | 27/27 (100%) | 20/20 (100%) | 25/25 (100%) |
+| TLX | 12/12 (100%) | 10/10 (100%) | 15/15 (100%) |
+| WDS | 45/45 (100%) | 32/32 (100%) | 34/34 (100%) |
+
+Proposal counts differ run to run (the model's own granularity choice, not a bug). Before settling
+on `gpt-6-luna` (see "Reflection for the pilot"), `gpt-4.1-mini` ran 0-33% across the same reports,
+noisy run to run with no prompt change able to move it reliably.
+
+Run 3 tests the table-completeness check added to `SKILL.md` ("list every table, confirm each has
+a proposal") after reflection caught a whole metrics table skipped entirely on TLX (lines 454-463,
+scored `not_disclosed` when a table was sitting right there). Re-run with the check in place, that
+exact table showed up as a proposal and scored correctly. TPG and WDS were re-run alongside it as a
+regression check -- citation accuracy held at 100% on both, and reflection's remaining findings on
+all three were the same kind as before (missing cross-references, premature `disclosed` outcomes,
+a mis-tagged evidence role), none of them tables. So the fix closed the gap it targeted without
+opening a new one.
+
+## Data available
+
+All three reports in `data/` are in scope for the pilot, as paired `.md`/`.json` page-keyed
+transcriptions:
+
+- **TPG Telecom** — 156 pages, sustainability/climate section ~p.24–35.
+- **Telix Pharmaceuticals (TLX)** — 370 pages, climate section ~p.20–41 (auditor's report on the
+  *financial* report appears just before, around p.4 — a concrete case of UC-1 §8's "wrong statement
+  boundary" risk).
+- **Woodside (WDS)** — 304 pages, climate section nested under numbering 3.6.x, ~p.46–99.
+
+---
+
+## Later — the full design, parked until the pilot works
+
+Everything below is written down so it isn't lost, not because it needs building now.
+
+### Full MCP resources list
+
+All harness-controlled, so all resources, not tools (see "MCP primitives used here" above):
+
+Source management: `get_source(source_id, line_start?, line_end?)`.
+
+Verification: `check_range_bounds(source_id, ranges, container_ranges)` (extension 8b).
+
+Packet assembly: `build_pillar_packet(source_id, accepted_ranges)` (UC-1 step 5),
+`assemble_unassigned(source_id, all_accepted_ranges)` (extension 4b).
+
+Coverage bookkeeping: `register_coverage_outcome(...)`, `register_cross_reference(...)` (extensions
+7c, 6a), `check_coverage_consistency(run_id)` (extension 11a).
+
+Run-level: `record_issue(...)`, `get_run_manifest(run_id)`.
+
+If a later design has a theme agent decide for itself, mid-reasoning, to look something up (rather
+than the harness deciding on its behalf), that one capability would be a genuine MCP **tool** instead
+— worth flagging explicitly if it comes up, since it would be the first one in this design.
+
+### Full skill structure (all nine theme agents, five pillar agents)
+
+Same anatomy as the pilot skill (`SKILL.md` + `references/`), but every theme agent (UC-3 to UC-9)
+gets its own folder, plus a `cross_agent_refs.json` in `references/` (which other themes to
+tag-but-not-own when encountered) and worked examples for tricky extensions — either inline in
+`references/extensions.md` or, if they get large, their own files under `references/` — once there's
+more than one agent to keep straight. `assets/` comes into play only if an agent needs a reusable
+template or lookup data (e.g. a pre-built output-schema skeleton); `scripts/` only if an agent needs
+to run code rather than just reason over text — neither applies yet. Three version axes once this
+matters: resource version (shared), skill version (per-agent), taxonomy version (shared config).
+
+### Full reflection strategy
+
+Two layers once there's more than one theme agent: the per-agent bounce-back (already in the pilot)
+plus the independent end-of-run review agent (UC-10), which sees the full source plus all proposals
+plus all coverage outcomes from every theme agent, and catches cross-theme overlaps and
+disclosed/no-evidence inconsistencies. Headline metric once this exists: how often the review agent
+changes an outcome or flags an inconsistency.
+
+A working example of this same pattern, already built and run on real validation data, is Jamie's
+`climate-extraction-accuracy-review` skill (2026-08-03) — built by Jamie off the back of a
+conversation with Andrew, and the "accuracy review currently underway" that
+`latex_source/multi_agent.tex` (see "Origin" above) names as the evidence base for this whole
+decomposition. Its Stage 3 QC pass is a fresh-context subagent given the rubric, workbooks, reports and prompt, and
+is explicitly instructed to check the source itself rather than defer to the review notes — the
+same "different vantage point, not self-critique" principle UC-10 is built on. Its QC set is drawn
+deterministically (seeded): every 0, every "genuinely debatable" row, plus a ~10% sample of Correct
+rows weighted to the strictest tier. Worth reusing this sampling rule for UC-10 rather than having
+the review agent re-check everything.
+
+### Full metrics set
+
+1. Did it find the right things? (recall/precision/theme-call accuracy vs. gold standard, all 27 themes)
+2. Did it stay honest? (citation accuracy, rejected-proposal rate, no-line-left-behind check)
+3. Does decomposition help? (staged pipeline vs. single bulk pass — the headline demo comparison)
+4. Did reflection fix anything? (review agent's outcome-change and conflict-catch counts)
+5. Is it practical? (time/cost per report by stage, retry rate, repeatability)
+
+**Candidate scoring scale for (1) and (2), borrowed from Jamie's `climate-extraction-accuracy-review` skill:**
+instead of inventing one, score each tagged passage/outcome 2 (correct) / 1 (acceptable, minor
+deviation) / 0 (incorrect, error type mandatory) / N-A (not applicable, excluded from
+denominators), with strictness tiered by field: tier 1 (exact match required — e.g. a line
+citation or a theme id), tier 2 (a defensible alternative call is allowed, logged as "genuinely
+debatable"), tier 3 (material faithfulness — no key point omitted or distorted, but **figures
+inside a tier-3 narrative are still held to tier 1**). This gives UC-11 a reproducible,
+non-binary way to score "did it find the right things" instead of plain match/no-match, and a
+named place to put "we got the right answer but for an indefensible reason."
+
+### Option: serve skills over the MCP server (SEP-2640)
+
+MCP has an official extension, SEP-2640 ("Skills Extension", Final status), that lets an MCP server
+serve Agent Skills over MCP itself — each skill file becomes a resource at a `skill://` URI, with
+`skills/list` (includes a SHA-256 digest per file) and `skills/get` methods. The skill *format*
+(SKILL.md + frontmatter) is unchanged and still comes from the open Agent Skills standard; this only
+adds a transport so an MCP client can discover and fetch skill files from the same server that hosts
+the resources. Anthropic's own position is that Skills and MCP stay complementary, not merged — this
+isn't a reason to restructure the resources-vs-skills split, just a potential delivery mechanism.
+
+Worth doing once there's more than one theme agent and the harness needs to pull a specific skill
+version programmatically as part of an automated run — gives a protocol-level way to log which exact
+skill version produced a given output (feeds the run manifest / repeatability guarantee), and lets a
+skill be fetched without handing someone a folder. Not worth it for the pilot: one skill, used locally
+through Claude Code, gets no benefit from remote discoverability, and SEP-2640 support in MCP
+server/client libraries is still new.
+
+### Related work from Jamie Cattell
+
+Jamie is the client on this engagement; this pilot is Andrew's parallel exploration, not his
+deliverable. Two of Jamie's artifacts are referenced above rather than duplicated:
+
+- **`climate_segmentation`** (plan + swimlane diagram, 2026-10-09; updated zip re-shared
+  2026-11-24, extracted for reading but not copied into this repo except as noted below) — a
+  separate pipeline that segments a whole climate statement into heading-bounded blocks tagged
+  against the **same 27-theme, 5-pillar AASB S2 taxonomy** this project uses (the seven `MT.*`
+  theme ids match UC-7 exactly). Confirmed shared taxonomy; the common source for both is almost
+  certainly `taxonomy/aasb_s2_taxonomy_explained.json` in this repo (the raw AASB S2 standard,
+  paragraph-chunked with explanations — not itself a 27-theme artifact, it only covers the 4
+  core-content pillars, no Appendix C/D "General" pillar chunks). Jamie's own taxonomy file proper,
+  `config/s2_segment_themes.json` (v1.1, 9 October 2026) — his 27 themes with `s2` paragraph refs
+  and free-text `cues`, plus a `block_kinds` classifier (disclosure/declaration/assurance/index/
+  ancillary) this project has no equivalent of — is now copied in at
+  `taxonomy/aasb_s2_taxonomy_themes.json`, read-only reference material, not a dependency
+  `skills/uc7-emissions-targets/references/themes.json` loads from. Comparing the two caught two
+  real errors in `themes.json`, fixed 2026-11-24 after checking both against the standard text
+  itself (`AASB_Std_S2_ClimateDisclosure_2024.pdf`), not just taking Jamie's split on faith:
+  - **`36(a)-(e)` belongs split across two themes, not all in `MT.carbon_credits`.** Para 36's own
+    chapeau ties (a)-(d) — gases covered, scopes covered, gross/net basis, sectoral approach — back
+    to the target disclosed under 33-35; only (e) is the carbon-credits mechanism. Moved (a)-(d),
+    and their application guidance **B68-B69** ("Gross and net greenhouse gas emissions targets"),
+    to `MT.targets`; `MT.carbon_credits` keeps `36(e)` and **B70-B71** ("Carbon credits"), the
+    standard's own subheadings matching the split exactly.
+  - **The B19-B63 application-guidance range for `MT.ghg_emissions`/`MT.ghg_methodology`/
+    `MT.financed_emissions` had gaps**, found by tracing each B-paragraph's explicit
+    "paragraph 29(a)(x) requires..." cross-reference: `B30-B31` (Scope 2 location-based +
+    contractual instruments, tied to 29(a)(v)) belongs in `ghg_emissions`; `B19-B22` (CO2e
+    aggregation/GWP conversion) and `B32-B36` (Scope 3 category scope) plus `29(a)(vi)(1)` itself
+    belong in `ghg_methodology`; `B37` (the financed-emissions intro sentence) belongs in
+    `financed_emissions`, not left unclaimed between the other two. Also moved `AusB67.1` (the
+    metric used to set a target) from `MT.other_metrics` to `MT.targets`, matching Jamie's split.
+  - Checked and left alone: `MT.other_metrics`'s `D49`/`D50`/`D53` and `MT.target_performance`'s
+    `35` are both correct as cited — confirmed against AASB S2's own Appendix D, which reuses AASB
+    S1's paragraph numbers rather than a separate `D1-D33` scheme (a different, literal `D1-D33`
+    Appendix D belongs to AASB S1 itself and is concatenated later in the same source PDF — worth
+    remembering if citing Appendix D paragraphs again, since the duplicate numbering is an easy trap).
+
+  Also notable: Jamie's "fail open, not closed" rule for unverified anchors — the opposite of his
+  own financials pipeline's convention, justified because a hidden passage risks a false "Not
+  disclosed" — is a design choice worth weighing against this project's bounce-back-and-reject
+  approach to failed citations.
+- **`climate-extraction-accuracy-review`** (Agent Skill, 2026-08-03; `.skill` file in
+  `~/Downloads`, extracted for reading but not copied into this repo) — built by Jamie off the back
+  of a conversation with Andrew; scores structured extractions from climate reports against source
+  text. It's also the "accuracy review currently underway" that `latex_source/multi_agent.tex` (see
+  "Origin" above) names as the evidence base for the whole multi-agent decomposition — so this is
+  the one Jamie artifact that isn't just parallel/related work, it directly fed Andrew's own concept
+  note. Folded in above: its QC-sampling pattern (Full reflection strategy) and its 2/1/0/N-A tiered
+  scoring scale (Full metrics set).
+
+### Open questions
+
+- Exact format of the pillar packet (UC-1 §13, open issue 1).
+- ~~Model deployment per agent (open issue 2)~~ -- resolved, see "Reflection for the pilot": `gpt-6-luna`.
+- Max line length and retry limit values (open issue 3).
+- Sample size for analyst spot-checks of "not disclosed" outcomes (open issue 4).
+- Whether UC-1 extension 8a's feedback loop is enabled beyond the pilot (open issue 5) -- built
+  and always on for the pilot as of `retry_unverified_proposals`.
+- When to bring in the other two reports (TLX, WDS) and the remaining pillar/theme agents.

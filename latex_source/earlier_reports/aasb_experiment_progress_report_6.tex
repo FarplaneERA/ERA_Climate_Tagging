@@ -1,0 +1,598 @@
+%% AASB S2 Tagging Experiments — Progress Report 6: AASB S2 AI Reporting Agent
+%% CSIRO — May 2026
+%%
+%% Compile:
+%%   make           (renders PUML → PNG, then pdflatex ×2)
+%%   make diagrams  (renders PUML → PNG only)
+
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage[toc,page]{appendix}
+\usepackage{tocbibind}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{longtable,booktabs,xcolor,pifont,multirow}
+\newcommand{\cmark}{\ding{51}}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{fvextra}
+\usepackage{csquotes}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[C]{\textcolor{red}{\textsf{\textbf{OFFICIAL}}}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+% ── Listings ──────────────────────────────────────────────────────
+\definecolor{codebackground}{RGB}{248,249,250}
+\definecolor{codeborder}{RGB}{206,212,218}
+
+\lstset{
+  basicstyle       = \ttfamily\small,
+  backgroundcolor  = \color{codebackground},
+  frame            = single,
+  framerule        = 0.4pt,
+  rulecolor        = \color{codeborder},
+  breaklines       = true,
+  breakatwhitespace = true,
+  columns          = fullflexible,
+  keepspaces       = true,
+  showstringspaces = false,
+  captionpos       = b,
+  xleftmargin      = 4pt,
+  xrightmargin     = 4pt,
+}
+
+% ── Helper macros ─────────────────────────────────────────────────
+\newcommand{\pararef}[1]{\texttt{S2.#1}}
+\newcommand{\toolname}[1]{\texttt{#1}}
+\newcommand{\filename}[1]{\texttt{#1}}
+
+% ── Title ─────────────────────────────────────────────────────────
+\title{AASB S2 Tagging Experiments -- Progress Report 6:\\AASB S2 AI Reporting Agent}
+\author{Andrew Terhorst}
+\date{May 2026}
+
+% ─────────────────────────────────────────────────────────────────
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\large
+\textbf{SUMMARY POINTS}
+\end{center}
+
+\begin{itemize}
+
+\item The central contribution of this work is a common company data schema, not the AI agent itself.
+Without a shared, machine‑readable structure for the information required by AASB~S2, AI‑assisted disclosure tools will evolve as disconnected, vendor‑specific solutions. That fragmentation limits auditability, comparability across entities, and long‑term regulatory usefulness.  
+The reporting agent documented here exists primarily to validate the schema end‑to‑end.
+It demonstrates that, when an entity’s sustainability data is structured to this schema,
+it is sufficient to produce a complete, paragraph‑referenced AASB~S2 draft.  
+The agent is the proof of concept; the schema is the infrastructure outcome.
+
+\item The prototype reporting agent shows that a large language model (GPT‑4.1) can
+draft AASB~S2‑compliant climate disclosures using only structured company data and
+authoritative source material. In a single automated run, six disclosure queries,
+spanning Governance, Strategy, Risk Management, and Metrics \& Targets, generate a
+complete draft report for a fictitious entity (AirTrunk Group, FY2025).
+
+\item The system separates responsibilities cleanly across three information sources:
+the AASB~S2 standard text, the entity’s own sustainability data, and published
+illustrative disclosure examples. Each source is made available to the model only when
+required, helping ensure that the draft remains grounded in authoritative inputs rather
+than inferred or invented content.
+
+\item The CSIRO AASB~S2 Company Data Schema provides a practical, structured template
+for collecting and managing the data required to meet AASB~S2 disclosure obligations.
+Where data is unavailable, gaps are handled explicitly and transparently, rather than
+being masked or silently omitted.
+
+\item Several disclosure rules that proved unreliable when expressed only as
+instructions to the language model are enforced instead in code. These include removal
+of empty disclosure labels, consolidation of gap disclosures, and prevention of
+duplicated governance content. This design choice improves determinism and auditability
+of the output.
+
+\item The quality of each generated draft is assessed automatically using a regression
+test suite that checks compliance with key drafting and disclosure requirements. The
+most recent draft passes all 16 checks. While the prototype uses illustrative data, the
+system is production‑quality for demonstration purposes; operational deployment would
+require substitution of validated, entity‑specific data.
+
+\end{itemize}
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+%\tableofcontents
+\newpage
+
+% ─────────────────────────────────────────────────────────────────
+\section{Introduction}
+\label{sec:intro}
+
+This report describes a prototype AI‑assisted reporting system developed at CSIRO as part
+of a collaborative research programme with the Australian Accounting Standards Board
+(AASB). The work explores how artificial intelligence can support preparation of
+climate‑related financial disclosures required under AASB~S2.
+
+From reporting periods beginning on or after 1 January 2025, Australian entities classified
+as Group~1 entities under the Treasury Laws Amendment (Financial Market Infrastructure and
+Other Measures) Act 2024 are required to prepare climate‑related financial disclosures in
+accordance with AASB~S2 \emph{Climate‑related Disclosures}. AASB~S2 is closely aligned
+with IFRS~S2 and requires structured disclosures across four pillars: Governance, Strategy,
+Risk Management, and Metrics \& Targets.
+
+Preparing an AASB~S2 disclosure is a complex and resource‑intensive task. Reporting entities
+must interpret paragraph‑level requirements, locate and reconcile data from across the
+organisation, draft compliant narrative disclosures, identify and explain data gaps, and
+ensure consistency across sections and reporting periods.
+
+The prototype system documented here is designed to assist with the drafting stage of this
+process. Given access to structured company sustainability data, the system:
+\begin{itemize}[noitemsep]
+  \item retrieves the relevant AASB~S2 requirements as needed;
+  \item incorporates entity‑specific sustainability data;
+  \item draws on published illustrative disclosure examples for context;
+  \item drafts paragraph‑aligned disclosure text using a large language model;
+  \item clearly identifies disclosure gaps where data is unavailable; and
+  \item applies deterministic quality controls to the generated output.
+\end{itemize}
+
+The system is not intended to replace management judgement, internal controls, or assurance
+processes. Its purpose is to reduce drafting effort, improve consistency, and demonstrate
+how structured data can support scalable and auditable climate disclosure processes.
+
+\subsection{The schema as an infrastructure layer}
+\label{sec:schema-as-infrastructure}
+
+The underlying motivation for this work is the need for a common data foundation for
+sustainability reporting. Financial reporting offers a useful precedent: once
+machine‑readable standards such as XBRL were adopted, regulators gained stronger
+supervisory tools, comparability across entities improved, and reporting costs fell over
+time as commodity tools emerged.
+
+An equivalent infrastructure layer does not yet exist for climate‑related disclosures
+under AASB~S2. In its absence, each reporting entity, or each software vendor supporting
+them, is likely to develop its own internal data structures. This fragmentation creates
+several risks: duplicated data‑mapping effort, limited comparability between entities,
+reliance on vendor‑specific implementations for auditability, and higher barriers to
+entry for smaller or less‑resourced organisations.
+
+The early years of AASB~S2 adoption represent a narrow window in which shared approaches
+can still emerge. Once vendor‑specific systems become entrenched, convergence becomes
+much harder.
+
+The AASB is rightly responsible for defining the disclosure requirements themselves.
+The contribution made here sits alongside that role. The CSIRO AASB~S2 Company Data Schema
+is a proposed, neutral infrastructure layer that translates the standard into a structured,
+machine‑readable form suitable for operational use.
+
+The AI reporting agent described in this report exists to validate that schema. It provides
+an end‑to‑end demonstration that, when populated with entity data, the schema is sufficient
+to support generation of a complete, paragraph‑referenced AASB~S2 draft disclosure.
+
+\subsection{Scope of this document}
+
+This report covers the overall system architecture and data flow
+(Section~\ref{sec:architecture}), the three data schemas used by the MCP servers
+(Section~\ref{sec:schemas}), the agent implementation including prompts, queries and
+post-processing (Section~\ref{sec:agent}), the output quality control framework
+(Section~\ref{sec:quality}), and deployment on CSIRO Linux VMs and known limitations
+(Sections~\ref{sec:deployment} and~\ref{sec:limitations}).
+
+% ─────────────────────────────────────────────────────────────────
+\section{System Architecture}
+\label{sec:architecture}
+
+\subsection{Components}
+
+The system consists of five logical components, shown in Figure~\ref{fig:sequence}.
+
+\begin{table}[H]
+\centering
+\caption{System components.}
+\label{tab:components}
+\begin{tabular}{lll}
+\toprule
+\textbf{Component} & \textbf{Technology} & \textbf{Role} \\
+\midrule
+Orchestrator       & Python (\filename{agent\_mcp.py})                       & Manages agentic loop and report output \\
+LLM                & Azure OpenAI GPT-4.1                                    & Drafts disclosure text via tool calls \\
+Standards MCP      & FastMCP / Python (\filename{standards\_server.py})      & Serves AASB~S2 paragraph text \\
+Company Data MCP   & FastMCP / Python (\filename{company\_server.py})        & Serves AirTrunk FY25 sustainability data \\
+Illustrative MCP   & FastMCP / Python (\filename{illustrative\_server.py})   & Serves EY / PwC disclosure examples \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three MCP servers implement the Model Context Protocol over HTTP Server-Sent Events
+(SSE) transport using the \texttt{FastMCP} Python SDK. The orchestrator connects to all
+three servers asynchronously at startup and discovers their tools dynamically, requiring no
+hard-coded tool lists at runtime.
+
+A standalone variant (\filename{agent.py}) dispatches to locally-imported Python modules
+(\filename{standards\_tools.py}, \filename{company\_tools.py},
+\filename{illustrative\_tools.py}) instead of MCP servers. This variant requires no
+network connectivity and is used for offline testing and development.
+
+\subsection{Agentic workflow}
+
+For each disclosure section, the system follows the same sequence:
+
+\begin{enumerate}[noitemsep]
+  \item It retrieves the relevant AASB~S2 requirement text.
+  \item It retrieves any illustrative examples associated with those requirements.
+  \item It retrieves the corresponding company data from the schema.
+  \item It instructs the language model to draft a section using only the retrieved inputs.
+  \item It applies deterministic post‑processing to remove empty disclosures and format
+        gap statements consistently.
+\end{enumerate}
+
+This process is repeated independently for each of the six disclosure sections, producing
+a complete draft report.
+
+\subsubsection{Post-processing}
+
+After each query the orchestrator runs two post-processing functions on the model's output.
+
+\toolname{\_clean\_output()} strips any labelled list entries where the label is present but
+the value is absent (e.g.\ a line ending in just a colon with no following content or
+sub-bullets). The function is indent-aware: a line ending in a colon is retained if the
+immediately following non-blank line is more deeply indented, because in that case the colon
+introduces a sub-list rather than representing an empty value.
+
+\toolname{\_merge\_gap\_blocks()} collapses multiple \texttt{---GAP---} blocks within a
+single query output into one. When the model emits a separate block per sub-section,
+this function removes each intermediate block and appends a single deduplicated block at
+the end of the output, enforcing the system-prompt rule that each heading has exactly one
+gap block placed after all sub-sections are complete.
+
+\subsubsection{Report output}
+
+The six draft sections are concatenated with Markdown separators and written to
+\filename{draft\_report\_<YYYYMMDD\_HHMMSS>.md}.
+
+% ─────────────────────────────────────────────────────────────────
+\section{Data Schemas}
+\label{sec:schemas}
+
+The three MCP servers each load a JSON file at startup and expose its contents through a
+small set of typed tools. Figures~\ref{fig:aasb_s2_schema}, \ref{fig:company_schema}
+and~\ref{fig:illustrative_schema} show the structure of each data file.
+
+\subsection{AASB S2 Standards Schema}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{diagrams/aasb_s2_schema.png}
+  \caption{AASB~S2 Standards Schema (\filename{sample\_data/aasb\_s2\_chunks.json}).}
+  \label{fig:aasb_s2_schema}
+\end{figure}
+
+The standards file stores a flat list of chunk objects. Each chunk records an anchor
+number (e.g.\ \texttt{S2.6(a)}), the AASB~S2 pillar, a kind classification
+(\textit{paragraph}, \textit{container}, \textit{clause}, \textit{subclause} or
+\textit{sub-subclause}), the full requirement text, an explanation field, and a
+\texttt{number\_path} encoding the chunk's position in the hierarchy.
+
+The Standards MCP exposes four tools:
+
+\begin{description}[noitemsep]
+  \item[\toolname{list\_chunks}] Returns a filtered summary list of chunks with anchor numbers, pillar and kind.
+  \item[\toolname{lookup\_chunk}] Returns full text and explanation for a chunk; optionally includes direct children inline.
+  \item[\toolname{search\_text}] Full-text search across chunk text and explanations.
+  \item[\toolname{get\_children}] Returns the direct child chunks of a container anchor.
+\end{description}
+
+The 16 paragraphs currently loaded cover all six disclosure queries: Governance
+(\pararef{6}--\pararef{8}), Strategy (\pararef{14}--\pararef{22}), Risk Management
+(\pararef{25}--\pararef{26}), and Metrics \& Targets (\pararef{29},
+\pararef{33}--\pararef{36}).
+
+\subsection{Company Data Schema}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/company_schema.png}
+  \caption{CSIRO AASB~S2 Company Data Schema v1.0
+           (\filename{schema/csiro\_aasb\_s2\_company\_schema.json}).}
+  \label{fig:company_schema}
+\end{figure}
+
+The company data schema (defined using the JSON Schema specification, draft 2020‑12 — the current stable standard) is a
+structured template for gathering and exposing an entity's climate sustainability data for AASB~S2 compliance. It mirrors the four-pillar structure of the standard.
+
+\subsubsection*{Gap convention}
+
+Fields for which the reporting entity does not yet have data are stored with a value
+prefixed \texttt{"NOT AVAILABLE"}. The server-side \toolname{\_extract\_gaps()} function
+strips all such fields before returning data to the model, and appends the list of affected
+paragraph citations in a \texttt{data\_gap\_paragraphs} field to every tool result.
+
+For gaps that require verbatim explanatory text, a \texttt{prescribed\_gap\_descriptions}
+dictionary maps paragraph citations to ready-to-use gap description strings. This dictionary
+is not prefixed \texttt{"NOT AVAILABLE"} and therefore survives stripping; the model is
+instructed to use these descriptions verbatim in the \texttt{---GAP---} block.
+
+\subsubsection*{Key design decisions}
+
+\begin{itemize}[noitemsep]
+  \item Every field carries an \texttt{aasb\_s2\_reference} annotation linking it to the
+        paragraph it satisfies, enabling future tooling to validate schema coverage against
+        the full AASB~S2 taxonomy.
+  \item Prior-year fields (e.g.\ \texttt{prior\_year\_tco2e}) are stored alongside
+        current-year figures so the agent can include comparative disclosures without
+        additional lookups.
+  \item The \texttt{opinion\_text\_use\_verbatim} field in \texttt{Assurance} stores the
+        exact wording of the assurance conclusion; the system prompt instructs the model to
+        quote it verbatim without any prefixing label.
+  \item Targets are stored as an array of \texttt{Target} objects. Each GHG target extends
+        with a \texttt{GHGTargetDetail} sub-object covering the additional disclosures
+        required by paragraphs~\pararef{36(a)}--\pararef{36(e)}.
+\end{itemize}
+
+The Company Data MCP exposes eight tools:
+
+\begin{table}[H]
+\centering
+\caption{Company Data MCP tools.}
+\label{tab:companytools}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tool} & \textbf{Schema section} & \textbf{Paragraphs} \\
+\midrule
+\toolname{list\_datasets}          & All sections                                           & --- \\
+\toolname{get\_governance\_info}   & \texttt{governance}                                    & \pararef{6}--\pararef{8} \\
+\toolname{get\_emissions}          & \texttt{metrics\_and\_targets.ghg\_emissions}           & \pararef{29} \\
+\toolname{get\_risk\_register}     & \texttt{strategy.risks\_and\_opportunities}             & \pararef{9}, \pararef{10} \\
+\toolname{get\_scenario\_analysis} & \texttt{strategy.scenario\_analysis}                    & \pararef{22} \\
+\toolname{get\_targets}            & \texttt{metrics\_and\_targets.targets}                  & \pararef{33}--\pararef{36} \\
+\toolname{get\_strategy}           & \texttt{strategy.transition\_plan, financial\_effects}  & \pararef{14}--\pararef{21} \\
+\toolname{get\_risk\_management}   & \texttt{risk\_management}                               & \pararef{25}--\pararef{26} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Illustrative Examples Schema}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{diagrams/illustrative_schema.png}
+  \caption{Illustrative Examples Schema
+           (\filename{sample\_data/illustrative\_examples.json}).}
+  \label{fig:illustrative_schema}
+\end{figure}
+
+The illustrative examples file stores published disclosure examples drawn from three
+sources: EY's \emph{Quality Holdings Resources Limited} AASB~S2 illustrative report
+(February~2025), PwC's \emph{Value Accounts Holdings Limited} sustainability disclosures
+(December~2025), and EY's \emph{Good Group Climate (International) Limited} IFRS~S2
+illustrative report (March~2025). Examples are keyed by paragraph citation, allowing the
+agent to retrieve relevant precedent for any paragraph it is drafting.
+
+The Illustrative MCP exposes two tools:
+
+\begin{description}[noitemsep]
+  \item[\toolname{get\_illustrative\_examples(citation)}]
+        Returns all examples for the given paragraph, including the source document, pillar,
+        disclosure title, full disclosure text and AASB~S2 sub-paragraph references covered.
+  \item[\toolname{list\_illustrative\_sources}]
+        Returns metadata about the three source documents.
+\end{description}
+
+% ─────────────────────────────────────────────────────────────────
+\section{Agent Implementation}
+\label{sec:agent}
+
+\subsection{System prompt}
+
+The system prompt (\filename{prompts/system\_prompt.txt}) is loaded at runtime and
+instructs the model on its role, drafting conventions, gap-handling rules, and output
+format. Key rules include:
+
+\begin{itemize}[noitemsep]
+  \item \textbf{Third-person voice only.} The pronouns ``we'', ``our'' and ``us'' must
+        never appear outside verbatim quoted text. All drafting refers to the entity by
+        name or as ``AirTrunk''.
+  \item \textbf{Grounded drafting.} Every claim must be supported by retrieved company
+        data. The model must not invent figures, rationale or judgements.
+  \item \textbf{Prior-year comparatives.} Whenever a current-year figure is stated, its
+        prior-year comparative must also be included.
+  \item \textbf{Blank label suppression.} If a data field is absent, neither a label nor
+        a heading for that field may appear in the body text. Labels with no values are
+        omitted entirely rather than left blank.
+  \item \textbf{One GAP block per section heading.} A single \texttt{---GAP---} block
+        appears at the end of each section. It is omitted if there are no gaps. Gap
+        descriptions cite the exact AASB~S2 sub-paragraph.
+  \item \textbf{Verbatim assurance opinion.} The assurance conclusion text stored in
+        \texttt{opinion\_text\_use\_verbatim} is quoted exactly, introduced by a sentence
+        naming the firm and stating the scope and level of assurance. No ``Opinion
+        text:'' label precedes the quote.
+  \item \textbf{Prescribed gap descriptions.} Every key in a \texttt{prescribed\_gap\_descriptions}
+        object is a mandatory gap flag. The model must include a gap entry for every key in
+        the \texttt{---GAP---} block, even when partial body content is available for that
+        paragraph; the provided description is used verbatim as the gap flag text.
+\end{itemize}
+
+\subsection{Disclosure queries}
+
+Six disclosure queries are defined in \filename{prompts/queries.json}
+(Table~\ref{tab:queries}). Each query instructs the model which paragraphs to cover,
+which tools to call, and how to handle gaps. Queries for complex sections specify the
+exact sub-paragraph structure the agent should address.
+
+\begin{table}[H]
+\centering
+\caption{The six disclosure queries.}
+\label{tab:queries}
+\begin{tabular}{clll}
+\toprule
+\textbf{\#} & \textbf{Title} & \textbf{Paragraphs} & \textbf{Primary tool} \\
+\midrule
+1 & Governance                                      & 6, 7, 8    & \toolname{get\_governance\_info} \\
+2 & Metrics \& Targets: GHG Emissions               & 29         & \toolname{get\_emissions} \\
+3 & Metrics \& Targets: Climate Targets             & 33--36     & \toolname{get\_targets} \\
+4 & Strategy: Scenario Analysis                     & 22         & \toolname{get\_scenario\_analysis} \\
+5 & Strategy: Transition Plan \& Financial Effects  & 14--21     & \toolname{get\_strategy} \\
+6 & Risk Management                                 & 25--26     & \toolname{get\_risk\_management} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each query instructs the model to call \toolname{lookup\_chunk} for each applicable
+paragraph before drafting, ensuring the requirement text is in context. For the climate
+targets query the model is required to call \toolname{lookup\_chunk} for
+paragraphs~33, 34, 35 and~36 individually before drafting.
+
+\subsection{Post-processor}
+
+\filename{\_clean\_output()} (defined in both \filename{agent.py} and
+\filename{agent\_mcp.py}) runs after each query. Its regular expression
+\lstinline{r'^\s*-\s+.+:\s*$'} identifies list items that end with a colon and no
+further content. The function checks whether the next non-blank line is more deeply
+indented; if so, the colon ends a header introducing a sub-list and the line is retained.
+Otherwise the line is dropped. \filename{\_merge\_gap\_blocks()} (defined in
+\filename{agent\_mcp.py}) also runs after each query; it collapses any intermediate
+\texttt{---GAP---} blocks into a single block at the end of the output.
+
+This post-processor is the authoritative mechanism for blank-label suppression. Relying
+solely on the system prompt proved unreliable: when queries listed sub-elements as an
+explicit checklist, the model treated each item as a mandatory template entry and emitted
+the label even when no company data was available. The post-processor provides a
+deterministic guarantee regardless of model behaviour.
+
+% ─────────────────────────────────────────────────────────────────
+\section{Output Quality Controls}
+\label{sec:quality}
+
+Because AI-generated text can behave unpredictably, output quality is enforced using
+automated checks rather than relying solely on prompt instructions.
+
+Each draft report is evaluated against a fixed set of tests that verify, among other
+things:
+\begin{itemize}[noitemsep]
+  \item absence of empty or placeholder disclosures;
+  \item inclusion of required prior-year comparatives;
+  \item correct handling of gap disclosures;
+  \item consistent third-person drafting voice; and
+  \item absence of duplicated content within sections.
+\end{itemize}
+
+These checks provide confidence that the output meets key structural and drafting
+requirements before any human review.
+
+% ─────────────────────────────────────────────────────────────────
+\section{Deployment}
+\label{sec:deployment}
+
+\subsection{CSIRO Linux VM configuration}
+
+The three MCP servers run on CSIRO-managed Linux virtual machines, each dedicated to one
+server (Table~\ref{tab:vms}). Each server runs as a managed systemd service using the
+virtual environment at \texttt{/home/ter053/.venv}. Service unit files are in
+\filename{servers/systemd/}. Initial installation on each VM:
+
+\begin{lstlisting}[language=bash, caption={Installing a server as a systemd service (run once per VM).}]
+bash servers/systemd/install.sh aasb-standards-mcp
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{CSIRO VM deployment.}
+\label{tab:vms}
+\begin{tabular}{llcc}
+\toprule
+\textbf{VM hostname} & \textbf{Server file} & \textbf{Port} & \textbf{Tools} \\
+\midrule
+\texttt{aasb-s2-mcp.it.csiro.au}     & \filename{standards\_server.py}      & 8000 & 4 \\
+\texttt{company-mcp.it.csiro.au}     & \filename{company\_server.py}        & 8000 & 8 \\
+\texttt{illustrative-mcp.it.csiro.au}& \filename{illustrative\_server.py}   & 8000 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Server URLs are configurable via environment variables
+(\texttt{STANDARDS\_MCP\_URL}, \texttt{COMPANY\_MCP\_URL}, \texttt{ILLUSTRATIVE\_MCP\_URL})
+allowing servers to be relocated without code changes.
+
+\subsection{Running the agent}
+
+\begin{lstlisting}[language=bash, caption={Running the real-MCP agent (\filename{agent\_mcp.py}).}]
+cd /path/to/aasb_mcp
+source .venv/bin/activate
+export AZURE_AASB_KEY=<key>
+
+python agent_mcp.py          # Governance section only
+python agent_mcp.py --all    # All 6 sections -> draft_report_<timestamp>.md
+\end{lstlisting}
+
+\subsection{Health check}
+
+\begin{lstlisting}[language=bash, caption={Smoke-testing all three MCP servers.}]
+python test_mcp_servers.py   # Expected: 3/3 servers healthy
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────
+\section{Known Limitations and Next Steps}
+\label{sec:limitations}
+
+The current prototype has several known limitations, all of which are appropriate for its
+demonstration purpose.
+
+First, the illustrative examples cover only a small number of industries. While sufficient
+for testing, broader industry coverage would be required for operational use.
+
+Second, each disclosure section is generated independently. The system does not currently
+detect or consolidate repeated narrative content across sections.
+
+Future extensions could address these limitations and include support for additional
+language models, automated validation of input data, human-in-the-loop review workflows,
+and multi-entity benchmarking analyses.
+
+\subsection{Potential extensions}
+
+\begin{enumerate}[noitemsep]
+  \item \textbf{Other LLMs via MCP.} The orchestrator can be ported to use
+        other LLMs. The MCP servers and schema are model-agnostic.
+  \item \textbf{Real company data ingestion.} Replacing the illustrative AirTrunk data
+        with a real entity's sustainability data file (validated against
+        \filename{csiro\_aasb\_s2\_company\_schema.json}) is the primary step to make
+        this production-ready.
+  \item \textbf{Multi-entity benchmarking.} The CSIRO schema is designed for cross-entity
+        comparison; loading data for multiple entities and running the agent in batch mode
+        would enable sector-level gap analysis.
+  \item \textbf{Human-in-the-loop review workflow.} Surfacing each draft section for
+        human sign-off before writing the final report, with tracked changes.
+  \item \textbf{Automatic JSON schema validation.} Adding a pre-run \texttt{jsonschema}
+        validation step to \filename{company\_server.py} to catch malformed input data
+        before the agent runs.
+\end{enumerate}
+
+
+\end{document}
+

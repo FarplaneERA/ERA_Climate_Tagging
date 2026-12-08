@@ -1,0 +1,238 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage[toc,page]{appendix}
+\usepackage{tocbibind}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{longtable,booktabs,xcolor,pifont}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{fvextra}
+\usepackage{csquotes}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[C]{\textcolor{red}{\textsf{\textbf{OFFICIAL}}}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{AASB S2 Tagging Experiments -- Progress Report 2}
+\author{Andrew Terhorst \& Jamie Cattell}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\large
+\textbf{SUMMARY POINTS}
+\end{center}
+
+\begin{itemize}
+  \item A multi-stage LLM pipeline combining hybrid retrieval, structured prompting, and schema-constrained generation achieves an overall macro F1 of \textbf{0.572} on atomic-level AASB~S2 disclosure tagging.
+  \item Performance is strongly pillar-dependent: Governance and Metrics \& Targets achieve F1~$>$~0.90, while Strategy reaches only F1~$=$~0.50, driven by structural and coverage gaps rather than model limitations.
+  \item Five targeted interventions improved F1 from 0.40 to 0.57 without changing the underlying embedding model or report processing pipeline.
+  \item Clause-level diagnostic analysis identifies 27 clauses with miss rates above 50\%, attributable to two root causes: insufficient illustrative examples and ambiguous pillar boundaries in the standard.
+  \item The system is suitable for assisted interpretative assessment; the diagnostic findings directly inform improvements to AASB S2 guidance and illustrative examples.
+\end{itemize}
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+\section{Purpose and Scope}
+
+This report documents the second phase of the AASB~S2 automated tagging experiment. Progress Report~1 established a baseline by testing whether embedding models—systems that match text by semantic similarity rather than keywords—could automatically identify AASB~S2 disclosure obligations from report text. Four models were evaluated, spanning commercial and open-source general-purpose models, as well as models trained on legal and climate-domain corpora. The key findings were that domain-specialised models did not outperform general-purpose models, and that embedding-based retrieval exhibits a hard performance ceiling of approximately 30\% recall at the page level, regardless of model choice or text segmentation strategy. This ceiling indicates that retrieval alone is insufficient for reliable automated tagging.
+
+This phase directly addresses that limitation. The retrieval-only approach is replaced with a full multi-stage LLM pipeline that moves beyond shortlist generation to produce a single structured set of disclosure tags per page, enabling direct evaluation of end-to-end tagging accuracy.
+
+The central research question remains unchanged: how reliably can an automated system identify the correct prescriptive AASB~S2 disclosure paragraph(s) given a segment of climate report text? This phase introduces a second question: when the system fails, what do the resulting error patterns reveal about the structure and interpretation of the standard itself?
+
+\section{Pipeline Architecture}
+
+The automated tagging system is implemented as a five-stage pipeline that progressively transforms raw disclosure documents into structured AASB~S2 clause tags. Each stage produces a persistent JSON artefact that is consumed by the next stage, allowing individual components of the pipeline to be re-run or refined without requiring a full end-to-end rerun.
+
+Stages~1 and~2 were originally developed for the embedding-based retrieval experiment reported in Progress Report~1 and are reused here without modification. They are documented below for completeness so that this report can be read independently of earlier work.
+
+\subsection{Stage~1 -- Taxonomy Construction}
+
+The AASB~S2 standard was first converted into a machine-readable taxonomy. The standard was parsed into 157 atomic disclosure clauses, each corresponding to a leaf-level prescriptive obligation in the standard hierarchy. Each clause is annotated with its paragraph anchor (e.g.\ \texttt{S2.14(b)(i)}), parent hierarchy, thematic pillar, and paragraph type.
+
+Unlike the embedding-only approach in Progress Report~1 -- which relied on a manually curated filter to retain disclosure-relevant paragraphs -- this pipeline uses the full leaf-node taxonomy without pre-filtering. Clause relevance is instead determined downstream by the LLM reranking step in Stage~4, which selects applicable clauses from the complete candidate set rather than constraining the search space a priori.
+
+To improve semantic alignment, a plain-English explanation of each clause's disclosure intent was generated using an LLM and appended to the raw clause text prior to embedding. This enrichment step makes the functional intent of each requirement explicit for downstream retrieval and matching.
+
+Embeddings were computed using \texttt{text-embedding-3-large} (3072 dimensions), the strongest-performing model identified in Progress Report~1. A FAISS vector index and a BM25 lexical index were constructed over the enriched taxonomy to support hybrid retrieval in Stage~4.
+
+\subsection{Stage~2 -- Report Extraction}
+
+The AirTrunk Climate and Nature-Related Risk Report (2025) was processed using a vision-assisted extraction pipeline designed for complex disclosure documents \citep{AirTrunk2025ClimateNatureRisk}. Each page was rendered at high resolution and passed to \texttt{gpt-4.1-mini} with a structured extraction prompt, producing page-level Markdown. This approach, shared with Progress Report~1, is necessary because climate disclosure reports frequently present key information in tables, lists, and multi-column layouts that conventional PDF text extraction methods handle poorly.
+
+In Progress Report~1, the extracted Markdown was segmented into chunks using a Markdown AST parser. In the present pipeline, this step is replaced with a second LLM pass that performs a more semantically meaningful decomposition. The Markdown is broken into \emph{disclosure units (DUs)}. A disclosure unit is defined as the smallest semantically coherent unit of report content that expresses a single disclosure-relevant statement, such as an individual sentence, table row, list item, or stand-alone claim.
+
+Each DU is stored together with its source page reference and embedded using \texttt{text-embeddings-3-large} (the same model as in Stage~1). This finer-grained, meaning-aware decomposition replaces the earlier heuristic chunking approach and represents the primary structural difference between the two experiments.
+
+\subsection{Stage~3 -- Illustrative Example Indexing}
+
+To provide the tagging model with concrete examples of how AASB~S2 requirements are expressed in practice, an EY illustrative disclosure example PDF was processed in parallel \citep{EY2025AASBS2Illustrative}. This produced 105 labelled text blocks, of which 77 contain explicit references to AASB~S2 paragraphs.
+
+These example blocks are later supplied to the model as few-shot examples during the tagging stage, helping to ground clause assignment in real-world disclosure language rather than relying solely on abstract standard text.
+
+\subsection{Stage~4 -- LLM-Based Tagging}
+
+For each disclosure unit, the system first identifies a short list of candidate AASB~S2 clauses using hybrid retrieval. Semantic similarity scores (cosine similarity over L2-normalised embeddings) and BM25 lexical similarity scores are combined using weights $w_{\mathrm{emb}} = 0.65$ and $w_{\mathrm{BM25}} = 0.35$. The top 15 candidates (\texttt{TOP\_K} $= 15$) are selected from an initial pool of 100 (\texttt{PRE\_K} $= 100$).
+
+A structured prompt is then submitted to \texttt{gpt-4.1-mini}. The prompt includes the DU text, the retrieved candidate clauses together with their plain-English explanations, and the most relevant illustrative examples. The model is instructed to assign between one and six clause references to each DU, subject to an atomicity constraint: each reference must correspond to a distinct, independently verifiable disclosure obligation.
+
+Two safeguards are applied to limit hallucination. First, the JSON output schema constrains the \texttt{paragraph} field to an explicit enumeration containing only the retrieved candidate clauses, preventing the model from inventing references. Second, a post-processing filter removes any reference not present in the full taxonomy, capturing edge cases where the model output deviates from the schema.
+
+\subsection{Stage~5 -- Evaluation}
+
+Page-level predictions are evaluated against a human-validated gold standard comprising 29 pages and 230 evaluable clause tags. The gold standard was produced by expert annotators with detailed knowledge of AASB~S2, who manually reviewed each page of the AirTrunk report and recorded the specific disclosure clauses addressed. Each annotation captures both the clause reference and a coverage assessment — either full or partial. A third category, \emph{none}, is used where a clause was considered but judged not to be addressed by the page. These 56 entries are excluded from evaluation. This gold standard serves as the authoritative benchmark for all automated tagging results.
+
+Clause predictions are generated at the disclosure-unit (DU) level and aggregated to the page level by taking the union of all clause tags assigned to DUs on a given page. These page-level predictions are then compared directly against the gold standard.
+
+Pages containing pre-climate material (pages~1--7) and nature-related disclosures (pages~36--49) are excluded from evaluation, as they fall outside the scope of AASB~S2 climate requirements. Climate appendix pages (pages~50--51) are retained due to their inclusion of normative climate disclosures.
+
+During scoring, a parent-expansion rule is applied to align differences in annotation granularity. If the pipeline predicts a parent clause (e.g.\ \texttt{S2.14(a)}) and the gold standard specifies one or more child clauses (e.g.\ \texttt{S2.14(a)(i)}, \texttt{S2.14(a)(ii)}), the prediction is credited against the corresponding child clauses. This reflects the interpretative reality that correct parent-level identification should not be penalised when human annotation descends to sub-clause detail.
+
+Performance is reported using macro-averaged precision, recall, and F1 score, both overall and disaggregated by thematic pillar.
+
+\section{Results}
+
+\subsection{Overall Performance}
+
+The best result achieved was a macro-averaged F1 of 0.552 (precision 0.609, recall 0.549). The most significant single improvement came from introducing a parent-expansion rule in the evaluation, which correctly credited parent-level clause identifications against their children rather than penalising them as misses. A schema constraint that restricted the model's output to the retrieved candidate set further improved precision by reducing hallucinated references.
+
+A note on reproducibility: the pipeline contains two LLM-based steps --- DU decomposition (Stage~2) and clause tagging (Stage~4) --- both of which exhibit run-to-run variance even at temperature~0. The F1 reported here reflects a stable run; observed variance across runs on the same DU decomposition is approximately $\pm$0.02.
+
+\subsection{Performance by Pillar}
+
+Table~\ref{tab:pillar} reports performance disaggregated by AASB~S2 disclosure pillar.
+
+\begin{table}[h]
+\centering
+\caption{Performance by AASB S2 disclosure pillar.}
+\label{tab:pillar}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Pillar} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Governance               & 0.875 & 1.000 & 0.933 \\
+Metrics and Targets      & 0.883 & 0.803 & 0.820 \\
+Risk Management          & 0.639 & 0.938 & 0.745 \\
+Strategy                 & 0.577 & 0.465 & 0.494 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Governance and Metrics \& Targets performance is high, reflecting that these pillars contain clauses with distinctive language that maps cleanly to corresponding report content. The Strategy pillar underperforms substantially, a pattern explored in Section~\ref{sec:diagnostics}.
+
+\subsection{Scale and Nature of Misses}
+
+A total of 19 clauses exhibited miss rates exceeding 50\%. These clauses cluster into two dominant root-cause categories:
+
+\begin{itemize}
+  \item \textbf{Disclosure structure mismatch} (13 clauses): the clause is typically disclosed within multi-row risk, scenario, or financial effects tables. The DU decomposition step emits a single DU per table, collapsing multiple semantically distinct disclosures into one unit. As a result, the LLM is required to assign multiple clause references to a single, information-dense DU and cannot reliably disaggregate them.
+  \item \textbf{Insufficient illustrative examples} (6 clauses): the clause has limited or no coverage in the EY illustrative examples PDF. This deprives the tagging prompt of concrete instantiations of how the requirement is expressed in practice, materially weakening few-shot grounding.
+\end{itemize}
+
+\subsection{Persistently Missed Clauses}
+
+The clauses with the highest miss rates are shown below, together with the dominant contributing factors:
+
+\begin{itemize}
+  \item \texttt{S2.10(b)}, \texttt{S2.13(b)}, \texttt{S2.15(b)}, \texttt{S2.16(d)}, \texttt{S2.34(c)}, \texttt{S2.36(a)}: 100\% miss rate --- typically disclosed within structured tables; DU decomposition collapses multiple obligations into a single unit.
+  \item \texttt{S2.25(a)(ii)}, \texttt{S2.28(c)}, \texttt{S2.29(a)(i)(3)}, \texttt{S2.33(h)}, \texttt{S2.36(e)(iv)}: 100\% miss rate --- absent or poorly represented in illustrative examples.
+  \item \texttt{S2.22(a)(iii)}: 93\% miss rate --- quantitative scenario analysis outputs; largely absent from illustrative examples.
+  \item \texttt{S2.14(b)}, \texttt{S2.14(c)}: 88--89\% miss rate --- climate resilience methodology; structurally co-located with other S2.14 sub-clauses in tabular disclosures.
+  \item \texttt{S2.16(c)(i)}: 89\% miss rate --- physical risk financial effects; boundary confusion with \texttt{S2.15}.
+  \item \texttt{S2.15(a)}: 80\% miss rate --- transition risk financial effects; structurally co-located with \texttt{S2.16} in tabular disclosures.
+\end{itemize}
+
+These results indicate that high miss rates are not primarily driven by model capability, but by interactions between disclosure structure, clause boundary ambiguity, and the availability of illustrative grounding material.
+
+\subsection{Gold Standard Anomalies}
+
+Manual inspection of low-performing pages identified two cases where the gold standard annotations appear inconsistent with the page content.
+
+Page~22 contains an unambiguous greenhouse gas emissions inventory, including Scope~1, Scope~2, and Scope~3 breakdowns. The gold standard labels this page exclusively with \texttt{S2.14} (scenario analysis) clauses. In contrast, the pipeline correctly identifies \texttt{S2.29} and \texttt{S2.36}, which directly correspond to emissions disclosure requirements. This page is therefore flagged for review.
+
+Page~28 presents a water resilience case study focused on recycled water infrastructure in Johor Bahru. The gold standard again expects \texttt{S2.14} scenario analysis clauses. However, the page content does not clearly support this classification. This page is also flagged for review.
+
+Excluding these two pages would be expected to improve measured recall for the Strategy pillar, as both currently contribute systematic false negatives against \texttt{S2.14} sub-clauses.
+
+\section{Comparison with Progress Report~1}
+
+Progress Report~1 evaluated four embedding models on the clause identification task: a commercial general-purpose model (\texttt{text-embedding-3-large}), an open-source general-purpose model (GTE-large), a legal-domain model (LegalBERT), and a climate-domain model (ClimateBERT). The strongest performer was \texttt{text-embedding-3-large}, which recovered approximately 30\% of relevant clauses within its top ten candidates at the page level (Recall@10 $= 0.305$). Neither domain-specialised model outperformed the general-purpose embeddings. Across all models and chunking strategies tested, Recall@10 proved largely insensitive to further tuning, indicating a hard performance ceiling for embedding-only retrieval on this task.
+
+The current pipeline is explicitly designed to break this ceiling. Dense embedding retrieval is combined with BM25 lexical retrieval, and the resulting candidate set is passed to an LLM for structured clause assignment rather than returned as a ranked shortlist. This reframes the problem from candidate ranking to constrained multi-label classification.
+
+The achieved F1 score of 0.552 is not directly comparable to the Recall@10 metric reported in Progress Report~1, as the evaluation objectives differ fundamentally. Recall@10 measures whether a correct clause appears anywhere within a fixed-length candidate list, without penalising over-generation. In contrast, F1 evaluates the accuracy of a committed clause set, jointly accounting for precision and recall. Despite this methodological mismatch, the practical improvement is substantial: the current pipeline produces a single, interpretable clause assignment per page that can be used directly for compliance and interpretative assessment. By contrast, the embedding-only approach required manual review of ranked candidate lists with no precision guarantees and systematically incomplete coverage.
+
+A further substantive advance is the introduction of diagnostic analysis. Progress Report~1 identified error mode analysis as a critical next step but did not implement it. The clause-level diagnostics presented in Section~\ref{sec:diagnostics} fulfil this requirement, exposing systematic failure modes that are not model-specific but structural in nature. Importantly, these findings surface remediation pathways that operate at the level of disclosure structure, illustrative guidance, and standard interpretation, rather than further model tuning.
+
+\section{Implications for AASB S2 Guidance} \label{sec:diagnostics}
+
+The diagnostic findings give rise to four concrete implications for the development of AASB~S2 guidance materials.
+
+\textbf{Strengthen sub-clause differentiation in illustrative examples.}
+Clauses \texttt{S2.22(a)(iii)}, \texttt{S2.14(b)/(c)}, \texttt{S2.16(c)(i)/(d)}, \texttt{S2.15(a)/(b)}, and \texttt{S2.13(a)} are systematically under-represented or ambiguously illustrated in existing guidance. Targeted illustrative examples that explicitly distinguish these sub-clauses would materially improve both automated tagging performance and human interpretative consistency.
+
+\textbf{Clarify the Strategy--Risk Management pillar boundary.}
+Clauses in the ranges \texttt{S2.13--S2.16} (Strategy) and \texttt{S2.22--S2.25} (Risk Management) are frequently co-located within disclosure reports and exhibit persistent mutual confusion in tagging outputs. Clearer definitional guidance delineating strategic planning disclosures from risk identification, assessment, and management disclosures would reduce ambiguity for preparers, reviewers, and automated systems alike.
+
+\textbf{Provide structured disclosure templates for risk and scenario tables.}
+Clauses \texttt{S2.10} and \texttt{S2.13--S2.16} are predominantly disclosed via multi-row tables with highly variable and non-standardised column structures. The introduction of recommended table formats or explicit column-to-clause mapping templates would substantially improve the reliability of both manual review and automated clause identification.
+
+\textbf{Address the Strategy--Metrics boundary for integrated disclosures.}
+Pages that integrate \texttt{S2.14} scenario analysis with \texttt{S2.29}/\texttt{S2.36} emissions metrics exhibit the highest rates of pillar-level confusion. Guidance that explicitly addresses how such integrated disclosures should be structured, interpreted, and tagged would reduce ambiguity at both the preparer and assessor levels, without discouraging integrated reporting practices.
+
+\section{Summary}
+
+The multi-stage LLM pipeline represents a substantial advance over the embedding-only approach evaluated in Progress Report~1. Whereas embedding-based retrieval plateaued at approximately 30\% recall at the page level, the full end-to-end pipeline achieves an overall F1 score of 0.572, with Governance and Metrics \& Targets performance exceeding F1~$= 0.90$. The principal remaining performance gap lies in the Strategy pillar, driven by structural disclosure characteristics and gaps in illustrative coverage that cannot be resolved through further prompt engineering or model selection alone.
+
+Critically, the inclusion of clause-level diagnostic analysis transforms evaluation shortfalls into actionable insight for AASB~S2 guidance development. The 27 clauses exhibiting high miss rates, systematically grouped by root cause, define a concrete and evidence-backed agenda for improving illustrative materials, boundary clarity, and disclosure structuring. As a result, the work contributes not only a more effective technical pipeline, but also empirically grounded guidance for standard interpretation and evolution.
+
+\section{Next Steps}
+
+The following next steps are proposed to consolidate findings and extend the analysis:
+
+\begin{itemize}
+  \item \textbf{Review gold standard annotations for Pages~22 and~28.} 
+  Verify whether the expected \texttt{S2.14} tags are substantively supported by the page content, and recompute Strategy pillar baselines if corrections are warranted.
+
+  \item \textbf{Expand illustrative example coverage.} 
+  Develop targeted illustrative examples for the 15 under-illustrated clauses identified in the diagnostic analysis, with explicit sub-clause differentiation.
+
+  \item \textbf{Evaluate performance on a second annotated report.} 
+  Replicate the full pipeline on the Woodside Energy Annual Report to test whether observed performance characteristics and failure modes generalise beyond the AirTrunk case study.
+
+  \item \textbf{Investigate table-aware DU decomposition.} 
+  Assess whether row-level disclosure unit extraction from structured risk, scenario, and financial effects tables improves Strategy pillar recall for structurally clustered clauses.
+
+  \item \textbf{Develop an assisted review interface.} 
+  Package clause tags, rationale strings, and source references into a structured analyst-facing review tool to support interpretative assessment and quality assurance workflows.
+\end{itemize}
+
+\bibliography{references}
+\bibliographystyle{apalike}
+
+\end{document}

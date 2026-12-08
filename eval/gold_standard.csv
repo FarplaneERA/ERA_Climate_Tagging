@@ -1,0 +1,460 @@
+report,theme,gold_outcome,gold_citing_lines,gold_quote,gold_rationale,pipeline_outcome,match,human_assessment,severity
+TPG,MT.ghg_emissions,partially_disclosed,216-223,"| CATEGORY | 2025 | 2024 | 2021(BASE YEAR) |
+| --- | --- | --- | --- |
+| Energy consumed | 1,220 | 1,331 | 1,237 |
+| Scope 1 emissions1 | 9.1 | 10.8 | 4.8 |
+| Scope 2 emissions(location-based) | 204.1 | 228.7 | 254.8 |
+| Scope 2 emissions(market-based)2 | 126.9 | 226.6 | 224.4 |
+| Scope 1 and 2 emissions(market-based) | 136.0 | 237.4 | 229.2 |
+| Scope 3 emissions3,4 | 1,122.4 | 1,217.5 | 1,327.9 |","All three scopes present with location- and market-based Scope 2, but no split between consolidated group and other investees.",disclosed,no,partially_disclosed,degree_miss
+TPG,MT.ghg_methodology,partially_disclosed,"230,234","2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.
+
+[...]
+
+4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years","States which measurement method is used for target tracking, but no detail on inputs, assumptions or emission factors; full methodology is cross-referenced to an external website, not disclosed in-packet.",partially_disclosed,yes,partially_disclosed,match
+TPG,MT.financed_emissions,not_applicable,-,(no text -- theme does not apply),"TPG Telecom is a telecommunications company, not an asset manager, bank or insurer; the theme is structurally inapplicable, not a missing disclosure.",not_applicable,yes,not_applicable,match
+TPG,MT.targets,disclosed,179-195,"Targets covering the full TPG Telecom Group were validated by the SBTi in October 2023. The SBTi classified our targets as aligned with the goals of the Paris Agreement to limit global temperature increases to $1.5^{\circ} \mathrm{C}$ . These targets support Australia's 2050 net-zero target under the Climate Change Act 2022.
+
+- committed to reaching net zero GHG emissions across our value chain by 2050.
+
+## Near-term targets:
+
+- committed to reducing absolute scope 1 and 2 GHG emissions by 95 per cent by 2030, from a 2021 base year.
+
+- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 30 per cent by 2030, from a 2021 base year.
+
+## Long-term targets:
+
+- committed to maintaining at least 95 per cent absolute scope 1 and 2 GHG emissions reductions from 2030 through 2050,from a 2021 base year.
+
+- We intend to achieve our scope 1 and 2 emissions reduction targets by maintaining our 100 per cent renewable electricity commitment, as electricity consumption accounts for approximately 98 per cent of our base year scope 1 and 2 emissions.
+
+- committed to reducing absolute scope 3 GHG emissions (from purchased goods and services, fuel and energy-related activities, upstream leased assets, and use of sold products) by 90 per cent by 2050, from a 2021 base year.","Metric, objective, scope, period, base period, validation (SBTi) and absolute basis are all present.",disclosed,yes,disclosed,match
+TPG,MT.target_performance,disclosed,"169,216-223,236-240","| % of renewable electricity – Australia (as at 31 December 2025) | 100 % |
+
+[...]
+
+| CATEGORY | 2025 | 2024 | 2021(BASE YEAR) |
+| --- | --- | --- | --- |
+| Energy consumed | 1,220 | 1,331 | 1,237 |
+| Scope 1 emissions1 | 9.1 | 10.8 | 4.8 |
+| Scope 2 emissions(location-based) | 204.1 | 228.7 | 254.8 |
+| Scope 2 emissions(market-based)2 | 126.9 | 226.6 | 224.4 |
+| Scope 1 and 2 emissions(market-based) | 136.0 | 237.4 | 229.2 |
+| Scope 3 emissions3,4 | 1,122.4 | 1,217.5 | 1,327.9 |
+
+[...]
+
+Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.
+
+Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).
+
+Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.","Performance reported against both the renewable-electricity target and the GHG emissions targets, with causal narrative explaining the trend.",partially_disclosed,no,disclosed,degree_miss
+TPG,MT.carbon_credits,partially_disclosed,199,"We do not currently intend to use carbon offsets to meet our science-based targets. However, under the SBTi Corporate Net-Zero Standard, up to 10 per cent of residual emissions may be neutralised through high-quality carbon credits to achieve our net-zero target in 2050.","Planned future use is stated, but no verification scheme or credit type is disclosed since no credits are currently used.",partially_disclosed,yes,partially_disclosed,match
+TPG,MT.other_metrics,disclosed,"118,156","| Capital deployment1 | An assessment was performed to quantify the capital deployment associated with managing the impacts of the prioritised CRROs during the reporting period. In FY25, it was approximately $6.3 million. This included adaptation and mitigation measures associated with physical climate-related events and costs associated with sustainability commitments, among others. |
+
+[...]
+
+TPG Telecom discloses its climate-related metrics through this report and within the notes to the climate statements, located on the Investor Relations section of our website. Calculation methodologies and definitions of relevant terms can be found in the notes to the climate statements.","The capital-deployment figure at line 118 is a climate-related metric the entity developed itself -- approximately $6.3 million for FY25 -- and the packet defines what it comprises in the same passage (capital deployment associated with managing the prioritised CRROs, including adaptation and mitigation measures and sustainability commitment costs). Both essentials are therefore met in-packet. The generic cross-reference at line 156 remains too generic to address this theme on its own, but the outcome no longer rests on it. REVISED 2026-11-27 from partially_disclosed: line 118 sits in the strategic and financial impacts table and was missed both by the original tagging and by the earlier human review that corrected this row from disclosed_by_cross_reference; the prior rationale's claim that no entity-developed metric with its own definition appears in-packet was factually wrong.",partially_disclosed,no,partially_disclosed,degree_miss
+TLX,MT.ghg_emissions,partially_disclosed,301-305,"| Metric | 2025(tCO2-e) | Coverage/Boundary | Methodology reference |
+| --- | --- | --- | --- |
+| Scope1-Direct Emissions | 3,750.32 | Fuel use from company vehicles,onsite combustion and refrigeration fugitive emissions | GHG Protocol(2004);Operational Control Approach |
+| Scope2-Indirect Emissions(location-based) | 3,405.14 | Purchased electricity across owned and leased sites | GHG Protocol(2004);Operational Control Approach,National Grid Factors |
+| Total Scope1+2 Emissions(Baseline) | 7,155.46 | Global operations(Australia,U.S.,Europe,Asia) |  |","No Scope 3 emissions reported at all, and no market-based Scope 2 figure is given (location-based only).",partially_disclosed,yes,partially_disclosed,match
+TLX,MT.ghg_methodology,disclosed,330-434,"## Measurement approach
+
+Telix quantifies Scope 1 and Scope 2 greenhouse gas emissions in accordance with the GHG Protocol using an Operational Control boundary. Under this approach, Telix accounts for 100% of emissions from facilities where it has operational control, including more than 50 owned or leased offices and laboratories across Australia, Europe, Asia, and the U.S. All GHG emissions-related data is managed using a third party emissions management tool called Workiva Carbon.
+
+Emissions are calculated from four primary source categories:
+
+Scope 1:
+
+- Stationary combustion (natural gas)
+
+- Mobile combustion (gasoline/petrol)
+
+- Fugitive emissions (refrigerants)
+
+Scope 2:
+
+- Purchased electricity (location-based) as the primary contributor
+
+Where actual activity data is available such as, electricity invoices, natural gas invoices, or vehicle fuel spend, the Company uses this data directly. Where actual data is unavailable, Telix applies structured estimation methodologies developed within the Workiva Carbon platform, including the 2025 Building Estimation Tool and the Refrigerant Leakage Estimator. These tools allow Telix to estimate consumption, leakage, refrigerant type and capacities. They do so by selecting energy intensity factors, sourced from a variety of location-specific databases, based on facility-specific factors such as area, location, climate zone, operating days, and equipment quantities. For mobile combustion, where fuel-volume data is unavailable, Telix estimates gasoline consumption by converting fleet fuel spend into gallons using historic U.S. average gasoline prices sourced from the U.S. Energy Information Administration (""EIA"").
+=== PAGE 34 ===
+Emission factor sources
+
+
+| Database/Organization | Region/Application | Used For |
+| --- | --- | --- |
+| U.S. Environmental Protection Agency(EPA)-GHG Factors(2024) | U.S. | Stationary combustion(natural gas),electricity and mobile combustion |
+| EPA eGRID(2022) | U.S. | Electricity |
+| International Energy Agency(IEA)(2023) | Global | Electricity |
+| Australian National Greenhouse Accounts(NGA)(2023) | Australia | Natural gas;electricity |
+| Department for Business,Energy,and Industrial Strategy(DBEIS)-GHG Conversion Factors(2023) | UK | Natural gas;electricity |
+| U.S.EIA | U.S. | Mobile sources(gasoline prices) |
+| California Air Resources Board(CARB) | U.S.California | Refrigerants |
+| The Climate Registry(TCR)(2022) | North America | Refrigerants |
+| Honeywell&3M&Technical Refrigerant Sources(2022) | Global | Refrigerant GWP and leakage assumptions |
+
+
+## Inputs and assumptions
+
+The calculation of Telix's Scope 1 and Scope 2 emissions relies on a consistent set of inputs and assumptions that support transparency, completeness, and auditability as required under the GHG Protocol and AASB S2. These inputs define how activity data, estimation models, and emission factors are applied across Telix's global operations.
+
+Data inputs: Actual versus estimated activity data
+
+Telix uses a hierarchical data approach:
+
+- Primary input: Actual activity data (utility invoices, metered consumption, fleet fuel spend, and recorded asset usage) wherever available.
+
+- Secondary input: Estimated activity data when actual data is unavailable, incomplete, or cannot be obtained due to the constraints of leased facilities.
+
+- In 2025, 26% of electricity and 55% of natural gas activity data were estimated; 100% of refrigerant data was estimated.
+
+## Key assumptions underpinning estimation models
+
+When estimation is required, calculation tools embedded in Workiva Carbon apply a set of standardized assumptions designed to approximate consumption, leakage refrigerant type and capacities reasonably, conservatively, and consistently:
+
+Facility Operational assumptions:
+
+- Operating days and operating months determine the proportion of annual consumption attributable to a site.
+
+- Assumptions reflect actual operating patterns, not calendar averages.
+
+## Building characteristics:
+
+- Facility area (square footage/meters) is used as the scaling variable for estimating electricity, natural gas, and refrigerant capacity.
+
+- Building type (office vs. laboratory) is assumed to determine relative intensity because laboratories have higher HVAC and equipment loads.
+
+## Equipment and refrigerant assumptions:
+
+- Refrigerant charges and leakage rates are derived from typical equipment profiles, not Telix-specific asset-level data.
+
+- Assumptions incorporate typical annual leakage rates, equipment counts, and refrigerant capacity per area, aligned with the Workiva 2025 Refrigerant Leakage Estimator.
+=== PAGE 35 ===
+These assumptions reflect industry norms and are documented to support assurance.
+
+Intensity and conversion assumptions:
+
+Where actual consumption data is missing, Telix uses region-appropriate intensity factors, which embed assumptions related to:
+
+- Climate zone.
+
+- Local heating/cooling load profiles.
+
+- Energy mix characteristics.
+
+- Typical consumption levels for similar building types in the region.
+
+These factors are sourced from reliable national datasets listed in the Emissions factors source table. The assumption is that similarly sized buildings in similar climate conditions exhibit comparable electricity and natural gas demand.
+
+Spend-based assumptions (mobile combustion):
+
+For fleet emissions, Telix assumes:
+
+- All recorded fuel spend corresponds to standard gasoline/petrol purchased for fleet vehicles.
+
+- Fuel spend can be converted to gallons using U.S. average gasoline prices from the U.S. Energy Information Administration.
+
+- No adjustments are made for variations in fuel grade or regional price deviations.
+
+Emission factor and GWP assumptions:
+
+- Published regional factors (e.g., NGA, DBEIS, EPA) accurately represent emissions per unit of consumption in those regions.
+
+- Refrigerant factors from CARB, TCR, 3M, and Honeywell reflect valid GWP and leakage characteristics.
+
+- Where regional emission factors are already expressed in $\mathrm{C O_{2}}$ -e and not by gas type, Telix assumes the factor reflects the appropriate underlying GWP basis and uses the factor as published.","Genuinely thorough, multi-page methodology disclosure covering measurement approach, inputs, assumptions and emission factor sources.",disclosed,yes,disclosed,match
+TLX,MT.financed_emissions,not_applicable,-,(no text -- theme does not apply),"Telix is a radiopharmaceutical company, not an asset manager, bank or insurer.",not_applicable,yes,not_applicable,match
+TLX,MT.targets,not_disclosed,440-442,"Telix recognizes the importance of setting credible, science-aligned climate targets. In 2025, Telix completed its first full GHG inventory across Scope 1 and Scope 2 categories, supported by independent data assurance. This inaugural inventory establishes a robust baseline that will serve as the foundation for future target-setting.
+
+At this stage, Telix has not set quantitative emissions reduction targets. This decision reflects our commitment to accuracy and integrity: targets will be informed by a complete year of verified data and a comprehensive understanding of our emissions profile. Using this benchmark, we will develop a GHG reduction roadmap in 2026, aligned with science-based methodologies and international frameworks such as the Science Based Targets initiative (""SBTi"").","The report explicitly states no target exists yet; the described roadmap is a 2026 intention, not an actual target with metric/scope/base-year/etc.",partially_disclosed,no,not_disclosed,degree_miss
+TLX,MT.target_performance,not_disclosed,-,(no text -- theme does not apply),"The theme still applies even though no target has been set yet -- there is simply nothing to report. Corrected from not_applicable after human review: unlike financed_emissions (structurally out of scope for this entity), target_performance is in scope for Telix, so silence is not_disclosed, not not_applicable.",not_disclosed,yes,not_disclosed,match
+TLX,MT.carbon_credits,partially_disclosed,465-469,"## Carbon credits
+
+Telix did not use carbon credits or offsets to offset 2025 emissions data. Our priority is to reduce emissions through operational improvements and value-chain engagement. Once targets are established, we will evaluate the role of high-quality carbon credits within a broader decarbonization strategy, ensuring any future use adheres to recognized standards for quality, permanence, and transparency.
+
+By deferring offset use until targets are set, Telix ensures that future commitments are grounded in accurate data and credible reduction strategies rather than relying on offsets as a substitute for operational improvements.","A non-use statement with a forward-looking commitment, but no verification scheme or credit type detail since none are currently planned.",disclosed,no,partially_disclosed,degree_miss
+TLX,MT.other_metrics,disclosed,454-462,"Amount and percentages exposed to climate-related risks and opportunities
+
+
+| Metric | Amount(US$'000) | Percentage | Judgments |
+| --- | --- | --- | --- |
+| Assets or business activities vulnerable to climate-related physical risks | 332,125 | 62% | Telix operated manufacturing and distribution, which are most impacted by physical risks, are currently at U.S. assets. Non-current assets used as indicator of exposure. |
+| Assets or business activities vulnerable to climate-related transition risks | 206,146 | 38% | Transition policy most advanced in non-U.S. jurisdictions with Telix operations. Non-current assets used as indicator of exposure. |
+| Assets or business activities aligned with climate-related opportunities | — | — | As Telix is at the early stages of climate-related mitigations, it currently does not have assets that can provide an advantage or opportunity from this perspective. Looking forward, this is expected to change as mitigations and proactive actions are enacted. |
+| Amount of capital expenditure, financing or investment deployed towards climate-related risks and opportunities | — | — | 2025 was the first year Telix has identified and stewarded financially material climate-related risks and opportunities. These risks and opportunities will drive capital planning and investments in the future. |",Entity-developed metrics with definitions and the judgments behind them given in-packet.,partially_disclosed,no,disclosed,degree_miss
+WDS,MT.ghg_emissions,partially_disclosed,"14-20,965-993,1111","- Gross equity Scope 1 and 2 GHG emissions were 6,616 kt $\mathrm{C O_{2}-e}$ , 2.5% fewer than in 2024 despite higher production. Gross equity Scope 1 and 2 emissions do not include the use of carbon credits as offsets.
+
+- Woodside's gross equity Scope 1 and 2 GHG emissions intensity, which measures our GHG emissions performance per unit of production and without the use of carbon credits as offsets improved year on year following start up of Sangomar in 2024,and remains better than a comparable benchmark. $^{3}$ This reflects the quality of our resources and assets and our focus on GHG emissions management,as well as the achievement of stable operations at Sangomar.
+
+- As a result of this strong underlying GHG emissions performance, our use of carbon credits to offset GHG emissions was 5% lower in 2025 than in 2024-a65kt $\mathrm{C O_{2}-e}$ carbon credit reduction. This reduction comes after an increase in 2024 which had been necessary to offset one-off GHG emissions increases associated with the start up of the Sangomar facility. This shows why the use of carbon credits is an important tool to manage GHG emissions performance through year on year operational variations.
+
+- Highlights of our Scope 1 and 2 GHG emissions management work in 2025 included the award of ""Gold Standard Pathway"" status by the United Nations Environment Programme (UNEP) for our OGMP2.0 plan. This plan includes a target of maintaining methane emissions intensity below 0.2% at operated assets, which is consistent with our existing ""near zero"" methane commitments.
+
+[...]
+
+## 2025 Performance
+
+Gross equity Scope 2 GHG emissions
+
+6,602 kt $\mathrm{C O_{2}-e}$
+
+## Gross equity Scope 1 and 2 GHG emissions intensity
+
+14 kt $\mathrm{C O_{2}-e}$
+
+## 2025 comparator
+
+This is a measure of the efficiency of our production. It does not include the use of carbon credits, but it does adjust for production. It enables comparison with other oil and gas producers, and also enables calculation of an implied GHG emissions avoided by comparison with global averages. This is an important measure because it can demonstrate that Woodside is managing GHG emissions appropriately at facilities, rather than exclusively relying on the use of carbon credits as offsets.
+
+2025 Performance
+
+45. 6 kg $\mathrm{C O_{2}-e / b o e^{2}}$
+
+33. 3 kg $\mathrm{C O_{2}-e} / \mathrm{b o e}$
+
+## Methane emissions intensity
+
+Methane emissions from our operations receive particular attention because methane is a potent GHG over the near term. Methane emissions can also represent a loss of our saleable volumes of natural gas, and at high concentrations could present a safety hazard at our facilities.
+
+$0.2 \%^{3}$
+
+2025 Performance
+
+0. 11% $\mathrm{S m^{3}} / \mathrm{S m^{3}}$ marketed gas
+
+[...]
+
+Consistent with AASB S2 (29(a)(iv)) Woodside has considered disclosing relevant information on its Scope 1 and 2 GHG emissions disaggregated between the consolidated accounting group and other investees. Entities within the consolidated accounting group include those with ownership of all of Woodside producing assets, projects and developments, such that they represent all of Woodside's Scope 1 and Scope 2 GHG emissions. There are no material Scope 1 or Scope 2 GHG emissions associated with other investees excluded from the consolidated accounting group.","Scope 1&2 are comprehensive and explicitly address the consolidated-group-vs-investees split, but Scope 3 is only voluntarily cross-referenced to the website under transitional relief, not disclosed in-packet.",disclosed,no,partially_disclosed,degree_miss
+WDS,MT.ghg_methodology,disclosed,1103-1134,"## Measurement of greenhouse gas emissions
+
+Woodside measures and discloses its GHG emissions in accordance with the GHG Protocol and AASB S2.
+
+Woodside uses the equity share approach to define its organisational boundary. Under this method, GHG emissions are accounted for in line with Woodside's economic interest. Woodside believes this approach also allows closer alignment of GHG with production, reserves and financial metrics.
+
+Woodside's equity GHG emissions include GHG emissions from non-operated ventures where Woodside has an economic interest. Where GHG emissions information has been provided by the operators of these facilities it has been used directly. Where data is not available estimates have been used based on extrapolation of historic data or from the performance of analogue facilities where historical data is also not available.
+
+Consistent with AASB S2 (29(a)(iv)) Woodside has considered disclosing relevant information on its Scope 1 and 2 GHG emissions disaggregated between the consolidated accounting group and other investees. Entities within the consolidated accounting group include those with ownership of all of Woodside producing assets, projects and developments, such that they represent all of Woodside's Scope 1 and Scope 2 GHG emissions. There are no material Scope 1 or Scope 2 GHG emissions associated with other investees excluded from the consolidated accounting group.
+=== PAGE 90 ===
+## 3.6.8 Notes to the Sustainability Report including the Climate Statements
+
+## Methodology, input and assumptions for Scope 1 GHG emissions
+
+Woodside estimates Scope 1 GHG emissions using the emissions factors and methodologies that best represent our activities in accordance with the relevant reporting regulations in the jurisdiction where the GHG emissions occur. This includes use of the NGER Measurement Determination in Australia and the EPA Greenhouse Gas Reporting Program (GHGRP) in the US. NGER Measurement Determination emissions factors and methodologies have been used to measure GHG emissions for operations in jurisdictions where regulations do not yet exist.
+
+GHG emissions from fuel combustion are calculated based on the quantity of fuel consumed, determined using field metering production allocation calculations, and invoice information, and applying the relevant GHG emissions factor from the applicable jurisdictional reporting framework for the source and fuel type. Emissions factors may be the default Method 1 factors, or where higher-order methods apply, emissions factors derived from fuel sampling and analysis results are used.
+
+GHG emissions associated with flaring and venting are calculated based on the quantity of flared or vented gas, determined from field metering, production allocation calculations and engineering calculations. The relevant GHG emissions factors are then applied in accordance with jurisdictional reporting requirements.
+
+Fugitive GHG emissions, excluding GHG emissions that are flared or vented, are calculated based on activity data such as hydrocarbon throughput, produced formation water or equipment-based activity metrics. The relevant GHG emissions factors are then applied in accordance with jurisdictional reporting requirements.
+
+Woodside aggregates GHG emissions into $\mathrm{C O_{2}}$ equivalent values using global warming potentials (GWP) based on a 100-year time horizon for the IPCC Assessment Report 5 as used within the NGER and GHGRP schemes.
+
+## Methodology, input and assumptions for Scope 2 GHG emissions
+
+No material changes were made to Woodside's Scope 1 GHG emissions measurement approach, inputs and assumptions during the reporting period.
+
+Woodside estimates Scope 2 GHG emissions using the location-based approach and utilising data on electrical consumption documented in utility bills and representative grid emissions factors including those specified within the NGER Measurement Determination for Australian electricity use. If electricity consumption information is not available from third party sources or vendors, estimates have been used based on extrapolation of historic data.
+
+Woodside reports Scope 2 GHG emissions on an equity share basis from our facilities and office locations including Australian offices and our Houston corporate office. No material changes were made to Woodside's Scope 2 GHG emissions measurement approach, inputs and assumptions during the reporting period.
+","Full in-packet description of measurement approach, inputs and assumptions for both Scope 1 and Scope 2.",disclosed,yes,disclosed,match
+WDS,MT.financed_emissions,not_applicable,-,(no text -- theme does not apply),"Woodside is an oil & gas producer, not an asset manager, bank or insurer.",not_applicable,yes,not_applicable,match
+WDS,MT.targets,partially_disclosed,"929-935,1141-1155","Woodside has set the following targets:
+
+- To reduce our net equity Scope 1 and 2 GHG emissions by 15% (in 2025) and 30% (in 2030) below the starting base, which is representative of our gross annual average Scope 1 and 2 emissions over the 2016-2020 period The 2025 target has now been successfully met. $^{1,2}$
+
+- We have set two Scope 3 targets. The first is to invest US $5 billion in new energy products and lower-carbon services by year end 2030 (investment target).The second is to take FID on new energy products and lower-carbon services by year end 2030, with total abatement capacity of 5 Mtpa$ \mathrm{C O_{2}} $-e (GHG emissions abatement target). The investment target tracks our work to develop these projects and bring them to market.The GHG emissions abatement target will track their potential to have an impact on customer GHG emissions.$ ^{3,4,5} $
+
+The Board and Sustainability Committee regularly review our progress towards these targets. We also consider the need to adjust these targets in response to our progress, our prospects of successfully meeting them, or in response to external developments.
+
+[...]
+
+## Climate-related targets
+
+Woodside has stated targets to reduce Scope 1 and Scope 2 net equity GHG emissions by 15% by 2025 and by 30% by 2030 relative to a starting base of 6.27 Mt $\mathrm{C O_{2}}$ -e which is representative of the portfolio gross annual average equity Scope 1 and 2 GHG emissions over 2016-2020.The starting base has been adjusted for the merger between Woodside and BHP Group's Petroleum business (completed on 1 June 2022) which increased the starting base from 3.59 Mt $\mathrm{C O_{2}}$ -e to 6.32 Mt $\mathrm{C O_{2}}$ -e and for the divestment of the Greater Angostura assets completed on 11 July 2025) which subsequently reduced it from 6.32 Mt $\mathrm{C O_{2}}$ -e to 6.27 Mt $\mathrm{C O_{2}}$ -e.
+
+Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.
+
+The SGM is the Australian Government's policy for reducing GHG emissions at Australia's largest industrial facilities, aiming to help achieve Australia's GHG emission reduction targets of 43% below 2005 levels by 2030 and 62-70% by 2035 as set out in Australia's latest NDC submitted under the Paris Agreement.
+
+Woodside's Australian facilities have obligations under the SGM which requires us to manage GHG emissions in excess of their production-linked baselines. This can include the of use of ACCUs, SMCs or other compliance options available.
+
+ACCUs were surrendered against Woodside's 2025 equity Scope 1 GHG emissions to meet SGM obligations. Some onshore facilities in Western Australia, such as Pluto and Wheatstone, also have additional conditions requiring the management of GHG in 2025. When offsets are surrendered against Woodside's equity Scope 1 GHG emissions to comply with these obligations, those offsets also contribute to progress toward our net equity GHG emissions targets.
+
+Woodside's net equity Scope 1 and Scope 2 GHG emissions targets are not accompanied by an associated gross equity GHG emissions target however Woodside routinely establishes an annual gross equity Scope 1 and Scope 2 GHG emissions target for internal management purposes, including to inform executive and employee remuneration.
+
+Targets were not derived using the sector-specific absolute reduction method (also known as ""sectoral decarbonisation approach""). Targets have not been validated by a third party.
+
+Woodside's net equity Scope 1 and Scope 2 GHG emissions targets are not accompanied by an associated gross equity GHG emissions target however Woodside routinely establishes an annual gross equity Scope 1 and Scope 2 GHG emissions target for internal management purposes, including to inform executive and employee remuneration.","Essential 7 (gross-or-net basis) unmet. The equity Scope 1 and 2 targets are stated on a net basis, and at line 1153 the packet confirms they are not accompanied by an associated gross equity target; the annual gross target it names is set for internal management purposes and is not disclosed as a target. AASB S2 36(c) and B69 require the associated gross target to be disclosed. All other sub-elements present, including the SDA-method and third-party-validation statements.",partially_disclosed,yes,partially_disclosed,match
+WDS,MT.target_performance,disclosed,"931,953-1021","- To reduce our net equity Scope 1 and 2 GHG emissions by 15% (in 2025) and 30% (in 2030) below the starting base, which is representative of our gross annual average Scope 1 and 2 emissions over the 2016-2020 period The 2025 target has now been successfully met. $^{1,2}$
+
+[...]
+
+## Net equity Scope 1 and 2 GHG emissions
+
+This is a measure of our total net equity Scope 1 and 2 GHG emissions i.e. those that arise as a consequence of operating our facilities, adjusted for the use of carbon credits as offsets. It is our primary measure of the GHG emissions impact of our operations. This measure is an absolute volume and does not adjust for production volumes.
+
+Reduce by 15% (year to 31 Dec 2025) and 30% (year to 31 Dec 2030) below 2016-2020 gross annual average $^{1}$
+
+15% below 2016-2020 gross annual average $^{1}$
+
+## Gross equity Scope 1 and 2 GHG emissions (AASB S2 metric)
+
+Gross equity Scope 1 GHG emissions
+
+## 2025 Performance
+
+Gross equity Scope 2 GHG emissions
+
+6,602 kt $\mathrm{C O_{2}-e}$
+
+## Gross equity Scope 1 and 2 GHG emissions intensity
+
+14 kt $\mathrm{C O_{2}-e}$
+
+## 2025 comparator
+
+This is a measure of the efficiency of our production. It does not include the use of carbon credits, but it does adjust for production. It enables comparison with other oil and gas producers, and also enables calculation of an implied GHG emissions avoided by comparison with global averages. This is an important measure because it can demonstrate that Woodside is managing GHG emissions appropriately at facilities, rather than exclusively relying on the use of carbon credits as offsets.
+
+2025 Performance
+
+45. 6 kg $\mathrm{C O_{2}-e / b o e^{2}}$
+
+33. 3 kg $\mathrm{C O_{2}-e} / \mathrm{b o e}$
+
+## Methane emissions intensity
+
+Methane emissions from our operations receive particular attention because methane is a potent GHG over the near term. Methane emissions can also represent a loss of our saleable volumes of natural gas, and at high concentrations could present a safety hazard at our facilities.
+
+$0.2 \%^{3}$
+
+2025 Performance
+
+0. 11% $\mathrm{S m^{3}} / \mathrm{S m^{3}}$ marketed gas
+
+## Scope 1,2 and 3 GHG emissions (life cycle) intensity
+
+## 2025 comparator
+
+This is a measure of the life cycle impact of our business, including the use of our products. It is a proxy for our whole of business exposure to the energy transition and enables comparison with other oil and gas producers.
+
+71. 7 g $\mathrm{C O_{2}-e} / \mathrm{M J}^{4}$
+
+2025 Performance
+
+66. 5 g $\mathrm{C O_{2}-e} / \mathrm{M J}$
+
+## Portfolio diversification
+
+This is a measure of the efforts Woodside is making to diversify its portfolio in order to be able to respond to anticipated changes in demand due to the energy transition, i.e. growth in demand for new energy products and lower-carbon services. We measure this in two ways - the amount of investment we are making, and the potential impact on our customers' GHG emissions (Woodside Scope 3).
+
+## Targets $^{5,6}$
+
+US$5 billion investment in new energy products and lowercarbon services by 2030
+
+Take FID on new energy products and lower-carbon services by 2030,with total abatement capacity of 5 Mtpa $\mathrm{C O_{2}}- \mathrm{e}$
+
+## 2025 Performance
+
+$2.6 billion cumulative$^{7}$
+
+Potential for 1.6 Mtpa $\mathrm{C O_{2}}-$ e abatement capacity from Beaumont New Ammonia Project Phase $1^{8}$","Performance reported against every stated target, with trend context.",disclosed,yes,disclosed,match
+WDS,MT.carbon_credits,disclosed,"109-127,1135-1152","## Carbon credits
+
+Woodside uses carbon credits to offset gross equity Scope 1 and 2 GHG emissions that are above our net GHG emissions reduction target trajectory and to meet regulatory requirements in a given year.
+
+We prioritise abatement at facilities before we use carbon credits as offsets. For example our US $80/t CO$_{2}$-e (real terms 2024) carbon price is above the last quarterly reported daily volume weighted average spot price for generic ACCUs of A$ 36.60 approximately US$23.60). In addition, climate related emissions targets within the company scorecard do not include the use of offsets, which helps to focus Woodside's Executive Leadership Team on continued reduction of gross emissions at our operations.
+
+After these actions to prioritise abatement at facilities carbon credits offer flexibility to achieve net emissions goals and overcome technical and operational challenges or short-term fluctuations in gross GHG emissions, such as those originating from the start-up of the Sangomar facility in 2024.
+
+As at 31 December 2025, Woodside continues to manage a portfolio of more than 20 million carbon credits sourced from projects registered under established carbon crediting schemes including the ACCU Scheme, Verra, Gold Standard and the Climate Action Reserve. $^{2,3}$
+
+In addition to using carbon credits registered under these established carbon crediting schemes, Woodside undertakes further due diligence based on available project, scheme and method information to inform its purchases, investments and retirements. This due diligence generally considers GHG integrity factors such as additionality and permanence; and environmental, social and governance factors such as human rights, social and local environmental impact and vintage (with vintage being only one of the factors in Woodside's integrity assessment of carbon credits acceptable for retirement).
+
+Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.
+
+In Australia, during 2025, Woodside entered into ACCU purchase agreements with third parties and continued to implement its multi-phase Native Reforestation Project which first started in 2020. Under the Native Reforestation Project, Woodside is developing ACCU Scheme projects on properties it owns in WA and New South Wales. In 2025, Woodside undertook its first year of planting in New South Wales of approximately 1,021 hectares of land and planted a further approximately 3,300 hectares of land in WA. As at 31 December 2025, the total area planted under the Native Reforestation Project in WA is around 16,500 hectares. $^{4}$
+
+Woodside has also entered into further transactions in the voluntary carbon market. In Mexico, Woodside contracted to purchase up to two million carbon credits over a ten-year period commencing 2025 from a community-led tropical restoration and improved forest-management project. In Indonesia, Woodside is funding a community-based, phased mangrove restoration initiative project. Woodside is expected to receive up to 4.6 million credits over a 40 year period from this arrangement commencing in 2027.
+
+In relation to our 2025 equity Scope 1 and 2 GHG emissions, 1,283 kt $\mathrm{C O_{2}}$ -e carbon credits were retired in order to meet our target of 5,334 kt $\mathrm{C O_{2}}$ -e net equity Scope 1 and 2 GHG emissions. $^{5}$ We have published the project details in relation to the carbon credits retired for the 2025 emissions year on our website.
+
+[...]
+
+## Use of carbon credits
+
+Woodside utilises certified carbon credits to offset equity Scope 1 and 2 GHG emissions that are above our targets in a given year, after design out and operate out measures have been taken. Woodside's portfolio of carbon credits enables our base business to manage the price risk associated with regulations and our corporate net equity Scope 1 and 2 GHG emissions targets. $^{1}$ This includes retirement of carbon credits subsequent to the period against Woodside's 2025 equity Scope 1 GHG emissions.
+
+Woodside has available carbon credits that can be used in the short and medium term for GHG emissions which are otherwise not technically or economically viable to avoid or reduce. One carbon credit is intended to represent a tonne of GHG emissions avoided, reduced or removed outside of our facilities The Group manages a portfolio of more than 20 million carbon credits from the ACCU scheme, Gold Standard, Climate Action Reserve and Verra as at 31 December 2025.
+=== PAGE 91 ===
+## Climate-related targets
+
+Woodside has stated targets to reduce Scope 1 and Scope 2 net equity GHG emissions by 15% by 2025 and by 30% by 2030 relative to a starting base of 6.27 Mt $\mathrm{C O_{2}}$ -e which is representative of the portfolio gross annual average equity Scope 1 and 2 GHG emissions over 2016-2020.The starting base has been adjusted for the merger between Woodside and BHP Group's Petroleum business (completed on 1 June 2022) which increased the starting base from 3.59 Mt $\mathrm{C O_{2}}$ -e to 6.32 Mt $\mathrm{C O_{2}}$ -e and for the divestment of the Greater Angostura assets completed on 11 July 2025) which subsequently reduced it from 6.32 Mt $\mathrm{C O_{2}}$ -e to 6.27 Mt $\mathrm{C O_{2}}$ -e.
+
+Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.
+
+The SGM is the Australian Government's policy for reducing GHG emissions at Australia's largest industrial facilities, aiming to help achieve Australia's GHG emission reduction targets of 43% below 2005 levels by 2030 and 62-70% by 2035 as set out in Australia's latest NDC submitted under the Paris Agreement.
+
+Woodside's Australian facilities have obligations under the SGM which requires us to manage GHG emissions in excess of their production-linked baselines. This can include the of use of ACCUs, SMCs or other compliance options available.
+
+ACCUs were surrendered against Woodside's 2025 equity Scope 1 GHG emissions to meet SGM obligations. Some onshore facilities in Western Australia, such as Pluto and Wheatstone, also have additional conditions requiring the management of GHG in 2025. When offsets are surrendered against Woodside's equity Scope 1 GHG emissions to comply with these obligations, those offsets also contribute to progress toward our net equity GHG emissions targets.
+","Verification schemes, credit types, and integrity considerations are all explicitly disclosed.",disclosed,yes,disclosed,match
+WDS,MT.other_metrics,disclosed,965-1021,"## 2025 Performance
+
+Gross equity Scope 2 GHG emissions
+
+6,602 kt $\mathrm{C O_{2}-e}$
+
+## Gross equity Scope 1 and 2 GHG emissions intensity
+
+14 kt $\mathrm{C O_{2}-e}$
+
+## 2025 comparator
+
+This is a measure of the efficiency of our production. It does not include the use of carbon credits, but it does adjust for production. It enables comparison with other oil and gas producers, and also enables calculation of an implied GHG emissions avoided by comparison with global averages. This is an important measure because it can demonstrate that Woodside is managing GHG emissions appropriately at facilities, rather than exclusively relying on the use of carbon credits as offsets.
+
+2025 Performance
+
+45. 6 kg $\mathrm{C O_{2}-e / b o e^{2}}$
+
+33. 3 kg $\mathrm{C O_{2}-e} / \mathrm{b o e}$
+
+## Methane emissions intensity
+
+Methane emissions from our operations receive particular attention because methane is a potent GHG over the near term. Methane emissions can also represent a loss of our saleable volumes of natural gas, and at high concentrations could present a safety hazard at our facilities.
+
+$0.2 \%^{3}$
+
+2025 Performance
+
+0. 11% $\mathrm{S m^{3}} / \mathrm{S m^{3}}$ marketed gas
+
+## Scope 1,2 and 3 GHG emissions (life cycle) intensity
+
+## 2025 comparator
+
+This is a measure of the life cycle impact of our business, including the use of our products. It is a proxy for our whole of business exposure to the energy transition and enables comparison with other oil and gas producers.
+
+71. 7 g $\mathrm{C O_{2}-e} / \mathrm{M J}^{4}$
+
+2025 Performance
+
+66. 5 g $\mathrm{C O_{2}-e} / \mathrm{M J}$
+
+## Portfolio diversification
+
+This is a measure of the efforts Woodside is making to diversify its portfolio in order to be able to respond to anticipated changes in demand due to the energy transition, i.e. growth in demand for new energy products and lower-carbon services. We measure this in two ways - the amount of investment we are making, and the potential impact on our customers' GHG emissions (Woodside Scope 3).
+
+## Targets $^{5,6}$
+
+US$5 billion investment in new energy products and lowercarbon services by 2030
+
+Take FID on new energy products and lower-carbon services by 2030,with total abatement capacity of 5 Mtpa $\mathrm{C O_{2}}- \mathrm{e}$
+
+## 2025 Performance
+
+$2.6 billion cumulative$^{7}$
+
+Potential for 1.6 Mtpa $\mathrm{C O_{2}}-$ e abatement capacity from Beaumont New Ammonia Project Phase $1^{8}$","Entity-defined metrics beyond raw GHG totals, each with a stated rationale for relevance.",disclosed,yes,disclosed,match

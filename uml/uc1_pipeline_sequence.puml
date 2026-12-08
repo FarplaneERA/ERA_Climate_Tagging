@@ -1,0 +1,65 @@
+@startuml
+actor Analyst
+participant "Harness" as H
+participant "Helper agent\n(finds the\nclimate section)" as Helper
+participant "MCP tools\n(extract_headings, freeze_source,\nverify_lines, record_run)" as Tools
+participant "Tagging model\n(one skill so far:\nemissions & targets, UC-7)" as Tagger
+participant "Reflection model\n(independent check,\noptional)" as Review
+
+note over Analyst, H
+  Precondition: the report's pages are already
+  turned into text (outside this pipeline). What
+  follows finds the climate section in that text
+  and tags it -- it does not read the report itself.
+end note
+
+Analyst -> H: start a run (report ID)
+H -> Tools: extract_headings\n(every page, heading or not)
+Tools --> H: page-by-page heading list
+H -> Helper: find the climate section\nin this heading list
+Helper --> H: start page, end page, note
+note right of Helper
+  A model call, so it can get this wrong --
+  that is its own known failure mode. The
+  harness always prints what it decided,
+  and a person can override it with an
+  explicit page list instead.
+end note
+
+H -> Tools: freeze_source\n(number every line, hash it)
+Tools --> H: one fixed, numbered copy of the text
+
+H -> Tagger: send the numbered text\n+ this theme's tagging instructions
+note right of Tagger
+  The model can ask to read one of its own
+  reference files if a case is tricky, then
+  carries on -- a small back-and-forth, not
+  a single one-shot answer. Before returning,
+  it must list every table in the text and
+  confirm each one got a proposal -- tables
+  were a known way to get skipped entirely.
+end note
+Tagger --> H: proposed evidence passages,\ntagged by theme, plus one\nfinding per theme (found / not\nfound / partly found / etc.)
+
+H -> Tools: verify_lines\n(does every quoted passage really\nsay what it claims, at that line?)
+Tools --> H: each passage marked verified or not
+
+group optional - reflection pass
+H -> Review: send the full text + every\nproposal + every finding
+Review --> H: corrections, anything missed,\nany passages that should be dropped
+H -> H: apply the corrections\n(only the structured, specific ones --\nanything vaguer is left for a person)
+end
+
+H -> Tools: record_run\n(save the full result to disk)
+Tools --> H: saved
+H --> Analyst: full result: evidence,\nfindings, anything left unresolved
+Analyst -> Analyst: spot-check a sample\nagainst the original report
+
+note over H, Tagger
+  Not yet built: splitting a long report into
+  several topics before tagging, and running
+  several themes side by side. Right now one
+  skill (emissions & targets) handles its own
+  whole section in one pass.
+end note
+@enduml

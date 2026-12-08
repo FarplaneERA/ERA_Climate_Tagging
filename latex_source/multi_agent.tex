@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage[UKenglish]{babel}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\title{A Multi-Agent Approach to Climate Disclosure Extraction}
+\author{Andrew Terhorst \\ \small CSIRO Technology}
+\date{14 August 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Purpose}
+
+This proposal changes both the structure and documentation of the Australian Accounting Standards Board (AASB) climate disclosure extraction pipeline. Structurally, it replaces a single large extraction prompt with multiple smaller agents, each with a tightly scoped prompt. In documentation, each agent will be specified as a narrative use case in Cockburn’s style: one main use case for the overall extraction task and a sub-use case for each agent.
+
+Both changes aim to make the extraction logic easier to understand, test, and improve without unintended side effects. Scoped agents allow independent testing, and defining each as a use case makes the logic explicit and edge cases visible before they are encoded in prompts.
+
+\section{The problem with a single large prompt}
+
+The current extraction prompt covers the entire schema in one block, creating three problems.
+
+The logic is brittle. Instructions for taxonomy handling in classification fields sit alongside narrative summarisation guidance. Changing one may affect the other in unknown ways; without isolation, iteration is unsafe.
+
+Weak logic cannot be isolated. When accuracy is assessed across the schema and a section underperforms, the cause cannot be tied to a specific instruction because the prompt is monolithic. Failures and their causes are not separable.
+
+Instructions compete for attention. A prompt spanning ninety-nine fields cannot treat any one field in detail without becoming unwieldy. Fields that most need explicit rules—especially classification and null handling—receive less guidance than their error rates justify.
+
+\section{Evidence from the current validation batch}
+
+The accuracy review already supports restructuring. Errors cluster in constrained fields --- enumerated values, counts, null handling, classifications --- while narrative and figure extraction are relatively reliable.
+
+This shows the weakness lies in the extraction type, not the report section. Choosing from a fixed taxonomy is a different task from faithfully summarising a paragraph, and they fail in different ways. A single prompt treats them as one task. A scoped agent does not have to.
+
+Testing the scoring rules on rows from the current ten reports batch also revealed logic that a single prompt handles poorly. One classification field returned a valid shorthand instead of the official term, with no rule to reconcile them. A field requesting one example quote got different but individually valid quotes from each model, because several qualify and the field assumes only one. These edge cases are better handled by narrowly scoped agents, but remain undefined in a large, monolithic prompt.
+
+\section{The proposed structure}
+
+The extraction task would be divided into agents, each responsible for a defined portion of the schema, with its own prompt and separate accuracy testing.
+
+A design decision, to be made before writing use cases, is where to set the boundaries between agents. Two options exist.
+
+First, boundaries could follow the AASB S2 disclosure structure: governance, strategy, risk management, and metrics and targets. This uses the standard’s own vocabulary, matching how reports are written and making the setup clear to an accounting audience.
+
+But this does not cover the full schema. Many fields --- entity identification, industry classification, reporting dates, audit firm and auditor, level of assurance, audit opinion, basis of preparation, and cross‑referencing --- are reporting mechanics rather than disclosure content. Under a pillar-based split, they would need a fifth group, weakening the value of using the standard’s structure as the organising principle.
+
+Second, boundaries could follow the type of extraction task: exact value extraction, list extraction, taxonomy classification, and narrative summarisation. This aligns more closely with where errors actually occur, since evidence shows failures depend on task type rather than disclosure topic.
+
+The difference matters. The four pillars are a content taxonomy: they describe what a disclosure is about, not how a field should be extracted or how it fails. A pillar-based split would put both the narrative text of a scenario analysis and the counts derived from it into one agent, although those two task types behave very differently. A task-type split separates them and instead aligns agent boundaries with the observed error pattern rather than the reporting structure.
+
+On the evidence, the task-type option is stronger, but it is less intuitive to document and cuts across both the standard and the schema. The choice should be made explicitly, since restructuring use cases later is more costly than deciding well at the start.
+
+\section{Documenting agents as narrative use cases}
+
+Each agent would be specified as a Cockburn narrative use case before its prompt is written. The mapping between the use case template and the agent specification is close to direct.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Use case element} & \textbf{Agent specification element} \\
+\midrule
+Goal in context & What this agent is responsible for extracting \\
+Preconditions & What the agent needs to be given \\
+Main success scenario & The core instruction \\
+Extensions & Edge case handling \\
+Success guarantee & Acceptance criteria for scoring \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The value of this format lies principally in the extensions section. A prompt generally handles its main success scenario adequately. What it handles poorly is the case nobody wrote down. A use case template makes an unwritten edge case conspicuous, whereas a prompt leaves it invisible until it fails in production.
+
+Two additions to the standard template are proposed, based on findings from the current validation work.
+
+First, add a field for cross-agent dependencies, listing which other agents' outputs this agent must stay coherent with. This is needed because several existing judgement rules assume a single model sees the entire extraction. One rule requires a null value to align with related classification fields; another counts a classification error once, not per dependent field. Independent agents with separate prompts lack a shared view, so these relationships must be declared explicitly. Declaring them up front keeps reconciliation requirements visible during design instead of appearing later as unexplained disagreements between agents.
+
+Second, add a field for known edge cases already observed, so empirically found cases during validation are recorded in the design instead of being rediscovered. The classification shorthand case, the multiple valid quotes case, and the aggregate-versus-individual allocation conflict should each appear in the extensions section of the sub–use case that owns the relevant field.
+
+\section{Prompt sensitivity and model bias}
+
+Different phrasings of the same field request can yield different answers. This prompt sensitivity is a joint property of the prompt and model and can be measured. Running several wordings of a field question on the same reports reveals fragile fields: consistent answers across four phrasings indicate robustness; four different answers indicate that the instruction is underspecified, pointing to a prompt refinement issue, not a model accuracy issue.
+
+The multi-agent design makes this testing affordable. In a single monolithic prompt, changing one field’s wording requires rerunning the entire schema; with scoped agents, it only requires rerunning the agent that owns that field. Prompt sensitivity testing thus becomes a practical diagnostic, proposed as an occasional check for fields flagged as weak in accuracy review, rather than a standard part of the production pipeline.
+
+Model bias is separate from prompt sensitivity, and prompt variation will not detect it. When a model has a stable tendency --- such as saying information is not disclosed when it is merely hard to find, or preferring aggregate over itemised figures --- that tendency persists across phrasings. Changing the wording does not change the bias. Prompt variants written by people on the same project also tend to share framing assumptions, so agreement across variants can look like robustness while actually reflecting a common blind spot.
+
+The reference validation batch shows this. The two misses found by independent quality control were both aggregate-only or not-disclosed judgments that seemed correct from the cited evidence but were contradicted elsewhere in the report. That is a directional pattern, uncovered by returning to the source, not by comparing answers. Source checking is still the only reliable guard against bias. Multiple models, prompt variants, or ensemble votes only measure agreement, and agreement among systems sharing a bias is not evidence of correctness. Hence the existing rule—that tier one rows are source checked even when both models agree—should carry over unchanged into the multi-agent design, and should apply even more strongly to prompt variants than to separate models, since variants share more.
+
+Documenting agents as use cases directly addresses this. A framing assumption enters as soon as someone writes a prompt, usually unnoticed. Defining the goal and edge cases first, as a use case, exposes that assumption so it can be debated before it is encoded in an instruction and inherited by every later variant.
+
+\section{Relationship to the accuracy review}
+
+The accuracy review currently underway is not a separate activity from this proposal. It is the evidence base for it.
+
+The review produces accuracy figures broken down by field, by schema section and by field type. Those figures indicate directly which parts of the extraction are weak enough to justify being separated into a dedicated agent, and which are performing well enough to be left alone. Without them, the choice of agent boundaries is a matter of intuition. With them, it is a matter of evidence.
+
+The review also provides the test harness for the restructured pipeline. Because scoring is performed per field against the source report, a change to any single agent can be evaluated against the same measurement without rerunning or reinterpreting the whole schema. This is the isolation that the current single prompt does not permit.
+
+\section{Proposed sequence of work}
+
+\begin{enumerate}[leftmargin=1.2cm]
+\item Complete the accuracy review of the current batch of ten reports, producing field-level accuracy figures and the error typology.
+\item Settle the agent boundary question, schema section against task type, using those figures.
+\item Write the main use case for the extraction task as a whole.
+\item Write a sub use case for each proposed agent, including the cross-agent dependency and known edge case sections.
+\item Draft prompts from the use cases, one agent at a time.
+\item Evaluate each agent against the existing accuracy scoring, revising the use case where the evidence indicates the logic is wrong rather than merely the wording.
+\end{enumerate}
+
+\section{What this proposal does not cover}
+
+This proposal is about how the extraction pipeline is structured and documented. Three related questions sit outside it.
+ 
+The first is how accurate the extraction needs to be before human review can be reduced. That threshold is a judgement for the AASB, not something this proposal can settle.
+ 
+The second is how the agents would be kept consistent with one another where their outputs are related. The technical detail of that should follow from the dependency declarations, once those have been written into the use cases.
+ 
+The third is effort and cost. Neither can be estimated sensibly until the agent boundaries are settled, since the number of agents is the main driver of both.
+
+\end{document}

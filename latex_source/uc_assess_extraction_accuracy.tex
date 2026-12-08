@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[ddmmyyyy]{datetime}
+\renewcommand{\dateseparator}{/}
+
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\title{Use Case: Assess Extraction Accuracy for Climate Disclosure Reports}
+\author{Andrew Terhorst}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Primary Actor}
+
+The reviewing scientist, referred to below as you.
+
+\subsection*{Goal in Context}
+
+You need to tell the Australian Accounting Standards Board (AASB) how accurate an artificial intelligence model is at pulling structured data out of climate disclosure reports, so the AASB can decide whether to expand its use.
+
+\subsection*{Scope}
+
+This use case covers the accuracy assessment only. It does not cover the extraction pipeline itself, and it does not cover what happens afterwards if a model is found to fail.
+
+\subsection*{Stakeholders and Their Interests}
+
+\begin{description}[leftmargin=3.5cm, style=nextline]
+\item[You] want a result you can defend if someone questions any single number in it.
+\item[The AASB] want a straight answer on whether the model is good enough to rely on more widely.
+\item[Anyone who checks your work later] wants to be able to trace any score back to the actual sentence in the actual report that justifies it.
+\end{description}
+
+\subsection*{Preconditions}
+
+Three inputs must exist before the assessment can begin, and none of them are currently in your possession.
+
+The reports must exist as plain text. The disclosure reports the model was asked to read need to be available as transcribed text rather than as scanned images or formatted documents, so that the source can be searched and quoted directly during scoring.
+
+The model's outputs must exist. This means that, somewhere, an extraction run has already taken place in which one or two artificial intelligence models read each report and filled in a fixed set of fields, covering items such as emissions figures, governance responsibilities, risk classifications, and time horizons, producing one filled-in answer sheet per model per report. This is not narrative text and it is not a spreadsheet of raw numbers alone. It is a structured set of answers, some numeric, some short extracted phrases, some chosen from a fixed list of categories, and some counts derived from other parts of the same answer sheet. This is the thing being checked, and it does not yet exist in your hands.
+
+The extraction prompt must exist. The instructions originally given to the model need to be written down somewhere, because correctness is judged against what the model was told to do, not only against what the report says.
+
+Of the three, the middle one is the most likely gap. You do not yet know who ran the extraction, which model or models were used, or which reports the run covers.
+
+\subsection*{Success Guarantee}
+
+At the end of the assessment, you have a percentage accuracy figure for the model, broken down by report and by type of field, a list of every item the model got wrong together with the reason it was wrong, and a plain written recommendation on whether the model is ready to be scaled up.
+
+\subsection*{Trigger}
+
+The AASB asks you to assess the accuracy of an extraction model.
+
+\subsection*{Main Success Scenario}
+
+\begin{enumerate}[leftmargin=1.2cm]
+\item You obtain the three missing inputs from the AASB, being the reports as text, the model's filled-in answer sheets, and the original prompt, and you confirm which model or models produced the answers and which reports are covered.
+\item You and a colleague agree, before checking anything, how strictly each type of extracted field should be judged. Some fields require an exact match to the source. Others allow a reasonable degree of interpretation.
+\item The check is run on one report first, field by field, comparing what the model said against what the report actually discloses.
+\item You review that first report's results to confirm the checking approach is sound before the remaining reports proceed.
+\item The remaining reports are checked using the same approach.
+\item A second, independent check re-examines a sample of the results, with particular attention to anything marked wrong, in order to see how much the two checks agree with each other.
+\item All of the individual results are combined into overall figures.
+\item You receive a plain written summary covering what the model gets right, what it gets wrong and in what pattern, and whether the result supports scaling the model up.
+\end{enumerate}
+
+\subsection*{Extensions}
+
+\begin{description}[leftmargin=1.5cm, style=nextline]
+\item[1a] If the AASB cannot supply one of the three inputs, most likely the model's answer sheets since that extraction run has to have already happened elsewhere, the assessment does not start. You state this plainly and wait for the input to arrive.
+\item[1b] If more than one model or extraction run exists and it is unclear which one the AASB wants assessed, you seek clarification before proceeding, because the answer sheets differ from one run to another.
+\item[3a] If a report is a poor quality scan and part of it cannot be read, that part is marked as unable to be checked rather than guessed at.
+\item[6a] If the two independent checks disagree substantially, that disagreement is itself a finding. It means the checking approach needs revisiting before the resulting figures can be trusted.
+\end{description}
+
+\end{document}

@@ -1,0 +1,267 @@
+    \documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.6em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{Progress report: tagging climate statements by theme}
+\author{Andrew Terhorst\\CSIRO Technology}
+\date{28 November 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{What this is}
+
+We are building a tool that reads a company's climate disclosures (the
+``climate statements'' in its annual report) and automatically works out, for
+each required topic, whether the company has covered it -- and if so, points
+to exactly where in the report it did. The idea is to save someone a lot of
+manual cross-checking against a long checklist of disclosure requirements,
+while still leaving a clear trail back to the original text so a person can
+check the tool's work rather than just trust it.
+
+So far we have built and tested the pipeline for one topic area: emissions,
+targets, and how performance against those targets is measured and reported.
+
+\section*{How it works, in plain terms}
+
+\begin{enumerate}
+  \item A small step first works out which pages of the report actually
+    contain the climate statements, since reports differ wildly in length and
+    structure. This step only looks at page headings, not the full text, so
+    it is quick.
+  \item That page range is then turned into one fixed, numbered copy of the
+    text. Every later step points back to specific line numbers in this
+    fixed copy, so a quoted passage can always be checked against it.
+  \item A model reads that text against one topic's checklist (right now:
+    emissions, targets, and target performance) and proposes passages as
+    evidence, one quote per requirement it believes is covered.
+  \item Every quoted passage is automatically checked word-for-word against
+    the fixed text. If a quote does not actually appear where it is claimed
+    to, it is marked as unverified rather than trusted.
+  \item Optionally, a second, independent pass re-reads everything the first
+    pass produced and checks it like a reviewer would: are the quotes really
+    good evidence, was anything missed, is anything mis-labelled. Any
+    specific correction it makes is applied automatically; anything too
+    vague to apply automatically is left for a person to look at.
+  \item The full result -- every proposed passage, every finding, and the
+    reviewer's corrections -- is saved to disk, so it survives after the
+    program finishes and can be looked back on later.
+\end{enumerate}
+
+Figure~\ref{fig:sequence} shows this as a diagram: who does what, and in what
+order.
+
+\begin{figure}[h]
+  \centering
+  \IfFileExists{uc1_pipeline_sequence.png}{%
+    \includegraphics[width=\linewidth]{uc1_pipeline_sequence.png}%
+  }{%
+    \fbox{\parbox{0.9\linewidth}{\centering\vspace{2em}
+      [Diagram image not yet added -- save uml/uc1\_pipeline\_sequence.puml
+      as uc1\_pipeline\_sequence.png in this folder and recompile.]
+      \vspace{2em}}}%
+  }
+  \caption{The pipeline as it is actually built today. The box at the bottom
+    notes what is still missing: splitting a report into several topic areas
+    and running them side by side. Right now there is only one topic area
+    (emissions and targets) wired up end to end.}
+  \label{fig:sequence}
+\end{figure}
+
+\section*{How we built it}
+
+Each box and arrow in the diagram is now real, working code, built and run
+against three real company reports:
+
+\begin{itemize}
+  \item \textbf{Finding the climate section.} A dedicated step reads every
+    page's heading across the whole report and decides which page range is
+    the climate statements, without needing a person to look this up by
+    hand for every report. A person can still give it an exact page range
+    directly instead, if they already know it.
+  \item \textbf{Freezing the source text.} Once the page range is settled,
+    every line across those pages is numbered once and fixed for the rest
+    of the run. This numbered copy is what every later quote is checked
+    against, so there is always one single, stable version of ``the text''
+    for a given run.
+  \item \textbf{Tagging against the checklist.} The numbered text is handed
+    to a model together with the checklist for one topic area (emissions,
+    targets, and how performance against targets is reported). It comes
+    back with proposed passages as evidence, each one quoting an exact
+    line range, tagged to the specific checklist item it supports.
+  \item \textbf{Checking the quotes.} Every proposed quote is automatically
+    compared, word for word, against the frozen numbered text at the line
+    numbers it claims. Only quotes that genuinely match are treated as
+    verified evidence. Quote verification currently runs at 100\% across
+    all three reports. Where a quote does not match first time, the model is
+    handed its own failed quote together with the real text at that line
+    and gets one retry, accepted only if it then matches. How well this
+    works depends heavily on which model does the tagging, so that model
+    (\texttt{gpt-6-luna}) is pinned rather than left to float.
+  \item \textbf{The independent review pass.} As an optional extra step, a
+    second model reviews the first pass's work as an independent checker --
+    re-reading the source itself rather than just trusting the first pass's
+    notes, and proposing specific corrections where it disagrees.
+  \item \textbf{Saving the result.} The full result of a run -- every
+    proposed passage, every checklist finding, and anything the review pass
+    changed -- is written to a file, so it survives after the program
+    finishes and can be looked at, or compared against other runs, later.
+\end{itemize}
+
+\section*{Where things stand now}
+
+The pipeline runs end to end, on real reports, for one topic area
+(emissions, targets, and target performance), including the optional
+independent review pass, and has been run successfully against three
+different companies' reports. Results are saved to disk and can be
+inspected and compared across runs.
+
+\section*{How accurate is it?}
+
+To check the tool's work, one of us independently read the three companies'
+climate statements by hand and wrote down, for each of the seven emissions
+and targets checklist items, what the correct answer should be -- 21 answers
+in total. That hand-written answer key is what every figure below is
+measured against.
+
+Measured against the key, the tool gets \textbf{about 20 of 21 right
+(96\%)}. The rest of this section explains why that figure is ``about'',
+which answers it still gets wrong, and what these numbers can and cannot be
+taken to mean.
+
+\subsection*{What the guidance rules on explicitly}
+
+The instructions the model works from are a written rulebook, and the
+accuracy above rests on three things being stated in it as rules rather
+than left to the model's judgement:
+
+\begin{itemize}
+  \item \textbf{Every table is accounted for before a run finishes.} The
+    model lists each table in the text and confirms it has been written up
+    as evidence. Without this, a table sitting on its own under no prose
+    heading can be passed over altogether and its checklist item scored as
+    not covered.
+  \item \textbf{A figure the reader is sent elsewhere for is a gap, not a
+    disclosure.} A company reporting two of the three required emissions
+    categories and pointing to a website table for the third has not
+    covered the item, and the presence of the other two does not close it.
+  \item \textbf{``Absolute or intensity'' is asked only of emissions
+    targets.} A commitment to 100 per cent renewable electricity, or to a
+    dollar figure of investment, is neither absolute nor intensity, so the
+    requirement does not apply and its absence is not a gap.
+\end{itemize}
+
+The guidance is deliberately terse, at roughly 2,680 words. Wordier
+instructions give the model more room to interpret, so each rule is stated
+once and worked examples are kept out of the main rulebook.
+
+\subsection*{Why ``about 20 of 21'' and not an exact figure}
+
+The tool does not give the same answer every time it is run. Running the
+identical instructions over the same three reports, four separate times,
+gave 98.1\%, 94.3\%, 95.9\% and 95.2\%. The average is 95.9\%, and any one
+round lands roughly a point and a half either side of it.
+
+This sets the standard of evidence for any further work on the rulebook. A
+difference of less than about four percentage points between two rounds
+tells us nothing at all, so a change is credited only when it either
+survives several rounds on each side or can be shown to move specific
+answers from consistently wrong to consistently right. The three rules
+above meet that second test. Smaller wording changes are no longer worth
+measuring a round at a time, which is why the conclusion below is to widen
+the answer key rather than keep tuning the rules.
+
+\subsection*{Which answers it still gets wrong}
+
+Counting by answer rather than by round is more informative. Across those
+four rounds -- 413 individual answers in total:
+
+\begin{itemize}
+  \item \textbf{16 of the 21 answers come out right every single time.}
+    This includes all seven items on Telix's report.
+  \item \textbf{4 come out right most of the time}, between 15 and 19 times
+    out of the 19 or 20 attempts each.
+  \item \textbf{1 comes out right only about half the time} (11 of 20).
+    That one is discussed below.
+\end{itemize}
+
+The remaining mistakes nearly all fall in the same, cautious direction. Of
+the 17 wrong answers, 16 understated coverage -- calling an item partly
+covered when the key says it was fully covered. The single exception
+credited a company with covering an item by pointing the reader elsewhere,
+when the key says it was only partly covered. For a tool meant to flag gaps
+this is the safer way round: it tends to raise a flag that turns out to be
+unnecessary rather than stay quiet about a real gap.
+
+\subsection*{The one answer we are not confident about}
+
+The answer the tool gets wrong about half the time is also the one where we
+are no longer sure the answer key itself is right, so it is worth
+separating from the rest.
+
+The item is ``other metrics'' on TPG Telecom's report -- climate-related
+measures a company has devised itself, rather than ones the standard
+prescribes. The reviewer who wrote the key first marked it partly covered.
+It was later revised to fully covered, on the reasoning that one figure in
+the report comes with enough explanation attached to count. The tool keeps
+returning the reviewer's original answer: partly covered, 9 times out of
+20.
+
+Two things make this uncomfortable. The revision was made by the agent
+working on the pipeline rather than by the reviewer, so the key and the
+thing being tested are no longer fully independent at that point. And TPG's
+report states in its own words that its calculation methodologies and
+definitions of terms are held in the notes to its climate statements --
+that is, outside the section the tool is given to read, which is an
+argument for the original answer. We are putting this one item to Jamie
+Cattell for an independent read before changing anything. Until it is
+settled, treat the 96\% as carrying one disputed answer inside it.
+
+\subsection*{What these numbers do and do not tell you}
+
+The answer key is 21 answers drawn from 3 reports. That is the whole
+sample. Running the set more times, as we have done, measures how
+\emph{consistent} the tool is; it does not tell us how it would do on a
+fourth company's report, and it cannot. Adding more reports to the key is
+the only thing that will, and it is the main limit on what we can honestly
+claim from here.
+
+\section*{Next steps}
+
+\begin{itemize}
+  \item \textbf{Cover more topic areas.} Right now only one of the required
+    topic areas is wired up. The next piece of work is adding the others,
+    one at a time, the same way this one was built.
+  \item \textbf{Add more reports to the answer key.} Three reports and 21
+    answers is too small a sample to say how the tool will behave on a
+    company it has not seen. A fourth and fifth hand-checked report would
+    do more for confidence in these numbers than any further tuning of the
+    checklist guidance, which has now reached the point where real
+    improvements are smaller than the run-to-run variation.
+  \item \textbf{Settle the one disputed answer.} The ``other metrics'' item
+    on TPG Telecom's report needs an independent reading to decide whether
+    the answer key or the tool is right.
+  \item \textbf{Split a report into topics before tagging.} When a report
+    covers several unrelated topics in one long section, the plan is to sort
+    the text by topic first, so each topic area only has to look at the part
+    of the report relevant to it. This has been designed but not built yet.
+  \item \textbf{Decide what to do with results saved from superseded runs.}
+    Since results are now saved to disk, re-running a report can leave an
+    old result behind alongside the new one. We should agree on whether old
+    results are kept as a history, or cleaned up automatically.
+\end{itemize}
+
+\end{document}

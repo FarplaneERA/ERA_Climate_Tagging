@@ -1,0 +1,124 @@
+{
+  "_rubric": "Each theme below splits its scope into essential and ancillary sub-elements. What that split means, and how it decides the coverage outcome, is set out once in the shared coverage rubric included in your context -- not here, and not per theme.",
+  "MT.ghg_emissions": {
+    "scope": "Absolute gross Scope 1, Scope 2 and Scope 3 greenhouse gas (GHG) emissions in tonnes of carbon dioxide equivalent, with Scope 1 and Scope 2 split between the consolidated group and other investees, location-based Scope 2 emissions and relevant contractual instruments.",
+    "essential": [
+      "absolute gross figures for each of Scope 1, 2 and 3 that the entity holds itself out as covering. A scope whose figure the packet reports, or points the reader elsewhere to obtain, is one it holds itself out as covering: that figure's absence from this packet is a gap, and the presence of the other scopes' figures does not close it. Where a relief is also claimed for that scope, the rubric's precedence rule decides the outcome.",
+      "consolidated-group vs other-investee split, required for Scope 1 and Scope 2 only"
+    ],
+    "ancillary": [
+      "location- vs market-based Scope 2",
+      "contractual-instrument detail"
+    ],
+    "aasb_s2_refs": [
+      "29(a)(i)",
+      "29(a)(iv)-(v)",
+      "B30-B31"
+    ]
+  },
+  "MT.ghg_methodology": {
+    "scope": "How emissions are measured: the measurement approach, inputs, assumptions, emission factors, changes of method and their reasons, and the Scope 3 measurement framework and data characteristics -- unless the packet claims a standard-provided transition relief for Scope 3 (see extension 2i), in which case Scope 3 methodology is excused for this period.",
+    "essential": [
+      "measurement basis/standard actually used",
+      "boundary, in general terms"
+    ],
+    "ancillary": [
+      "assumption-by-assumption detail",
+      "an explicit no-change statement",
+      "fine-grained Scope 3 data-characteristics detail (where not excused by relief)"
+    ],
+    "aasb_s2_refs": [
+      "29(a)(ii)-(iii)",
+      "29(a)(vi)(1)",
+      "B19-B29",
+      "B32-B36",
+      "B38-B57"
+    ]
+  },
+  "MT.financed_emissions": {
+    "scope": "Additional emissions information for asset management, commercial banking and insurance activities.",
+    "essential": [
+      "the financed-emissions figure itself, if the entity is in scope"
+    ],
+    "ancillary": [
+      "methodology detail behind it"
+    ],
+    "aasb_s2_refs": [
+      "29(a)(vi)(2)",
+      "B37",
+      "B58-AusB63.1"
+    ]
+  },
+  "MT.targets": {
+    "scope": "Each climate-related target the entity has set, with the characteristics required by 33(a)-(h), 34(a)-(d) and 36(a)-(d), including those required of GHG emissions targets specifically. The essential and ancillary arrays below decide the outcome, not the standard's flat list: the absence of the gases covered, of a link to the latest international climate agreement, or of a sectoral-decarbonisation statement never downgrades the outcome, singly or together.",
+    "essential": [
+      "metric",
+      "objective",
+      "scope -- the part of the business, value chain or activity the target applies to. A target that names its activity or value-chain segment has stated its scope; this does not require an exhaustive organisational boundary.",
+      "period",
+      "base period -- for a reduction-from-baseline target only. A capacity, investment or build target and a maintain-below-threshold or ceiling target have no baseline. An endpoint target takes its base period from the interim targets that feed it.",
+      "absolute-or-intensity basis -- only for a target whose metric is a quantity of emissions. A target measured in anything else is neither absolute nor intensity, so this is inapplicable: investment dollars, abatement capacity, or a share such as 100 per cent renewable electricity or a percentage of suppliers covered. Naming a scope, such as Scope 3, does not make a target an emissions target -- judge by what its metric measures.",
+      "gross-or-net basis -- only for a target whose metric is a quantity of emissions, and so inapplicable to an investment, abatement-capacity or build target however its scope is described. A statement that the entity does not intend to use offsets or carbon credits to meet its targets settles this as gross, even where that statement is filed under MT.carbon_credits. A target stated on a net basis -- targeted gross emissions minus planned offsetting -- also needs its associated gross target stated in the packet. An absolute or intensity emissions-reduction target is that gross target unless offsetting is netted off it, whether or not the word gross appears."
+    ],
+    "ancillary": [
+      "milestones",
+      "international-agreement link",
+      "validation",
+      "review/monitoring",
+      "revisions",
+      "gases covered",
+      "sectoral-decarbonisation flag"
+    ],
+    "aasb_s2_refs": [
+      "33(a)-(h)",
+      "34(a)-(d)",
+      "36(a)-(d)",
+      "B68-B69",
+      "AusB67.1"
+    ]
+  },
+  "MT.target_performance": {
+    "scope": "Performance against each target and analysis of trends or changes.",
+    "essential": [
+      "some reported performance/trend against the climate-related target(s) as a whole"
+    ],
+    "ancillary": [
+      "depth of trend analysis",
+      "performance against every individual target where several are stated"
+    ],
+    "aasb_s2_refs": [
+      "35"
+    ]
+  },
+  "MT.carbon_credits": {
+    "scope": "Planned use of carbon credits to offset GHG emissions and achieve a net target, including the verification scheme, credit type and integrity considerations.",
+    "essential": [
+      "extent of planned reliance on credits",
+      "credit type/scheme: which third-party scheme will verify or certify the credits, and the credit type -- whether the offset is nature-based or based on technological carbon removals, and whether it is achieved through carbon reduction or removal. A target-setting standard that permits credit use is not a certifying scheme, and 'high-quality' is not a credit type"
+    ],
+    "ancillary": [
+      "integrity/permanence detail"
+    ],
+    "aasb_s2_refs": [
+      "36(e)",
+      "B70-B71"
+    ]
+  },
+  "MT.other_metrics": {
+    "scope": "Climate-related metrics the entity developed itself or took from a source other than AASB S2. Membership is decided by how the entity presents a figure, not by its units: a dollar amount, percentage, ratio or intensity all qualify where the entity puts the figure forward as a climate metric of its own, and amounts or percentages of assets or business activities exposed to climate-related risks and opportunities are a standard form of one, not an ordinary financial line. Raw Scope 1/2/3 totals belong to MT.ghg_emissions; a figure derived from them, such as emissions per unit of production, belongs here. Whether a definition is given in-packet is essential 2 below, not a test of membership -- never use its absence to exclude a metric from the theme. A generic pointer to where methodologies and definitions live is not specific to the entity's own metrics: it neither satisfies essential 2 nor makes the theme disclosed_by_cross_reference. Where quantified metrics are themselves present, that leaves partially_disclosed, never not_disclosed.",
+    "essential": [
+      "at least one climate metric the entity developed or took from another source, quantified",
+      "EITHER that metric's own definition OR the entity's stated judgement/rationale for it, given in-packet rather than only pointed to elsewhere. Either one alone satisfies this in full; a stated judgement does not also need a definition."
+    ],
+    "ancillary": [
+      "method and inputs detail",
+      "limitations and assumptions",
+      "comparatives for the metric"
+    ],
+    "aasb_s2_refs": [
+      "D49",
+      "D50",
+      "D53"
+    ]
+  }
+}

@@ -1,0 +1,393 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{longtable,booktabs,xcolor,pifont}
+\newcommand{\cmark}{\ding{51}}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[C]{\textcolor{red}{\textsf{\textbf{OFFICIAL}}}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+% Sequence-diagram helpers. Drawn here rather than included as an image so the figure
+% stays current with the pipeline it documents.
+\newcommand{\seqmsg}[4]{%
+  \draw[-{Latex[length=2mm]}] (#1,#3) -- (#2,#3)
+    node[midway,above,font=\scriptsize,align=center,inner sep=2pt,fill=white] {#4};}
+\newcommand{\seqret}[4]{%
+  \draw[-{Latex[length=2mm]},dashed] (#1,#3) -- (#2,#3)
+    node[midway,above,font=\scriptsize,align=center,inner sep=2pt,fill=white] {#4};}
+\newcommand{\seqself}[3]{%
+  \draw[-{Latex[length=2mm]}] (#1,#2) -- ++(1.1,0) -- ++(0,-0.55) -- (#1,#2-0.55);
+  \node[right,font=\scriptsize,align=left,inner sep=2pt,fill=white] at (#1+1.25,#2-0.3) {#3};}
+
+\title{AASB S2 Tagging Experiments -- Progress Report 7}
+\author{Andrew Terhorst}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\large
+\textbf{SUMMARY POINTS}
+\end{center}
+
+\begin{itemize}
+  \item This report describes the implementation and first pilot of an agentic pipeline for tagging climate statements against AASB~S2 themes. It follows the multi-agent proposal of August 2026, which argued that the single large extraction prompt used until then could not be improved safely because a weakness in one part of it could not be isolated from the rest.
+
+  \item The pipeline is specified before it is built. UC-1 specifies the workflow as a whole and UC-2 to UC-10 specify each agent within it, written as fully dressed use cases in Cockburn's form with two added sections: the agent's cross-agent dependencies, and the edge cases already observed. Each agent's skill is derived from its use case and is revised only after the use case has been revised, so the specification does not drift behind the implementation.
+
+  \item Three agents are implemented so far: a locate agent that finds the climate statements' page range from headings alone, a theme agent that tags the seven emissions, targets and measurement themes of UC-7, and a review agent that independently checks the theme agent's work. Each is a separate skill with its own instructions, its own reference files, and its own model deployment.
+
+  \item Orchestration is deterministic and sits entirely in the harness. No agent plans the workflow, and no agent communicates with another: every output returns to the harness, which verifies it before passing it on. Four operations the model must not be trusted with --- freezing and numbering the source, verifying that every quoted line exists as quoted, extracting page headings, and recording the run --- are MCP tools called by the harness, never by a model.
+
+  \item Each skill is written to a common structure covering the request, the environment the agent works in, its concrete steps, the ideal result, the required output, and worked examples. Examples are held in a separate casebook the agent reads only when it meets a case it cannot resolve, which keeps the instructions short without discarding the edge cases.
+
+  \item The pipeline's purpose is isolation of issues, and the pilot demonstrates it at three levels: between agents, where an error is attributed to the earliest stage that caused it; within an agent, where a wrong theme outcome now names the specific sub-element judgement that produced it; and between the model and the code, where the rule that combines sub-element judgements into an outcome was moved out of the prompt into the harness.
+
+  \item Moving that rule into code removed an error class that accounted for 12 of 27 errors in validation, and raised the theme agent's unaided accuracy from 74.3\% to 89.5\% over three measurement sweeps. The pipeline's end-to-end accuracy after review finished at 97.1\%, which is where it already was; the gain is in the agent's unaided output and in the diagnosability of what remains.
+
+  \item The pilot changed the specifications in four places, each recorded as a use case revision rather than a prompt edit. The most consequential is that UC-7's treatment of negative statements was wrong: it made an entity's statement that it has set no targets count as the theme being located, which the coverage rubric contradicts.
+\end{itemize}
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+\section{Introduction}
+
+This report is the seventh in a series documenting a research programme at CSIRO Data61 in collaboration with the Australian Accounting Standards Board (AASB), investigating the use of AI for climate-related financial disclosure analysis under AASB~S2.
+
+Progress Reports~1 to~3 developed and evaluated a tagging pipeline. Report~1 established that embedding-based retrieval plateaus at approximately 30\% recall at the page level regardless of model choice. Report~2 replaced retrieval-only tagging with a five-stage LLM pipeline, reaching macro F1~$=$~0.552 on the AirTrunk Climate and Nature-Related Risk Report (2025). Report~3 extended the evaluation to the Woodside Energy Annual Report 2025 (F1~$=$~0.512) and found nine clauses that replicated as high-miss failures across both reports, attributing them to structural causes rather than to the model. Progress Reports~4 and~5 followed that conclusion into the guidance corpus, assessing all 122 leaf-level AASB~S2 obligations against 15 documents and then testing the robustness of that assessment across five models. Progress Report~6 presented the CSIRO AASB~S2 Company Data Schema together with a reporting agent built to validate it.
+
+A separate proposal in August 2026 addressed a problem common to all of this work: the extraction logic was carried in a single large prompt covering the whole schema, and that structure made improvement unsafe. Three specific faults were identified. The logic was brittle, because instructions for taxonomy handling sat alongside narrative summarisation guidance and changing one could affect the other. Weak logic could not be isolated, because when accuracy was assessed across the schema and one part underperformed, the cause could not be tied to a specific instruction. And instructions competed for attention, because a prompt spanning ninety-nine fields could not treat any one field in the detail its error rate justified.
+
+The proposal's remedy had two parts. Structurally, replace the single prompt with multiple agents, each with a tightly scoped prompt and its own accuracy testing. In documentation, specify each agent as a narrative use case before its prompt is written, so that edge cases are made explicit at design time rather than discovered in production.
+
+This report describes the implementation of that proposal and the results of its first pilot. Section~\ref{sec:workflow} describes the workflow and its specification. Section~\ref{sec:implementation} describes how it is built: the harness, the MCP tools, and the three agent skills. Section~\ref{sec:isolation} sets out what the pilot was for --- isolation of issues --- and shows it operating at three levels. Section~\ref{sec:measurement} reports the measurements that support those claims. Section~\ref{sec:spec-changes} records what the pilot changed in the specifications, and Section~\ref{sec:next} sets out what remains.
+
+\section{The Workflow and its Specification}
+\label{sec:workflow}
+
+\subsection{Specification before implementation}
+
+The workflow is specified as a set of use cases in the fully dressed form of \citet{cockburn2001}. UC-1 specifies the pipeline as a whole, at user-goal level. UC-2 to UC-10 specify, at subfunction level, each step that requires a model. Deterministic steps --- numbering lines, verifying line references, cutting text from the source --- are carried out by the harness in ordinary code and have no use case, because there is no judgement in them to specify.
+
+Two sections are added to Cockburn's template, both prompted by findings from the earlier validation work. The first is cross-agent dependencies: which other agents' outputs this agent must stay coherent with. This is necessary because several judgement rules written for the monolithic pipeline assumed a single model could see the whole extraction, and independent agents have no shared view. The second is known edge cases, recording cases found empirically during validation so they are designed for rather than rediscovered.
+
+The value of the format lies in the extensions section. A prompt generally handles its main success scenario adequately; what it handles poorly is the case nobody wrote down. A use case template makes an unwritten edge case conspicuous, where a prompt leaves it invisible until it fails. UC-7, the theme agent specified for this pilot, carries eleven extensions, each stating a decision and the basis for it: observed in the test reports, taken from the workflow design, or proposed as a working choice pending evidence.
+
+Each agent's skill --- the instructions and reference files sent to the model --- is derived from its use case, and is revised only after the use case has been revised. This ordering is what keeps the specification from drifting behind the implementation, and it is why Section~\ref{sec:spec-changes} reports the pilot's findings as changes to use cases rather than as prompt edits.
+
+\subsection{Agents and communication pattern}
+
+The agents follow a linear communication pattern extended with parallel branches \citep{ng2025}. In the full design, five pillar agents run in parallel over the frozen source, the theme agents then run in parallel over their pillar packets, and the review agent runs once at the end.
+
+Two properties of that arrangement are deliberate and are what make attribution possible. First, the sequence is fixed in the harness code: no agent plans the workflow and no agent coordinates another's work. Second, no agent communicates with another directly. Each returns its output to the harness, which verifies it and passes it on, and overlaps between agents are reconciled by the review agent rather than by exchange between agents. An error can therefore be attributed to the stage that produced it, because every stage's input and output are recorded by the one component that mediates all of them.
+
+Table~\ref{tab:agents} lists the specified agents and shows which the pilot implements.
+
+\begin{table}[H]
+\centering
+\caption{Agents specified under UC-1, and those implemented for this pilot.}
+\label{tab:agents}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Identifier} & \textbf{Agent} & \textbf{Themes owned} & \textbf{Implemented} \\
+\midrule
+UC-2  & Retrieve pillar content (once per pillar)      & --  & partly \\
+UC-3  & Tag governance themes                          & 2   & no  \\
+UC-4  & Tag risks, opportunities and effects themes    & 6   & no  \\
+UC-5  & Tag scenario analysis and resilience themes    & 2   & no  \\
+UC-6  & Tag risk management themes                     & 2   & no  \\
+UC-7  & Tag emissions, targets and measurement themes  & 7   & yes \\
+UC-8  & Tag other cross-industry metrics themes        & 4   & no  \\
+UC-9  & Tag general and conditional disclosure themes  & 4   & no  \\
+UC-10 & Review and reconcile                           & --  & partly \\
+\midrule
+      & \textbf{Total themes in the taxonomy}          & \textbf{27} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pilot implements one theme agent of seven, and two of the remaining stages in reduced form. In place of UC-2's five parallel pillar agents, a single locate agent establishes the page range of the climate statements, and the whole of that range is passed to UC-7 as its packet. In place of UC-10, which is specified to reconcile outcomes across every theme agent, a review agent checks one theme agent's output against its own source; with only one theme agent running there is nothing to reconcile across. Both reductions are deliberate, and both are stated here because they bound what the pilot can show.
+
+\subsection{Sequence}
+
+Figure~\ref{fig:sequence} shows the sequence of a single run as implemented.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[yscale=1]
+  % lifelines
+  \foreach \x/\name in {0/{Analyst}, 3.6/{Harness}, 7.6/{MCP tools}, 11.4/{Locate agent},
+                        15.0/{Theme agent}, 18.8/{Review agent}} {
+    \node[draw,fill=black!5,rounded corners=1pt,font=\small,minimum height=7mm] (p\x) at (\x,0.6) {\name};
+    \draw[dashed,black!45] (\x,0.1) -- (\x,-13.9);
+  }
+  \node[font=\scriptsize,align=center] at (7.6,-0.1)
+    {\textit{(deterministic; never called by a model)}};
+
+  \seqmsg{0}{3.6}{-1.0}{start a run\\(report id)}
+  \seqmsg{3.6}{7.6}{-1.7}{extract\_headings}
+  \seqret{7.6}{3.6}{-2.3}{one heading line per page}
+  \seqmsg{3.6}{11.4}{-3.0}{the heading list}
+  \seqret{11.4}{3.6}{-3.6}{start page, end page, note}
+  \seqmsg{3.6}{7.6}{-4.3}{freeze\_source}
+  \seqret{7.6}{3.6}{-4.9}{numbered text + hash}
+  \seqmsg{3.6}{15.0}{-5.6}{the numbered packet\\+ the UC-7 skill}
+  \seqret{15.0}{3.6}{-6.5}{evidence proposals, each theme's packet status,\\and a status per essential sub-element}
+  \seqmsg{3.6}{7.6}{-7.2}{verify\_lines}
+  \seqret{7.6}{3.6}{-7.8}{verified / not verified,\\per proposal}
+  \seqself{3.6}{-8.5}{apply the coverage rubric to the\\reported statuses $\rightarrow$ one outcome per theme}
+  \seqmsg{3.6}{18.8}{-10.0}{the packet, the verified proposals\\and the computed outcomes}
+  \seqret{18.8}{3.6}{-10.8}{findings, each citing a proposal id or line}
+  \seqself{3.6}{-11.5}{apply only the structured corrections;\\leave anything vaguer for a person}
+  \seqmsg{3.6}{7.6}{-12.5}{record\_run}
+  \seqret{7.6}{3.6}{-13.1}{saved}
+  \seqret{3.6}{0}{-13.7}{run record}
+\end{tikzpicture}}
+\caption{One run of the pipeline as implemented. Solid arrows are calls, dashed arrows returns. Every exchange passes through the harness; no agent calls another, and no agent calls an MCP tool.}
+\label{fig:sequence}
+\end{figure}
+
+\section{Implementation}
+\label{sec:implementation}
+
+The implementation is three components: a harness of approximately 850 lines that orchestrates the run, an MCP server of approximately 210 lines exposing the deterministic operations, and three agent skills totalling approximately 900 lines of instructions and reference material.
+
+\subsection{The harness}
+
+The harness is the only component that holds the state of a run. It calls each agent in the fixed sequence of Figure~\ref{fig:sequence}, and it performs four duties that are deliberately not delegated to any model.
+
+It freezes the source. Before any tagging, the selected pages are concatenated, every line is given a fixed number, and the result is hashed. That numbered text is the source for the run and is never altered afterwards, so every citation refers to something stable and a run can be repeated exactly.
+
+It validates every response. Each agent's output is checked against the shape its use case requires, and a malformed response is re-asked once before the run is recorded as a failure. The validation is specific rather than structural: for the theme agent it checks not only that the required fields are present but that every judgement reported is one the coverage rubric can actually apply, rejecting a status the rubric does not define or a list of sub-elements that does not match the theme definition. The rejection reason is printed, so a malformed judgement is a visible failure rather than an outcome nobody computed.
+
+It verifies every citation. Each proposal gives a start and end line with the text the agent claims is at those lines, and the harness re-reads the frozen source to confirm it. Nothing enters the output on the agent's word alone.
+
+It applies the coverage rubric. The theme agent reports what it observed; the harness computes the outcome. Section~\ref{sec:rules-in-code} explains why.
+
+\subsection{MCP tools and resources}
+
+Four operations are exposed by an MCP server: \texttt{freeze\_source}, \texttt{verify\_lines}, \texttt{extract\_headings} and \texttt{record\_run}. The theme taxonomy is exposed separately as two resources, one returning the whole taxonomy and one returning a single theme by its code.
+
+The split between tools and resources is a documented departure from the usual reading of the two primitives. Conceptually \texttt{freeze\_source} and \texttt{verify\_lines} are resources: the harness decides when to call them and the model never does. But the resource mechanism fits simple, URI-keyed, argument-light lookups, and these two take structured arguments --- a list of pages, a list of citation ranges --- which is what the tool mechanism's typed arguments are built for. They are therefore wired as tools for their argument shape, with the harness as the only intended caller, and the override is recorded in the design notes rather than left as an apparent inconsistency. \texttt{extract\_headings} and \texttt{record\_run} take the same structured shape for the same reason. The taxonomy, by contrast, is exactly the URI-keyed lookup the resource mechanism is for, and needs no override.
+
+The practical significance is that the operations a model must not be trusted with are the operations a model cannot reach. A model cannot alter the frozen source, cannot mark its own citation verified, and cannot write the run record.
+
+\subsection{The agent skills}
+
+Each agent is a skill: a set of instructions with its own reference files, derived from its use case. Table~\ref{tab:skills} summarises the three.
+
+\begin{table}[H]
+\centering
+\caption{The three implemented skills. Casebook cases are worked input-and-correct-answer pairs held outside the instructions.}
+\label{tab:skills}
+\begin{tabular}{lp{5.4cm}ccc}
+\toprule
+\textbf{Skill} & \textbf{Responsibility} & \textbf{Instr.\ lines} & \textbf{Casebook cases} & \textbf{Model} \\
+\midrule
+\texttt{uc1-locate-extract}  & Find the climate statements' page range from headings alone & 96  & 4 & \texttt{Kimi-K2.6-2} \\
+\texttt{uc7-emissions-targets} & Tag the seven emissions, targets and measurement themes & 177 & 9 & \texttt{gpt-6-luna} \\
+\texttt{review-tagging}      & Independently check one theme agent's output against its source & 134 & 4 & \texttt{Kimi-K2.6-2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The skills are short by design. The theme agent, which carries the most judgement, has 177 lines of instructions; the rest of what it needs sits in reference files it reads when it needs them. This is the structural remedy the August proposal called for: instructions no longer compete for attention across ninety-nine fields, because each skill addresses one request.
+
+\subsubsection{A common structure}
+
+Every skill is written to the same six-part structure, and each part is marked in the source so that the structure is visible to whoever revises it.
+
+The \textbf{request} states the one thing the agent is for. Each skill handles a single request, which is what allows the instructions to stay inline rather than fragmenting into a table of contents.
+
+The \textbf{environment} states what the agent is given and what it may read. For the locate agent this is headings and no body text; for the theme agent it is the numbered packet, the theme definitions and the shared coverage rubric; for the review agent it is the packet, the proposals as tagged with their verification flags, and the outcomes to review.
+
+The \textbf{concrete steps} are ordered and specific, so that the same input gives the same result on a repeated run.
+
+The \textbf{ideal result} is stated separately from the output format, because the shape of an answer and the standard it must meet are different things. This section carries each skill's principal safeguard. For the locate agent it is an asymmetry rule: a page wrongly included costs a later agent some irrelevant text, while a page wrongly excluded deletes evidence no later stage can recover, so where the headings are genuinely unclear the wider range is correct. For the review agent it is a counter-bias rule: in validation every outcome the review stage changed was an upgrade, so the skill states explicitly that leaving a correct outcome alone is as much a judgement as changing one, and that returning no findings on sound work is a complete answer.
+
+The \textbf{presentation} gives the exact output structure and the permitted values, and states that nothing else is to be returned.
+
+The \textbf{examples} are worked cases, and they are not in the skill. Each skill has a casebook, read only when the agent meets a case it cannot resolve from the instructions: four cases for the locate agent covering climate folded inside a broader sustainability report, duplicate declaration and auditor headings, trailing pages with no heading, and reports with no dedicated climate section; nine for the theme agent; four for the review agent. Keeping the examples out of the instructions is what allows the instructions to remain short without the edge cases being lost.
+
+\subsubsection{Shared and agent-specific material}
+
+Two reference files are shared rather than duplicated. The coverage rubric, which defines the six possible outcomes for a theme and the order in which they are settled, is held once and used by both the theme agent and the review agent; a reviewer reasoning under a different rubric from the agent it reviews would produce disagreements that mean nothing. The theme definitions are held in a single structured file that gives each of the seven themes its scope, its essential and ancillary sub-elements, and the AASB~S2 paragraphs it covers. The review agent borrows the same definitions rather than restating them.
+
+The division between them matters: the rubric states how an outcome is decided, and the theme file states what each theme contains. A revision prompted by a misread theme changes the theme file; a revision prompted by a misapplied rule changes the rubric. Keeping them apart is part of what makes the error attribution in Section~\ref{sec:isolation} actionable.
+
+\subsection{Rules in code rather than in the prompt}
+\label{sec:rules-in-code}
+
+Progress Report~6 established that disclosure rules which the model applies unreliably can be enforced instead in deterministic code, improving determinism and auditability. The pilot applies that principle to the coverage outcome itself.
+
+Each theme's scope is divided into essential and ancillary sub-elements. A sub-element is essential if, without it, a reader cannot determine what is being reported or targeted, its scope or boundary, its magnitude, its period, or its basis of measurement. Ancillary sub-elements add detail but never change the outcome. The six outcomes of the rubric divide accordingly: four are judgements about the packet as a whole, and two --- whether the theme is fully or only partly disclosed --- follow mechanically from the statuses of the essential sub-elements.
+
+Initially the theme agent returned the outcome directly. It now reports only the judgements it is in a position to make. For each theme it reports a packet status: whether the theme is out of scope for this entity, whether the packet is silent on it, whether the packet addresses the theme by stating that the entity does not have the thing its sub-elements describe, whether the source cannot be resolved, whether the packet addresses the theme only by pointing elsewhere, or whether the packet has its own content. Where the packet has its own content, it additionally reports a status for each essential sub-element: present, absent, inapplicable, excused by a transition relief, or available only by a pointer elsewhere. The harness then applies the rubric.
+
+Three details of the rubric are carried by the status vocabulary rather than by prose instruction: an inapplicable sub-element is not a missing one, a relief claimed with nothing further said excuses its sub-element, and a pointer to a figure the packet does not contain is deliberately not satisfying, which is what implements the rubric's precedence rule where a relief and an external pointer both apply.
+
+\section{Isolation of Issues}
+\label{sec:isolation}
+
+The pipeline exists to make issues isolable. This section states what that means at each of three levels and what the pilot showed at each.
+
+\subsection{Between agents}
+
+UC-1 attributes an error to the earliest stage that caused it. A passage absent from the packet counts against the stage that assembled the packet, not against the theme agent that could not see it. This rule is only enforceable because the harness records every stage's input and output, and because no agent can quietly compensate for another's error by talking to it.
+
+The pilot exercised this immediately. Because the locate agent's range determines what every later stage can see, and because a page wrongly excluded is unrecoverable, the range is printed on every run and can be overridden with an explicit page list. For the measurement runs reported in Section~\ref{sec:measurement} the page ranges were fixed explicitly, which removes the locate agent from the measurement entirely. That is itself an application of the principle: to measure the theme agent, the stage upstream of it is held constant rather than left to vary.
+
+\subsection{Within an agent}
+
+Attribution between agents is not sufficient on its own. An error attributed to the theme agent was, under the original design, still unattributable within it. A theme returned as partially disclosed where the gold standard says disclosed could mean either that the agent failed to see a sub-element the packet contains, or that it saw everything and misapplied the rule combining the sub-elements into an outcome. The two call for different remedies --- the first for a sharper sub-element definition, the second for a change to the rule --- and nothing in the output distinguished them.
+
+In validation the second cause accounted for 12 of 27 errors, concentrated on one theme whose essential sub-element is a disjunction: either the metric's own definition or the entity's stated rationale for it, with either alone sufficient. The agent repeatedly reported one of the two as present and still returned the theme as incomplete. This was a rule-application failure wearing the appearance of a reading failure.
+
+Reporting sub-element statuses rather than outcomes resolves both problems at once. The rule is applied by code, which evaluates a disjunction correctly by construction, and the record now names the sub-element that carried the outcome. A disagreement with the gold standard can be read without reconstructing the model's reasoning.
+
+\subsection{Between model and code}
+
+The third level is the division itself: which judgements belong to a model and which to the harness. The pilot provides a worked case of getting it wrong in each direction.
+
+In one direction, a rule was left with the model that code could evaluate reliably, which is the disjunction error above.
+
+In the other, the pilot found a case the new division could not express. One of the three reports states that it has set no climate-related targets. The rubric treats that as the theme not being disclosed. But no packet status expressed it: the packet does address targets, so reporting it as silent would have been untrue, and the only remaining honest report was that the packet has content with all seven essential sub-elements absent --- which the rubric computes as partially disclosed. The agent's own written note had the case right, observing that since no target exists the target characteristics are absent rather than missing. It had the judgement correct and nowhere to record it.
+
+This is the more instructive of the two. It was a defect in the vocabulary the harness offered, not in the model's reading, and it was found by running the pipeline rather than by reviewing the design. Reviewing the status vocabulary against the rubric had not revealed it. A status for the case was added, mapping to the correct outcome.
+
+\section{Measurement}
+\label{sec:measurement}
+
+Measurement here is instrumentation for the isolation claims above, not the subject of the pilot. It is reported because a claim that a change improves attribution still has to be checked against whether it also changes accuracy, in either direction.
+
+\subsection{Design}
+
+A hand-built gold standard covers the seven UC-7 themes across three ASX-listed 2025 annual reports --- TPG Telecom, Telix Pharmaceuticals and Woodside Energy --- chosen for contrast in sector and disclosure maturity. That is 21 rows, which is the entire sample. Each row records the expected outcome, the lines that justify it, a quotation and a written rationale; the rationale, not the label, is what makes a disagreement diagnosable.
+
+A \emph{sweep} is five runs of each report, with page ranges fixed so that every run of a report sees an identical packet. Each stage of a sweep therefore scores 105 row-runs. Results are reported before and after the review stage, because a change can improve one and degrade the other.
+
+Repeated sweeps of an unchanged pipeline give a standard deviation of approximately 1.4 percentage points. Two sweeps differing by less than about four points are not distinguishable, and no claim is made here on a smaller difference. This follows the conclusion of Progress Report~5, that a result inside the measurement noise should be reported as indeterminate.
+
+\subsection{Results}
+
+\begin{table}[H]
+\centering
+\caption{Accuracy across three sweeps. Each sweep is five runs of each of three reports; each stage scores 105 row-runs, being 21 gold rows observed five times.}
+\label{tab:sweeps}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Sweep} & \textbf{Design evaluated} & \textbf{Before review} & \textbf{After review} \\
+\midrule
+1 & Theme agent returns the outcome   & 78/105 = 74.3\%  & 89/91 \phantom{0}= 97.8\% \\
+2 & Theme agent reports sub-elements  & 86/105 = 81.9\%  & 95/105 = 90.5\% \\
+3 & As sweep 2, after two corrections & 94/105 = 89.5\%  & 102/105 = 97.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The theme agent's unaided accuracy rose 7.6 points when the rule moved into code, and a further 7.6 after the two corrections the new design made diagnosable. Both steps exceed the detection limit.
+
+End-to-end accuracy fell 7.3 points at the change and recovered 6.6 after the corrections, finishing 0.7 points below where it started, which is well inside the noise and should be read as unchanged. Sweep~2's fall was real, and the two corrections in Section~\ref{sec:spec-changes} are what caused it: the design change improved the agent's unaided rule application while simultaneously introducing one gap in the status vocabulary and exposing one misread definition, which together cost more at the output than the improvement gained.
+
+Reporting only one stage would have misled in either direction. The before-review figure alone makes the change look unambiguously good; the after-review figure alone makes it look like a regression to revert. Neither is right.
+
+Sweep~1 scored only 13 of 15 runs after review: two runs lost the review call to a rate limit caused by running the three reports concurrently, which leaves a complete pre-review record and no post-review one. The scorer reports whichever stages survived rather than discarding the run, which is why that denominator is 91. Sweeps~2 and~3 scored 15 of 15 at both stages.
+
+After the corrections, 20 of the 21 gold rows are correct in all five runs, and the review stage made 8 corrections, all of them improvements.
+
+\subsection{The one remaining error}
+
+TPG Telecom's other-metrics row is correct in two runs of five, and it is worth reporting because of what it is rather than its size.
+
+The gold standard rests on a capital-deployment figure of approximately \$6.3~million, which the packet both quantifies and defines in the same passage. Both essential sub-elements are satisfied in-packet and the theme is disclosed. No run located that passage: it sits in the strategy portion of the packet rather than among the metrics tables, and the theme agent did not recognise it as a climate metric the entity developed itself. The three failing runs found other quantified metrics, correctly observed that no in-packet definition accompanied them, and reported the theme as partly disclosed.
+
+The two successful runs reached the right answer by a different route: a renewable-electricity definition held in passages filed under the targets theme. In both cases it was the review stage that carried that evidence across the theme boundary; the theme agent had not done so unaided.
+
+Two things follow. The remaining failure is at the stage where content is located, not where rules are applied, which is the same conclusion Progress Reports~2 and~3 reached for the nine clauses that replicated across two reports; the architecture has changed substantially and the finding has not. And the pipeline's accuracy on this row currently depends on evidence being shared between themes incidentally, by the review agent, rather than by design.
+
+\section{What the Pilot Changed in the Specifications}
+\label{sec:spec-changes}
+
+The pilot's output is not only a set of accuracy figures. Because the specification precedes the skill, each finding is recorded as a use case revision. Four changes were made.
+
+\textbf{UC-7's treatment of negative statements was wrong.} Extension~2c states that where a statement says something is not done --- for example that the entity has not set a target --- the agent tags it as primary evidence and the theme is located. The coverage rubric contradicts this: where the theme presupposes a thing that does not exist, the correct outcome is that it is not disclosed, because an intention to do it later is not the thing. The rubric distinguishes four negative-statement cases that extension~2c treats as one, and the extension must be rewritten to match. This is the pilot's most consequential specification finding, and it was surfaced by a scoring disagreement that the new sub-element reporting made legible.
+
+\textbf{The status vocabulary needed a case for an absent subject}, as described in Section~\ref{sec:isolation}. This is a change to the harness and to UC-7's output contract, not to the rubric, which already had the case right.
+
+\textbf{A theme definition was sharpened.} The theme agent accepted a target-setting standard that permits credit use as the certifying scheme required by the carbon-credits theme. That standard governs target setting and certifies nothing, and the entity discloses no registry or credit type because it currently uses none. The sub-element definition now states that a target-setting standard permitting credit use is not a certifying scheme, and that a claim of high quality is not a credit type.
+
+\textbf{The outcome vocabulary has diverged and must be reconciled.} UC-1 and UC-7 define the permitted outcomes as located, partially located, not located, not applicable, uncertain and located by cross-reference, described explicitly as retrieval findings rather than compliance conclusions. The implemented rubric uses disclosed, partially disclosed, not disclosed, not applicable, ambiguous and disclosed by cross-reference. The second vocabulary is the one in use and the one the gold standard is marked in, but it reads as a conclusion about the disclosure rather than about what the pipeline found, which is precisely the reading UC-1 was careful to exclude. The divergence is not merely cosmetic and should be settled deliberately.
+
+One further matter recorded as open in UC-7 remains open. A proposal whose start or end line fails verification can still remain among a theme's supporting proposals: the guarantee that a theme is located only if a proposal supports it is silent on whether that proposal must itself have verified. A decision is needed on whether the harness should bar an unverified proposal directly rather than leaving it to the review stage.
+
+\section{Limitations}
+
+Four limitations bound what this pilot supports.
+
+The pipeline is one theme agent of seven, with the pillar stage reduced to a locate agent and the review stage reduced to a single-agent check. The claims about isolation between agents therefore rest on a two-agent chain. The reconciliation problem that UC-10 exists to solve, and the cross-agent dependencies that UC-7 declares against five other agents, are specified but untested.
+
+The sample is 21 gold rows from three reports. Each has a reasoned rationale, which is what makes a disagreement diagnosable, but the sample cannot support claims about the standard as a whole or about entities unlike these three.
+
+The two corrections evaluated in sweep~3 were made after observing the errors they address, on the same 21 rows used to score the pipeline. This is tuning against the evaluation set. The corrections are defensible on their own terms, but the sweep~3 figures are an upper bound on what a fresh report would yield and should be cited as such.
+
+Finally, the casebook design is unverified in operation. Examples are held outside each skill on the premise that the agent reads them when it meets a case it cannot resolve, but no run record logs the agent's reference reads, so whether the casebooks are ever consulted is not currently measured. The instructions are short and the accuracy is high, but the mechanism credited for that has not been observed working.
+
+\section{Summary and Next Steps}
+\label{sec:next}
+
+The August 2026 proposal argued that a monolithic extraction prompt could not be improved safely because weak logic could not be isolated. This pilot implements its remedy --- scoped agents, each specified as a use case before its prompt is written, orchestrated by a harness that mediates every exchange --- and demonstrates isolation operating at three levels: between agents, within an agent, and between the model and the code.
+
+The clearest evidence is the character of the pilot's findings. Each of the four specification changes names a specific locus: a wrong extension in a use case, a missing case in an output contract, an imprecise sub-element definition, and a vocabulary divergence between specification and implementation. Under the previous structure each would have presented as an unattributable drop in accuracy on some part of the schema.
+
+\subsection{Next steps}
+
+\begin{itemize}
+  \item \textbf{Evaluate against a held-out report.} The two definitional corrections were made after seeing the errors they fix, on the rows used to score the pipeline. A fourth entity, scored without further definitional changes, is required to establish whether the corrections generalise. This is the only step that can qualify the headline figures.
+
+  \item \textbf{Revise UC-7 extension 2c and reconcile the outcome vocabulary.} Both are specification defects the pilot has already established. Neither needs further evidence, and the extension should be rewritten against the rubric's four negative-statement cases rather than patched.
+
+  \item \textbf{Implement a second theme agent.} UC-8 receives the same metrics and targets packet as UC-7 and is the natural next agent, because it is the case the cross-agent dependency declarations were written for and the first that gives UC-10 something to reconcile.
+
+  \item \textbf{Align the review agent with the theme agent.} The review agent still reasons in coverage outcomes while the theme agent reports sub-element statuses. Bringing both onto the same representation would make the review stage's corrections attributable in the same way. This is deliberately deferred so that one variable moves per sweep.
+
+  \item \textbf{Make evidence sharing explicit.} The single remaining error is resolved correctly only when the review stage carries evidence across a theme boundary, which is currently incidental. This addresses the stage Progress Reports~2 and~3 identified as the source of replicated failures.
+
+  \item \textbf{Log agent reference reads.} Recording which reference files an agent reads during a run would let the casebook design be evaluated rather than assumed, and would extend attribution to the material an agent consulted.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem[Cockburn(2001)]{cockburn2001}
+Cockburn, A. (2001). \textit{Writing Effective Use Cases}. Addison-Wesley, Boston.
+
+\bibitem[Ng(2025)]{ng2025}
+Ng, A. (2025). \textit{Agentic AI}. Online course, DeepLearning.AI.
+\end{thebibliography}
+
+\end{document}

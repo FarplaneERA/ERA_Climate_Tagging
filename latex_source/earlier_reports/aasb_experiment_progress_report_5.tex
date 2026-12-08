@@ -1,0 +1,270 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage[toc,page]{appendix}
+\usepackage{tocbibind}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{longtable,booktabs,xcolor,pifont,multirow}
+\newcommand{\cmark}{\ding{51}}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{fvextra}
+\usepackage{csquotes}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[C]{\textcolor{red}{\textsf{\textbf{OFFICIAL}}}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{AASB S2 Tagging Experiments -- Progress Report 5}
+\author{Andrew Terhorst}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\large
+\textbf{SUMMARY POINTS}
+\end{center}
+
+\begin{itemize}
+  \item Progress Report~4 (PR4) assessed whether adequate guidance exists for each of the 122 individually verifiable disclosure obligations in AASB~S2, across 15 guidance and illustrative documents. Each clause was classified into one of three categories. Category~A: the clause is not cited in any assessed document --- preparers have no published reference point and must interpret the requirement from the standard text alone. Category~B: the clause is cited in at least one document, but the best explanation available scores 2 or below out of a maximum of 6 points on three dimensions (substantiveness of explanation, presence of a worked example, and differentiation of sub-clauses) --- guidance exists but is not detailed enough to be genuinely useful to a preparer. Category~C: the clause is cited and the best explanation available scores above 2 out of 6 --- at least one document provides a reasonably substantive explanation. Categories~A and~B together represent confirmed guidance gaps.
+
+  \item PR4 used a large language model (LLM) to score explanation quality. A concern with any LLM-based assessment is that results may depend on which model is used: different models have different calibrations and biases, and a finding produced by one model may not be reproduced by another. This report directly tests that concern by rerunning the PR4 quality assessment pipeline using five different language models from three model families, then comparing the results to identify which findings are consistent across models and which are model-specific.
+
+  \item All five models agree that 13 clauses are not cited in any of the 15 assessed documents (Category~A). This agreement is expected and meaningful: Category~A is determined by whether a clause reference appears in a document, not by any LLM quality judgement. The 13 uncited clauses include all quantitative scenario analysis sub-clauses (\texttt{S2.22(a)(iii)}, \texttt{S2.22(b)(ii)(1)--(5)}) and transition risk metric sub-clauses (\texttt{S2.28(a/b)}). Preparers working on these requirements have no published illustrative reference point anywhere in the assessed corpus.
+
+  \item Three clauses are classified as Category~B --- guidance exists but is inadequate --- by all five models: \texttt{S2.12} (the scope of climate-related risks and opportunities an entity is required to disclose), \texttt{S2.23} (requirements for entities that applied transition relief in the prior period), and \texttt{S2.37} (industry-based metrics: methodology and assumptions). When each model scores the guidance documents that cite these clauses, the scores consistently land at exactly 2 out of 6, meaning the document adds some interpretation but provides no worked example and does not distinguish between sub-clauses. This consistency across five independent models and multiple documents confirms that the thinness of the guidance is a real characteristic of the documents, not a scoring artefact.
+
+  \item A fourth clause, \texttt{S2.32}, covers the disclosure of progress against climate-related targets, including the base period and base period value used. Four of the five models find the available guidance inadequate for this clause --- meaning that while documents cite it, none explains clearly what a compliant disclosure should contain, how to select an appropriate base period, or how to present progress over time. Preparers working on target-setting disclosures should be aware that existing guidance does not provide sufficient operational detail for this requirement.
+
+  \item Beyond the confirmed findings above, models disagree on several clauses that sit at the threshold between adequate and inadequate. Grok classified three clauses as Category~B that no other model agreed with; these should be treated as model-specific outliers rather than confirmed gaps. Mistral produced the fewest Category~B classifications overall. The two GPT-4.1 variants (standard and mini) produced identical results.
+
+  \item The total number of confirmed guidance gaps is 16 clauses, representing 13\% of the AASB~S2 leaf-level disclosure taxonomy. This comprises 13 clauses with no guidance anywhere in the assessed corpus and 3 clauses where guidance exists but is consistently too thin to be operationally useful. The count rises to 17 if \texttt{S2.32} is included. For standard setters, the 13 Category~A clauses require new illustrative material to be developed from scratch. For the Category~B clauses, adding more documents that cite these requirements will not address the gap --- the problem is the quality and depth of explanation, not the number of references.
+\end{itemize}
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+\section{Introduction}
+
+This report is the fifth in a series documenting a research programme at CSIRO Data61 in collaboration with the Australian Accounting Standards Board (AASB), investigating the use of AI for climate-related financial disclosure analysis under AASB~S2.
+
+Progress Reports~1 and~2 developed and evaluated a multi-stage LLM pipeline for automated clause tagging, achieving F1~$=$~0.552 on the AirTrunk Climate and Nature-Related Risk Report (2025). Progress Report~3 extended the evaluation to the Woodside Energy Annual Report 2025 (F1~$=$~0.512), identifying nine clauses with systematic miss rates that replicated across both reports. These replicated failures were attributed to structural gaps in AASB~S2 guidance rather than pipeline limitations.
+
+Progress Report~4 turned directly to the guidance corpus. Using a two-step methodology combining automated clause-citation extraction with LLM-based quality scoring, each of the 122 leaf-level AASB~S2 disclosure obligations was classified as having no guidance (Category~A), inadequate guidance (Category~B), or adequate guidance (Category~C). The assessment covered 15 documents across two types: six illustrative example publications and nine general guidance documents.
+
+A methodological concern with PR4 is that the quality scoring step relies on an LLM judge, and LLM judges can exhibit non-determinism and model-specific biases. A finding produced by one model may not generalise to another, particularly for clauses near the classification boundary. This report addresses that concern directly by rerunning the PR4 quality assessment pipeline across five models from three families, and evaluating which findings hold across the full model ensemble.
+
+The models assessed, their classification outputs, and the inter-model agreement analysis are reported in Sections~\ref{sec:models} through~\ref{sec:distributions}. Section~\ref{sec:implications} draws out the implications for the PR4 findings and for the use of LLM-based quality assessment more broadly.
+
+\section{Models and Assessment Approach}
+\label{sec:models}
+
+The PR4 quality assessment pipeline was run without modification across five language models. The pipeline extracts cited page text from each guidance document using pdfplumber, builds a structured prompt containing the page text and the list of cited clauses, and asks the model to score each clause on three dimensions: substantiveness (0--2), worked example (0--2), and sub-clause differentiation (0--2), giving a maximum total score of 6 per clause per document. Documents with more than 30 cited clauses are split into chunks to prevent response truncation. The scoring prompt was identical across all model runs and is maintained in a separate file to support reproducible evaluation.
+
+The three categories used throughout this report are defined as follows. Category~A denotes a clause that is not cited in any of the 15 assessed documents; no guidance exists for it anywhere in the corpus. Category~B denotes a clause that is cited in at least one document but whose best quality score across all citing documents is 2 or below out of 6, indicating that while the clause has some presence in the guidance corpus, no document explains it with sufficient substantiveness, worked examples, or sub-clause differentiation to be genuinely useful to a preparer. Category~C denotes a clause that is cited in at least one document and whose best quality score is above 2 out of 6, indicating that at least one document provides a reasonably substantive explanation. Categories~A and~B together constitute confirmed guidance gaps.
+
+The five models assessed are listed in Table~\ref{tab:models}.
+
+\begin{table}[H]
+\centering
+\caption{Models used in the cross-model robustness evaluation.}
+\label{tab:models}
+\begin{tabular}{llc}
+\toprule
+\textbf{Model} & \textbf{Family} & \textbf{Assessment failures} \\
+\midrule
+\texttt{gpt-4.1}                                      & OpenAI GPT-4.1      & 0 \\
+\texttt{gpt-4.1-mini}                                 & OpenAI GPT-4.1      & 1 \\
+\texttt{Mistral-Large-3}                              & Mistral             & 0 \\
+\texttt{grok-4-1-fast-non-reasoning}                  & xAI Grok            & 1 \\
+\texttt{Llama-4-Maverick-17B-128E-Instruct-FP8}       & Meta Llama 4        & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Assessment failures refer to individual clause--document pairs where the model returned an empty or malformed response and no score could be assigned. Two models produced a single failure each; all other clause--document pairs were scored successfully.
+
+\section{Overall Classification Results}
+\label{sec:results}
+
+Table~\ref{tab:overall} reports the Category A, B, and C counts produced by each model.
+
+\begin{table}[H]
+\centering
+\caption{Category distribution by model.}
+\label{tab:overall}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{Cat A} & \textbf{Cat B} & \textbf{Cat C} & \textbf{Total gaps} \\
+\midrule
+\texttt{gpt-4.1}                              & 13 & 5 & 104 & 18 \\
+\texttt{gpt-4.1-mini}                         & 13 & 5 & 104 & 18 \\
+\texttt{Mistral-Large-3}                      & 13 & 4 & 105 & 17 \\
+\texttt{grok-4-1-fast-non-reasoning}          & 13 & 7 & 102 & 20 \\
+\texttt{Llama-4-Maverick}                     & 13 & 6 & 103 & 19 \\
+\midrule
+\textbf{Unanimous}                            & \textbf{13} & \textbf{3} & \textbf{102} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Category~A is unanimous at 13 clauses across all five models. This is expected: Category~A is assigned on the basis of citation absence alone, with no LLM scoring involved. The LLM has no role in determining whether a clause is cited in a document; that determination is made by the automated extraction pipeline in Step~1. Category~A stability therefore confirms the reliability of the extraction pipeline rather than the scoring step.
+
+Category~B counts range from 4 (Mistral) to 7 (Grok), with a mode of 5 (gpt-4.1 and gpt-4.1-mini). The variation reflects genuine disagreement at the classification boundary, where clauses with a best score of exactly 2/6 sit at the threshold between Category~B and Category~C. The implications of this boundary instability are examined in Section~\ref{sec:voting}.
+
+\section{Inter-Model Agreement: Clause-Level Voting}
+\label{sec:voting}
+
+Table~\ref{tab:voting} reports, for each clause that was classified as Category~B by at least one model, the classification assigned by each model and the total number of B votes.
+
+\begin{table}[H]
+\centering
+\caption{Clause-level Category~B voting across five models. B = inadequate; C = adequate.}
+\label{tab:voting}
+\begin{tabular}{llcccccr}
+\toprule
+\textbf{Clause} & \textbf{Pillar} & \textbf{GPT-4.1} & \textbf{Mini} & \textbf{Mistral} & \textbf{Grok} & \textbf{Llama} & \textbf{Votes} \\
+\midrule
+\texttt{S2.12}     & Strategy           & B & B & B & B & B & 5/5 \\
+\texttt{S2.23}     & Strategy           & B & B & B & B & B & 5/5 \\
+\texttt{S2.37}     & Metrics \& Targets & B & B & B & B & B & 5/5 \\
+\texttt{S2.32}     & Metrics \& Targets & B & B & B & C & B & 4/5 \\
+\texttt{S2.31}     & Metrics \& Targets & B & B & C & B & C & 3/5 \\
+\texttt{S2.21(c)}  & Strategy           & C & C & C & B & B & 2/5 \\
+\texttt{S2.8}      & Strategy           & C & C & C & B & C & 1/5 \\
+\texttt{S2.9(b)}   & Strategy           & C & C & C & B & C & 1/5 \\
+\texttt{S2.9(d)}   & Strategy           & C & C & C & C & B & 1/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The voting pattern divides clauses into four groups.
+
+\textbf{Confirmed Category~B (5/5 votes):} \texttt{S2.12}, \texttt{S2.23}, and \texttt{S2.37} are classified as inadequate by every model. These three clauses have the strongest evidence of genuine guidance inadequacy and are robust to model choice.
+
+\textbf{Probable Category~B (4/5 votes):} \texttt{S2.32} is classified as Category~B by four of five models, with only Grok dissenting. The evidence is strong but not unanimous.
+
+\textbf{Borderline (3/5 votes):} \texttt{S2.31} is classified as Category~B by three models. The two dissenting models (Mistral and Llama) classify it as Category~C. This clause is genuinely indeterminate at the current gap threshold.
+
+\textbf{Model-specific outliers (1--2/5 votes):} \texttt{S2.21(c)}, \texttt{S2.8}, \texttt{S2.9(b)}, and \texttt{S2.9(d)} appear in Category~B only in one or two models. These classifications are not reproduced across the ensemble and should be treated as model-specific artefacts.
+
+Notably, all clauses in the voting table have a best score of exactly 2/6 in their best document. No clause crosses the boundary at a score other than 2 --- the disagreement is entirely confined to the threshold itself. This means the boundary cases are not errors in scoring but genuine cases where the best available guidance is thin enough that reasonable judges disagree about adequacy.
+
+\section{Score Distributions for Confirmed Category~B Clauses}
+\label{sec:distributions}
+
+The three clauses with unanimous Category~B votes exhibit a particularly informative score pattern. Table~\ref{tab:scores_b} reports the total quality score awarded by each model for each document that cites these clauses.
+
+\begin{table}[H]
+\centering
+\caption{Per-document quality scores for confirmed Category~B clauses across all models (total score out of 6). `--' indicates the clause was not cited in that document.}
+\label{tab:scores_b}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Clause} & \textbf{Document} & \textbf{GPT-4.1} & \textbf{Mini} & \textbf{Mistral} & \textbf{Grok} & \textbf{Llama} \\
+\midrule
+\multirow{5}{*}{\texttt{S2.12}}
+  & EY Quality Holdings         & 2 & 2 & 2 & 2 & 2 \\
+  & ISSB Accompanying Guidance  & 2 & 2 & 2 & 0 & 2 \\
+  & ISSB Basis for Conclusions  & 2 & 2 & 2 & 2 & 2 \\
+  & ISSB GHG Guidance           & 2 & 2 & 2 & 2 & 2 \\
+  & ISSB Transition Plan        & 2 & 2 & 2 & 2 & 2 \\
+\midrule
+\multirow{4}{*}{\texttt{S2.23}}
+  & AASB Material Information   & 2 & 2 & 2 & 2 & 2 \\
+  & EY Quality Holdings         & 2 & -- & 2 & 2 & 2 \\
+  & ISSB Accompanying Guidance  & 2 & 2 & 2 & 0 & 2 \\
+  & ISSB Nature \& Social       & 2 & 2 & 2 & 2 & 2 \\
+\midrule
+\multirow{1}{*}{\texttt{S2.37}}
+  & APRA CPG 229                & 2 & 2 & 2 & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The quality scoring rubric awards up to 6 points per clause per document: 0--2 for substantiveness of explanation, 0--2 for the presence of a worked example, and 0--2 for differentiation of sub-clauses. For each of these three clauses, every document that cites it receives a total score of 2 out of 6 from every model, with minimal exceptions. A score of 2 out of 6 means the document adds some interpretive content beyond restating the clause text, but provides no worked example and does not distinguish between sub-clauses. If the low scores were a product of model-specific bias, different models would disagree --- some scoring the same passage higher, others lower. The fact that five independent models reach the same score for the same clause in the same document, across multiple documents, indicates that the score reflects a real property of the guidance: it mentions the clause but does not explain it adequately.
+
+This is in contrast to the boundary cases in Table~\ref{tab:voting}, where the disagreement reflects genuine uncertainty about whether a 2/6 score clears the adequacy threshold --- a judgement call that different models resolve differently.
+
+\section{Model Behaviour and Calibration}
+\label{sec:calibration}
+
+The five models exhibit identifiable differences in scoring behaviour.
+
+\texttt{gpt-4.1} and \texttt{gpt-4.1-mini} produce identical Category~B sets (5 clauses each: \texttt{S2.12}, \texttt{S2.23}, \texttt{S2.31}, \texttt{S2.32}, \texttt{S2.37}), suggesting that the smaller model has been calibrated to produce similar assessments to the larger on structured scoring tasks of this type.
+
+\texttt{Mistral-Large-3} is the most conservative classifier, producing the smallest Category~B set (4 clauses). Mistral classifies \texttt{S2.31} as Category~C where other models classify it as B, and does not introduce any outlier classifications. Its gap estimates are therefore a lower bound on the true gap count.
+
+\texttt{grok-4-1-fast-non-reasoning} produces the largest Category~B set (7 clauses) and is the only model to classify \texttt{S2.8}, \texttt{S2.9(b)}, and \texttt{S2.21(c)} as Category~B. These three clauses are not reproduced by any other model. Grok appears to apply a stricter interpretive standard for what constitutes adequate explanation, or is more sensitive to thin citations in mapping tables. Its gap estimates should be treated as an upper bound.
+
+\texttt{Llama-4-Maverick} classifies \texttt{S2.21(c)} and \texttt{S2.9(d)} as Category~B, neither of which is reproduced by three or more other models. Llama introduces two unique boundary classifications but is otherwise closely aligned with the gpt-4.1 family.
+
+The pillar-level gap estimates are stable across models for Governance (0 gaps in all models) and Risk Management (0 gaps in all models). Strategy gaps range from 12 to 15 and Metrics~\&~Targets gaps from 5 to 6, reflecting only the boundary-case variation discussed above.
+
+\section{Implications}
+\label{sec:implications}
+
+\subsection{Revised gap estimates}
+
+The cross-model analysis supports the following revised classification of the PR4 findings.
+
+\textbf{Category~A --- 13 clauses (confirmed).} Unanimous across all models. These clauses are not cited in any of the 15 assessed documents, and no LLM scoring is involved in this determination. The Category~A list is: \texttt{S2.9(e)}, \texttt{S2.18(a)}, \texttt{S2.21(a)}, \texttt{S2.22(a)(iii)(2)}, \texttt{S2.22(a)(iii)(3)}, \texttt{S2.22(b)(ii)(1)--(5)}, \texttt{S2.28(a)}, \texttt{S2.28(b)}, and \texttt{S2.30}.
+
+\textbf{Category~B --- 3 confirmed, 1 probable.} \texttt{S2.12}, \texttt{S2.23}, and \texttt{S2.37} are confirmed Category~B by all five models. \texttt{S2.32} is probable Category~B (4/5 models). \texttt{S2.31} is indeterminate (3/5 models). All other clauses that appeared in Category~B in any run are model-specific outliers.
+
+\textbf{Total confirmed gaps: 16} (13 Category~A plus 3 confirmed Category~B), rising to 17 if \texttt{S2.32} is included.
+
+\subsection{Implications for LLM-based quality assessment}
+
+The results demonstrate both the value and the limitations of LLM-based quality scoring for this task.
+
+The value is clear: LLM scoring reliably identifies clauses that are consistently superficially treated. The three confirmed Category~B clauses score 2/6 in every document across every model, a pattern that would be difficult to surface through manual review of 15 documents and 109 cited clauses.
+
+The limitation is the boundary. The gap threshold of 2/6 is a design choice, and clauses that score exactly 2/6 in their best document are genuinely indeterminate --- the model is not wrong to be uncertain. Multi-model voting, as applied here, provides a principled way to distinguish confirmed findings from boundary cases. For future applications of this methodology, reporting the vote count alongside the category assignment is recommended in preference to presenting single-model classifications as definitive.
+
+\subsection{Implications for the tagging pipeline}
+
+The three confirmed Category~B clauses --- \texttt{S2.12}, \texttt{S2.23}, and \texttt{S2.37} --- are precisely the clauses where improving the few-shot grounding in the tagging pipeline is most likely to improve performance. All three are cited in multiple illustrative documents but explained superficially. Supplementing the pipeline's few-shot examples with targeted human-curated annotations for these three clauses may be more effective than expanding the general document corpus.
+
+\section{Summary}
+
+This report evaluated the robustness of the PR4 guidance gap findings by rerunning the quality assessment pipeline across five language models from three families. The central question was whether the finding that specific AASB~S2 clauses lack adequate guidance holds regardless of which model makes that judgement.
+
+The answer is yes for the most important findings, and qualified for the boundary cases.
+
+\textbf{Category~A --- 13 clauses, no guidance exists anywhere.} These clauses are not cited in any of the 15 assessed documents. Because Category~A is determined by citation absence rather than LLM scoring, it is model-independent by construction. All five models agree. These 13 clauses --- concentrated in quantitative scenario analysis (\texttt{S2.22}) and transition risk metrics (\texttt{S2.28}) --- represent the highest-priority guidance development need: preparers working on these requirements have no published reference point anywhere in the assessed corpus.
+
+\textbf{Category~B --- 3 clauses confirmed inadequate by all five models.} \texttt{S2.12} (scope of climate risks disclosed), \texttt{S2.23} (deleted disclosure requirements), and \texttt{S2.37} (industry-based metrics methodology) are cited in multiple documents but score exactly 2 out of 6 in every citing document across every model. A score of 2/6 means the document adds some interpretation beyond restating the clause but provides no worked example and no differentiation of sub-clauses. These clauses are present in the guidance corpus but not adequately explained. A fourth clause, \texttt{S2.32} (base period for targets), is confirmed inadequate by four of five models.
+
+\textbf{Total confirmed gaps: 16 clauses} (13\% of the AASB~S2 leaf taxonomy), rising to 17 with \texttt{S2.32}. This is a more conservative and more defensible estimate than the PR4 single-model figures, because it requires agreement across multiple model families rather than relying on any single judge.
+
+\textbf{Implication for guidance development.} The 13 Category~A clauses require new illustrative content to be developed from scratch --- no existing document provides a starting point. The 3--4 confirmed Category~B clauses require targeted improvement of existing content: the guidance mentions these clauses but does not explain them adequately. Simply adding more documents that cite these clauses will not address the gap; what is needed is substantive explanatory content with worked examples and explicit sub-clause treatment.
+
+\textbf{Implication for the tagging pipeline.} The confirmed Category~B clauses are precisely the clauses where pipeline performance is most likely to be constrained by inadequate few-shot grounding. Improving the illustrative examples used for these three clauses is a higher-priority intervention than expanding the general document corpus.
+
+
+
+
+\end{document}
