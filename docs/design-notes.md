@@ -186,6 +186,27 @@ all three were the same kind as before (missing cross-references, premature `dis
 a mis-tagged evidence role), none of them tables. So the fix closed the gap it targeted without
 opening a new one.
 
+### Outcome vocabulary — `located`, not `disclosed`
+
+The six coverage outcomes were named `disclosed`, `not_disclosed`, `partially_disclosed` and
+`disclosed_by_cross_reference` through the pilot. UC-7 §7 rule 4 says the opposite: "The agent does
+not judge whether the entity complies with AASB S2. A coverage outcome is a finding about what the
+packet contains, not a compliance conclusion." UC-7's own outcome names are *located*, *not
+located*, *partially located* and *located by cross-reference* — about the packet, where
+"disclosed" is about the entity. Renamed to match the spec. The rubric, both skills, the harness
+and the gold standard moved together; the test behind each name is unchanged, so this is a
+vocabulary correction and not a change of behaviour.
+
+What it does not fix: the outcome is still computed from the standard's essential sub-elements
+marked present or absent, which assesses the disclosure against the requirement. UC-7's own test is
+narrower — "a theme is reported as located only if at least one proposal supports it" — and is
+countable from the proposals without any sub-element judgement. The sub-elements exist for a reason
+(`harness.py` records it: before them a wrong outcome could not be attributed, and validation
+caught twelve such cases on one theme) and they carry the detail a standard setter wants. But they
+are a second deliverable sitting inside a field named `coverage`, and the review agent follows them:
+three of its four findings on the three pilot reports are about essential statuses, not about
+tagging. Deciding whether that belongs here or in its own output is open.
+
 ## Data available
 
 All three reports in `data/` are in scope for the pilot, as paired `.md`/`.json` page-keyed

@@ -44,7 +44,7 @@ COMPUTED_COLUMNS = [
 
 # Ordered, so a disagreement inside it is a degree call rather than a
 # different reading of scope.
-DEGREE_SCALE = ("not_disclosed", "partially_disclosed", "disclosed")
+DEGREE_SCALE = ("not_located", "partially_located", "located")
 
 
 def severity_of(gold: str, got: str) -> str:

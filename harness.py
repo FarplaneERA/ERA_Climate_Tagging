@@ -301,26 +301,26 @@ COVERAGE_FIELDS = {"theme", "packet_status", "note", "supporting_proposals"}
 # is in scope, whether the packet is silent, whether the source cannot be resolved, whether the
 # packet only points elsewhere, and the status of each essential sub-element -- and the harness
 # applies the rubric to those. Before this the agent returned the outcome itself, so a wrong
-# answer could not be attributed: a theme marked partially_disclosed might mean a sub-element
+# answer could not be attributed: a theme marked partially_located might mean a sub-element
 # was genuinely absent, or that the agent saw it and read the rule wrongly. Validation showed
 # the latter 12 times on one theme whose essential is a disjunction.
 PACKET_STATUS_OUTCOME = {
     "out_of_scope": "not_applicable",
-    "silent": "not_disclosed",
+    "silent": "not_located",
     # The rubric's first negative-statement case: the sub-elements all describe a thing the
     # entity says it does not have, so there is nothing to describe. It reaches the same
     # outcome as `silent` by a different route and has to be sayable separately -- the packet
     # did address the theme, so `silent` would be false. Without it the only honest status left
-    # was `has_content` with every essential absent, which computes to partially_disclosed:
+    # was `has_content` with every essential absent, which computes to partially_located:
     # TLX targets scored 2/5 that way while the tagger's own note had the case right.
-    "subject_absent": "not_disclosed",
+    "subject_absent": "not_located",
     "unresolvable": "ambiguous",
-    "pointer_only": "disclosed_by_cross_reference",
+    "pointer_only": "located_by_cross_reference",
 }
 # Statuses that do not make a theme incomplete. `inapplicable` is the rubric's "inapplicable is
 # not missing" carve-out; `excused_by_relief` is a relief claimed with nothing further said.
 # `pointer_only` is deliberately not here: per the rubric's precedence rule, a pointer to a
-# figure the packet does not contain is partially_disclosed even when a relief also applies.
+# figure the packet does not contain is partially_located even when a relief also applies.
 ESSENTIAL_SATISFIED = {"present", "inapplicable", "excused_by_relief"}
 ESSENTIAL_STATUSES = ESSENTIAL_SATISFIED | {"absent", "pointer_only"}
 
@@ -348,7 +348,7 @@ def compute_outcome(entry: dict, themes: dict) -> tuple[str, list[int]]:
         raise ValueError(f"{entry['theme']}: unknown essential status {bad}")
 
     unmet = sorted(n for n, s in reported.items() if s not in ESSENTIAL_SATISFIED)
-    return ("partially_disclosed" if unmet else "disclosed"), unmet
+    return ("partially_located" if unmet else "located"), unmet
 FINDING_FIELDS = {"theme", "severity", "note"}
 
 
@@ -588,9 +588,9 @@ def _load_themes(skill_dir: Path) -> dict:
 
 
 def _unaccounted_essentials(theme: str, finding: dict, themes: dict) -> list[int]:
-    """The essential sub-elements an upgrade to `disclosed` has not accounted for.
+    """The essential sub-elements an upgrade to `located` has not accounted for.
 
-    The rubric lets a theme be `disclosed` only when every essential is present or
+    The rubric lets a theme be `located` only when every essential is present or
     inapplicable, so raising to it is a claim about the whole list. essential_evidence
     is where the reviewer makes that claim per item, and this is the check that it did.
     Only raising is gated: lowering has never once occurred, and per the UC-1 spec's
@@ -628,7 +628,7 @@ def apply_reflection(output: dict, reflection: dict, themes: dict) -> dict:
 
         # A note has to justify the outcome it sits next to. Appending the reviewer's
         # reasoning to the tagger's left the tagger's text leading an outcome it argued
-        # against -- MT.targets came out `disclosed` while its note still read "the packet
+        # against -- MT.targets came out `located` while its note still read "the packet
         # does not state whether the GHG targets are gross or net". So when the outcome
         # actually changes, the reviewer's note replaces the tagger's and the tagger's is
         # kept under `superseded_note` for audit. When the outcome stands, the tagger's note
@@ -638,8 +638,8 @@ def apply_reflection(output: dict, reflection: dict, themes: dict) -> dict:
         # The gate: an upgrade that has not accounted for every essential is recorded as a
         # recommendation for a person instead of being written into the answer. Without it the
         # review stage could raise an outcome on reasoning about one sub-element, which is how
-        # it came to report `disclosed` for a theme whose remaining essentials it never named.
-        if changed and suggested == "disclosed":
+        # it came to report `located` for a theme whose remaining essentials it never named.
+        if changed and suggested == "located":
             gap = _unaccounted_essentials(f["theme"], f, themes)
             if gap:
                 entry.setdefault("blocked_suggestions", []).append(

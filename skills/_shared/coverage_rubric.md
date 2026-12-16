@@ -6,6 +6,13 @@ is specific to one pillar or set of themes, and a skill must not restate these r
 A skill's `themes.json` gives each theme's scope, its governing AASB S2 paragraph(s), and its
 `essential` / `ancillary` sub-elements. This file says what to do with them.
 
+**The names say `located`, not `disclosed`, and that is deliberate.** UC-7 §7 rule 4 is explicit:
+"The agent does not judge whether the entity complies with AASB S2. A coverage outcome is a finding
+about what the packet contains, not a compliance conclusion." The outcomes were named
+`disclosed` / `not_disclosed` / `partially_disclosed` for a while, which made every outcome read as
+a statement about the entity rather than about the packet. The names now match the rule. The test
+each name applies is unchanged.
+
 ## The six outcomes
 
 Decide in this order. The first four are settled before completeness is considered.
@@ -16,9 +23,9 @@ those statuses and the harness applies this rule to them.
 
 1. **`not_applicable`** — the theme cannot apply to this entity at all: a structural exemption,
    not a missing disclosure. Ask whether the entity is in scope before reaching for
-   `not_disclosed`. Silence from an entity outside the theme's scope is not a gap.
+   `not_located`. Silence from an entity outside the theme's scope is not a gap.
 
-2. **`not_disclosed`** — the theme applies and nothing in the packet addresses it. Search tables,
+2. **`not_located`** — the theme applies and nothing in the packet addresses it. Search tables,
    table notes and footnotes before setting it. Say in the note that the outcome rests on this
    packet alone.
 
@@ -27,16 +34,16 @@ those statuses and the harness applies this rule to them.
    would differ through no fault of either. Low confidence on a resolvable passage is not
    ambiguity. Rare.
 
-4. **`disclosed_by_cross_reference`** — the packet addresses the theme only by pointing elsewhere.
+4. **`located_by_cross_reference`** — the packet addresses the theme only by pointing elsewhere.
    The test: strike out the pointer — is the packet then silent on this theme? Only yes supports
    this outcome. The packet's own content that falls *short* of the essentials is still its own
-   content, so it rules this outcome out and the answer is `partially_disclosed`. Where the packet
+   content, so it rules this outcome out and the answer is `partially_located`. Where the packet
    has both its own content and a pointer, use the ordinary outcome and record the pointer
    alongside it.
 
-5. **`disclosed`** — every `essential` sub-element is present, inapplicable, or excused by a relief.
+5. **`located`** — every `essential` sub-element is present, inapplicable, or excused by a relief.
 
-6. **`partially_disclosed`** — at least one `essential` sub-element is missing. Name it in the note.
+6. **`partially_located`** — at least one `essential` sub-element is missing. Name it in the note.
 
 ## Essential and ancillary
 
@@ -46,7 +53,7 @@ carry the outcome.
 
 **Essential** — without it, a reader cannot determine what is reported or targeted, its scope or
 boundary, its magnitude, the relevant period, or the basis of measurement. Its absence is
-`partially_disclosed`.
+`partially_located`.
 
 **Ancillary** — it adds assurance, methodology, process, classification or explanatory detail
 without materially changing the meaning or interpretability of the disclosure. Report it when
@@ -67,14 +74,14 @@ A statement that something is *not* done is evidence: the packet addressed the q
 settles depends on whether the theme's sub-elements presuppose the thing exists.
 
 - **The theme presupposes the thing exists, and it doesn't** — every sub-element describes that
-  thing, so there is nothing to describe: `not_disclosed`. An intention to do it later is not the
+  thing, so there is nothing to describe: `not_located`. An intention to do it later is not the
   thing.
 - **"None" is the substantive answer, and it is settled** — the theme asks to what extent the
-  entity does something and the packet has answered, not at all: `disclosed`.
+  entity does something and the packet has answered, not at all: `located`.
 - **"None" for now, explicitly left open** — the extent is answered, but the entity may yet do the
   thing, so the remaining essentials are unanswered rather than inapplicable:
-  `partially_disclosed`, naming them.
-- **About one sub-scope only, with real content elsewhere** — tag it; the theme is `disclosed` on
+  `partially_located`, naming them.
+- **About one sub-scope only, with real content elsewhere** — tag it; the theme is `located` on
   the content that is there.
 
 ## Reliefs, exemptions and cross-references
@@ -86,12 +93,12 @@ disclosure. Three cases:
   outcome rests on the remaining sub-elements. Tag the relief statement under whichever theme owns
   reliefs.
 - **An essential available only by an external pointer** — a pointer to a figure the packet does
-  not contain is not the same as nothing being missing: `partially_disclosed`. Record the pointer.
+  not contain is not the same as nothing being missing: `partially_located`. Record the pointer.
 - **An ancillary detail pointed to, essentials already on-packet** — outcome unaffected. An extra
   pointer to further detail never pulls it down.
 
 **Precedence.** Where a packet matches more than one case, apply the **last** that fits, not the
-first. So a relief claimed *and* a pointer to the excused figure is `partially_disclosed`: the
+first. So a relief claimed *and* a pointer to the excused figure is `partially_located`: the
 packet has told the reader the number exists and withheld it. Only a relief with no pointer leaves
 the outcome resting on the other sub-elements.
 
@@ -105,8 +112,8 @@ where.
 
 ## Grounding
 
-Every `disclosed` or `partially_disclosed` outcome must trace to at least one proposal quoting the
-packet verbatim at the cited lines. `not_disclosed` needs no proposal, but it means you searched
+Every `located` or `partially_located` outcome must trace to at least one proposal quoting the
+packet verbatim at the cited lines. `not_located` needs no proposal, but it means you searched
 and found nothing — never the default for a theme you did not look hard for.
 
 What you know about the entity from outside the packet is not evidence. Cite the packet or

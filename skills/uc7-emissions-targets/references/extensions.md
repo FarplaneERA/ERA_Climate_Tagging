@@ -10,7 +10,7 @@ tagging — this is how to handle it, not just a rule to memorize.
 
 This file holds only the cases specific to emissions, targets and measurement. The general rules
 for deciding an outcome — the six outcomes, the essential/ancillary test, negative statements,
-reliefs and cross-references, not_applicable vs not_disclosed — are in the shared coverage rubric,
+reliefs and cross-references, not_applicable vs not_located — are in the shared coverage rubric,
 which is already in your context. Don't look for them here.
 
 ## Where UC-7's spec extensions are implemented
@@ -22,7 +22,7 @@ whose rule is general are implemented by the shared coverage rubric, not restate
 | --- | --- | --- |
 | 2c | A statement that something is not done | Rubric, "Negative statements" |
 | 5a | Theme may be structurally inapplicable | Rubric, outcome 1 (`not_applicable`) |
-| 5b | Nothing found — search again before giving up | Rubric, outcome 2 (`not_disclosed`) |
+| 5b | Nothing found — search again before giving up | Rubric, outcome 2 (`not_located`) |
 | 5c | Material found but doesn't address the whole theme | Rubric, "Essential and ancillary" |
 | 6a | Packet refers the reader to another document | Rubric, outcome 4 and "Reliefs, exemptions and cross-references" |
 
@@ -39,7 +39,7 @@ Correct: tag **both** as separate proposals under `MT.ghg_emissions`. Do not pic
 other — report every occurrence.
 
 <!-- known wrong-way-to-do-it: also reinforces Concrete Steps (step 2's "every passage" scope)
-     and Ideal Result (a not_disclosed/aggregate-only outcome here would fail the grounding check) -->
+     and Ideal Result (a not_located/aggregate-only outcome here would fail the grounding check) -->
 
 ## 2b. Aggregate figure reported, itemised figure reported separately
 
@@ -68,7 +68,7 @@ says a Scope 3 figure is voluntarily available elsewhere ("see our online data t
 giving it, that essential figure is only available by external cross-reference — report essential 1
 as `pointer_only`, and record the candidate cross-reference.
 
-<!-- weird edge case: combined-but-present still beats not_disclosed; it's partially_disclosed -->
+<!-- weird edge case: combined-but-present still beats not_located; it's partially_located -->
 
 ## 2e. Scope 1 and Scope 2 reported only combined (proposed decision)
 

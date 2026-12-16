@@ -75,17 +75,6 @@
       "id": "p5",
       "start_line": 330,
       "start_text": "## Measurement approach",
-      "end_line": 332,
-      "end_text": "Telix quantifies Scope 1 and Scope 2 greenhouse gas emissions in accordance with the GHG Protocol using an Operational Control boundary. Under this approach, Telix accounts for 100% of emissions from facilities where it has operational control, including more than 50 owned or leased offices and laboratories across Australia, Europe, Asia, and the U.S. All GHG emissions-related data is managed using a third party emissions management tool called Workiva Carbon.",
-      "themes": [
-        "MT.ghg_methodology"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p6",
-      "start_line": 334,
-      "start_text": "Emissions are calculated from four primary source categories:",
       "end_line": 348,
       "end_text": "Where actual activity data is available such as, electricity invoices, natural gas invoices, or vehicle fuel spend, the Company uses this data directly. Where actual data is unavailable, Telix applies structured estimation methodologies developed within the Workiva Carbon platform, including the 2025 Building Estimation Tool and the Refrigerant Leakage Estimator. These tools allow Telix to estimate consumption, leakage, refrigerant type and capacities. They do so by selecting energy intensity factors, sourced from a variety of location-specific databases, based on facility-specific factors such as area, location, climate zone, operating days, and equipment quantities. For mobile combustion, where fuel-volume data is unavailable, Telix estimates gasoline consumption by converting fleet fuel spend into gallons using historic U.S. average gasoline prices sourced from the U.S. Energy Information Administration (\"EIA\").",
       "themes": [
@@ -94,9 +83,9 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p7",
-      "start_line": 353,
-      "start_text": "| Database/Organization | Region/Application | Used For |",
+      "id": "p6",
+      "start_line": 350,
+      "start_text": "Emission factor sources",
       "end_line": 363,
       "end_text": "| Honeywell&3M&Technical Refrigerant Sources(2022) | Global | Refrigerant GWP and leakage assumptions |",
       "themes": [
@@ -105,7 +94,7 @@
       "evidence_role": "table"
     },
     {
-      "id": "p8",
+      "id": "p7",
       "start_line": 366,
       "start_text": "## Inputs and assumptions",
       "end_line": 434,
@@ -116,7 +105,7 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p9",
+      "id": "p8",
       "start_line": 438,
       "start_text": "## Climate targets and roadmap",
       "end_line": 442,
@@ -127,18 +116,7 @@
       "evidence_role": "negative_statement"
     },
     {
-      "id": "p10",
-      "start_line": 444,
-      "start_text": "Our roadmap will:",
-      "end_line": 452,
-      "end_text": "We believe this phased approach - benchmarking first, then target-setting - ensures that our commitments are credible, achievable, and aligned with stakeholder expectations and regulatory requirements.",
-      "themes": [
-        "MT.targets"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p11",
+      "id": "p9",
       "start_line": 457,
       "start_text": "| Metric | Amount(US$'000) | Percentage | Judgments |",
       "end_line": 462,
@@ -149,7 +127,7 @@
       "evidence_role": "table"
     },
     {
-      "id": "p12",
+      "id": "p10",
       "start_line": 465,
       "start_text": "## Carbon credits",
       "end_line": 469,
@@ -196,27 +174,19 @@
     },
     {
       "start_line": 330,
-      "end_line": 332,
+      "end_line": 348,
       "verified": true,
       "actual_start_text": "## Measurement approach",
-      "actual_end_text": "Telix quantifies Scope 1 and Scope 2 greenhouse gas emissions in accordance with the GHG Protocol using an Operational Control boundary. Under this approach, Telix accounts for 100% of emissions from facilities where it has operational control, including more than 50 owned or leased offices and laboratories across Australia, Europe, Asia, and the U.S. All GHG emissions-related data is managed using a third party emissions management tool called Workiva Carbon.",
+      "actual_end_text": "Where actual activity data is available such as, electricity invoices, natural gas invoices, or vehicle fuel spend, the Company uses this data directly. Where actual data is unavailable, Telix applies structured estimation methodologies developed within the Workiva Carbon platform, including the 2025 Building Estimation Tool and the Refrigerant Leakage Estimator. These tools allow Telix to estimate consumption, leakage, refrigerant type and capacities. They do so by selecting energy intensity factors, sourced from a variety of location-specific databases, based on facility-specific factors such as area, location, climate zone, operating days, and equipment quantities. For mobile combustion, where fuel-volume data is unavailable, Telix estimates gasoline consumption by converting fleet fuel spend into gallons using historic U.S. average gasoline prices sourced from the U.S. Energy Information Administration (\"EIA\").",
       "id": "p5"
     },
     {
-      "start_line": 334,
-      "end_line": 348,
-      "verified": true,
-      "actual_start_text": "Emissions are calculated from four primary source categories:",
-      "actual_end_text": "Where actual activity data is available such as, electricity invoices, natural gas invoices, or vehicle fuel spend, the Company uses this data directly. Where actual data is unavailable, Telix applies structured estimation methodologies developed within the Workiva Carbon platform, including the 2025 Building Estimation Tool and the Refrigerant Leakage Estimator. These tools allow Telix to estimate consumption, leakage, refrigerant type and capacities. They do so by selecting energy intensity factors, sourced from a variety of location-specific databases, based on facility-specific factors such as area, location, climate zone, operating days, and equipment quantities. For mobile combustion, where fuel-volume data is unavailable, Telix estimates gasoline consumption by converting fleet fuel spend into gallons using historic U.S. average gasoline prices sourced from the U.S. Energy Information Administration (\"EIA\").",
-      "id": "p6"
-    },
-    {
-      "start_line": 353,
+      "start_line": 350,
       "end_line": 363,
       "verified": true,
-      "actual_start_text": "| Database/Organization | Region/Application | Used For |",
+      "actual_start_text": "Emission factor sources",
       "actual_end_text": "| Honeywell&3M&Technical Refrigerant Sources(2022) | Global | Refrigerant GWP and leakage assumptions |",
-      "id": "p7"
+      "id": "p6"
     },
     {
       "start_line": 366,
@@ -224,7 +194,7 @@
       "verified": true,
       "actual_start_text": "## Inputs and assumptions",
       "actual_end_text": "- Where regional emission factors are already expressed in $\\mathrm{C O_{2}}$ -e and not by gas type, Telix assumes the factor reflects the appropriate underlying GWP basis and uses the factor as published.",
-      "id": "p8"
+      "id": "p7"
     },
     {
       "start_line": 438,
@@ -232,15 +202,7 @@
       "verified": true,
       "actual_start_text": "## Climate targets and roadmap",
       "actual_end_text": "At this stage, Telix has not set quantitative emissions reduction targets. This decision reflects our commitment to accuracy and integrity: targets will be informed by a complete year of verified data and a comprehensive understanding of our emissions profile. Using this benchmark, we will develop a GHG reduction roadmap in 2026, aligned with science-based methodologies and international frameworks such as the Science Based Targets initiative (\"SBTi\").",
-      "id": "p9"
-    },
-    {
-      "start_line": 444,
-      "end_line": 452,
-      "verified": true,
-      "actual_start_text": "Our roadmap will:",
-      "actual_end_text": "We believe this phased approach - benchmarking first, then target-setting - ensures that our commitments are credible, achievable, and aligned with stakeholder expectations and regulatory requirements.",
-      "id": "p10"
+      "id": "p8"
     },
     {
       "start_line": 457,
@@ -248,7 +210,7 @@
       "verified": true,
       "actual_start_text": "| Metric | Amount(US$'000) | Percentage | Judgments |",
       "actual_end_text": "| Amount of capital expenditure, financing or investment deployed towards climate-related risks and opportunities | \u2014 | \u2014 | 2025 was the first year Telix has identified and stewarded financially material climate-related risks and opportunities. These risks and opportunities will drive capital planning and investments in the future. |",
-      "id": "p11"
+      "id": "p9"
     },
     {
       "start_line": 465,
@@ -256,12 +218,10 @@
       "verified": true,
       "actual_start_text": "## Carbon credits",
       "actual_end_text": "By deferring offset use until targets are set, Telix ensures that future commitments are grounded in accurate data and credible reduction strategies rather than relying on offsets as a substitute for operational improvements.",
-      "id": "p12"
+      "id": "p10"
     }
   ],
-  "citation_corrections": [
-    "p6"
-  ],
+  "citation_corrections": [],
   "coverage": [
     {
       "theme": "MT.ghg_emissions",
@@ -269,21 +229,23 @@
       "essentials": [
         {
           "n": 1,
-          "status": "absent"
+          "status": "absent",
+          "line": 301
         },
         {
           "n": 2,
-          "status": "absent"
+          "status": "absent",
+          "line": 301
         }
       ],
-      "note": "Scope 1 and Scope 2 absolute figures are reported in the table at lines 301\u2013305; Scope 3 is not reported or pointed to, and the Scope 1 and 2 figures are not split between consolidated group and other investees. Scope 1 source contributions are itemised at lines 310\u2013328. Scope 2 is identified as location-based; contractual-instrument detail is not given.",
+      "note": "The table reports quantified Scope 1 and location-based Scope 2 emissions and a combined Scope 1+2 baseline, but no Scope 3 figure or Scope 3 relief/pointer; the combined figure is not a separate Scope 1/2 consolidated-group versus other-investee split. Scope 1 contribution percentages by source appear at lines 310-328. Ancillary market-based Scope 2 and contractual-instrument detail are not reported.",
       "supporting_proposals": [
         "p1",
         "p2",
         "p3",
         "p4"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         1,
         2
@@ -304,42 +266,40 @@
           "line": 332
         }
       ],
-      "note": "The GHG Protocol and Operational Control boundary are stated at lines 296 and 332, with estimation approaches, inputs, assumptions, and emission-factor sources also described. Fine-grained Scope 3 methodology is absent, as no Scope 3 measurement is reported.",
+      "note": "The GHG Protocol and Operational Control boundary are stated, with activity-data estimation methods, emission-factor sources, assumptions and data-estimation proportions also described. Scope 3 methodology and methodology changes are not addressed.",
       "supporting_proposals": [
         "p1",
         "p2",
         "p3",
         "p5",
         "p6",
-        "p7",
-        "p8"
+        "p7"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.financed_emissions",
       "packet_status": "out_of_scope",
-      "note": "The packet describes Telix's operations and emissions measurement, not asset management, commercial banking, or insurance activities.",
+      "note": "The packet identifies Telix as a Group with radiopharmacy, manufacturing and distribution operations; it does not indicate asset-management, commercial-banking or insurance activities.",
       "supporting_proposals": [],
       "outcome": "not_applicable"
     },
     {
       "theme": "MT.targets",
       "packet_status": "subject_absent",
-      "note": "Telix states that it has not yet set quantitative emissions reduction targets; it describes future roadmap and target-setting intentions, not a current target.",
+      "note": "Telix states it has not yet set climate-related targets or quantitative emissions-reduction targets. The planned roadmap and future target-setting are not targets already set.",
       "supporting_proposals": [
-        "p9",
-        "p10",
-        "p12"
+        "p8",
+        "p10"
       ],
-      "outcome": "not_disclosed"
+      "outcome": "not_located"
     },
     {
       "theme": "MT.target_performance",
       "packet_status": "silent",
-      "note": "The packet reports no performance or trends against climate-related targets; it states that Telix has not yet set targets.",
+      "note": "The packet reports emissions and baseline information but no performance or trend against climate-related targets. It also states that no targets have yet been set.",
       "supporting_proposals": [],
-      "outcome": "not_disclosed"
+      "outcome": "not_located"
     },
     {
       "theme": "MT.carbon_credits",
@@ -352,14 +312,15 @@
         },
         {
           "n": 2,
-          "status": "absent"
+          "status": "absent",
+          "line": 467
         }
       ],
-      "note": "Telix states it did not use credits or offsets for 2025 emissions, and that it will evaluate their role once targets are established. Future planned reliance and a credit type or verifying/certifying scheme are not specified; integrity, permanence, and transparency are mentioned in general terms.",
+      "note": "Telix says it did not use credits or offsets to offset 2025 emissions and defers evaluating future offset use until targets are established. It gives no credit type or certifying/verification scheme for prospective credits; quality, permanence and transparency are mentioned as future considerations.",
       "supporting_proposals": [
-        "p12"
+        "p10"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         2
       ]
@@ -379,11 +340,11 @@
           "line": 459
         }
       ],
-      "note": "The table quantifies assets or business activities exposed to physical and transition risks as amounts and percentages, and gives the entity's stated judgements for those metrics. The opportunity and capital-deployment rows are also reported, with dashes and accompanying explanations.",
+      "note": "The table quantifies percentages and amounts of assets or business activities vulnerable to physical and transition risks and provides judgments explaining the exposure indicators. It also includes dash entries for aligned activities and capital deployed. Method and input detail, limitations and comparatives are not reported for these metrics.",
       "supporting_proposals": [
-        "p11"
+        "p9"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     }
   ],
   "review_skill": "review-tagging",
@@ -391,12 +352,16 @@
   "reflection_findings": [
     {
       "theme": "MT.ghg_emissions",
-      "severity": "low",
-      "note": "The tagger incorrectly records essential 1 as absent because Scope 3 is not reported. However, Telix explicitly limits its disclosure to Scope 1 and Scope 2 (e.g., line 298 heading 'Scope 1 and 2 GHG emissions'; line 296 'quantified Scope 1 and Scope 2 emissions'). Per the theme definition, essential 1 requires figures only for scopes the entity 'holds itself out as covering', which is determined by what the packet reports or points to. Since Scope 3 is never mentioned, Telix does not hold itself out as covering it, and essential 1 is satisfied by the Scope 1 and Scope 2 figures at lines 301\u2013305 (proposal p2). The only absent essential is 2 (consolidated-group vs other-investee split). The outcome correctly remains partially_disclosed.",
+      "severity": "medium",
+      "note": "Essential 1 is present, not absent: the packet reports absolute gross Scope 1 (3,750.32 tCO2-e) and Scope 2 (3,405.14 tCO2-e) figures with a combined total at lines 301\u2013305. Scope 3 is inapplicable because the packet neither reports a Scope 3 figure nor points the reader elsewhere to obtain one; the entity explicitly limits its inventory to Scope 1 and 2 (lines 296, 440). The only genuinely unmet essential is Essential 2 (consolidated-group vs other-investee split). The outcome should remain partially_located; only the reasoning and the unmet_essentials list need correction.",
       "proposal_ids": [
         "p1",
-        "p2"
-      ]
+        "p2",
+        "p3"
+      ],
+      "invalid_supporting_proposals": [],
+      "add_cross_reference": {},
+      "add_theme_tags": []
     }
   ],
   "final_proposals": [
@@ -451,8 +416,8 @@
       "id": "p5",
       "start_line": 330,
       "start_text": "## Measurement approach",
-      "end_line": 332,
-      "end_text": "Telix quantifies Scope 1 and Scope 2 greenhouse gas emissions in accordance with the GHG Protocol using an Operational Control boundary. Under this approach, Telix accounts for 100% of emissions from facilities where it has operational control, including more than 50 owned or leased offices and laboratories across Australia, Europe, Asia, and the U.S. All GHG emissions-related data is managed using a third party emissions management tool called Workiva Carbon.",
+      "end_line": 348,
+      "end_text": "Where actual activity data is available such as, electricity invoices, natural gas invoices, or vehicle fuel spend, the Company uses this data directly. Where actual data is unavailable, Telix applies structured estimation methodologies developed within the Workiva Carbon platform, including the 2025 Building Estimation Tool and the Refrigerant Leakage Estimator. These tools allow Telix to estimate consumption, leakage, refrigerant type and capacities. They do so by selecting energy intensity factors, sourced from a variety of location-specific databases, based on facility-specific factors such as area, location, climate zone, operating days, and equipment quantities. For mobile combustion, where fuel-volume data is unavailable, Telix estimates gasoline consumption by converting fleet fuel spend into gallons using historic U.S. average gasoline prices sourced from the U.S. Energy Information Administration (\"EIA\").",
       "themes": [
         "MT.ghg_methodology"
       ],
@@ -460,19 +425,8 @@
     },
     {
       "id": "p6",
-      "start_line": 334,
-      "start_text": "Emissions are calculated from four primary source categories:",
-      "end_line": 348,
-      "end_text": "- Purchased electricity (location-based) as the primary contributor\n\nWhere actual activity data is available such as, electricity invoices, natural gas invoices, or vehicle fuel spend, the Company uses this data directly. Where actual data is unavailable, Telix applies structured estimation methodologies developed within the Workiva Carbon platform, including the 2025 Building Estimation Tool and the Refrigerant Leakage Estimator. These tools allow Telix to estimate consumption, leakage, refrigerant type and capacities. They do so by selecting energy intensity factors, sourced from a variety of location-specific databases, based on facility-specific factors such as area, location, climate zone, operating days, and equipment quantities. For mobile combustion, where fuel-volume data is unavailable, Telix estimates gasoline consumption by converting fleet fuel spend into gallons using historic U.S. average gasoline prices sourced from the U.S. Energy Information Administration (\"EIA\").",
-      "themes": [
-        "MT.ghg_methodology"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p7",
-      "start_line": 353,
-      "start_text": "| Database/Organization | Region/Application | Used For |",
+      "start_line": 350,
+      "start_text": "Emission factor sources",
       "end_line": 363,
       "end_text": "| Honeywell&3M&Technical Refrigerant Sources(2022) | Global | Refrigerant GWP and leakage assumptions |",
       "themes": [
@@ -481,7 +435,7 @@
       "evidence_role": "table"
     },
     {
-      "id": "p8",
+      "id": "p7",
       "start_line": 366,
       "start_text": "## Inputs and assumptions",
       "end_line": 434,
@@ -492,7 +446,7 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p9",
+      "id": "p8",
       "start_line": 438,
       "start_text": "## Climate targets and roadmap",
       "end_line": 442,
@@ -503,18 +457,7 @@
       "evidence_role": "negative_statement"
     },
     {
-      "id": "p10",
-      "start_line": 444,
-      "start_text": "Our roadmap will:",
-      "end_line": 452,
-      "end_text": "We believe this phased approach - benchmarking first, then target-setting - ensures that our commitments are credible, achievable, and aligned with stakeholder expectations and regulatory requirements.",
-      "themes": [
-        "MT.targets"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p11",
+      "id": "p9",
       "start_line": 457,
       "start_text": "| Metric | Amount(US$'000) | Percentage | Judgments |",
       "end_line": 462,
@@ -525,7 +468,7 @@
       "evidence_role": "table"
     },
     {
-      "id": "p12",
+      "id": "p10",
       "start_line": 465,
       "start_text": "## Carbon credits",
       "end_line": 469,
@@ -544,21 +487,23 @@
       "essentials": [
         {
           "n": 1,
-          "status": "absent"
+          "status": "absent",
+          "line": 301
         },
         {
           "n": 2,
-          "status": "absent"
+          "status": "absent",
+          "line": 301
         }
       ],
-      "note": "Scope 1 and Scope 2 absolute figures are reported in the table at lines 301\u2013305; Scope 3 is not reported or pointed to, and the Scope 1 and 2 figures are not split between consolidated group and other investees. Scope 1 source contributions are itemised at lines 310\u2013328. Scope 2 is identified as location-based; contractual-instrument detail is not given.",
+      "note": "The table reports quantified Scope 1 and location-based Scope 2 emissions and a combined Scope 1+2 baseline, but no Scope 3 figure or Scope 3 relief/pointer; the combined figure is not a separate Scope 1/2 consolidated-group versus other-investee split. Scope 1 contribution percentages by source appear at lines 310-328. Ancillary market-based Scope 2 and contractual-instrument detail are not reported.",
       "supporting_proposals": [
         "p1",
         "p2",
         "p3",
         "p4"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         1,
         2
@@ -579,42 +524,40 @@
           "line": 332
         }
       ],
-      "note": "The GHG Protocol and Operational Control boundary are stated at lines 296 and 332, with estimation approaches, inputs, assumptions, and emission-factor sources also described. Fine-grained Scope 3 methodology is absent, as no Scope 3 measurement is reported.",
+      "note": "The GHG Protocol and Operational Control boundary are stated, with activity-data estimation methods, emission-factor sources, assumptions and data-estimation proportions also described. Scope 3 methodology and methodology changes are not addressed.",
       "supporting_proposals": [
         "p1",
         "p2",
         "p3",
         "p5",
         "p6",
-        "p7",
-        "p8"
+        "p7"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.financed_emissions",
       "packet_status": "out_of_scope",
-      "note": "The packet describes Telix's operations and emissions measurement, not asset management, commercial banking, or insurance activities.",
+      "note": "The packet identifies Telix as a Group with radiopharmacy, manufacturing and distribution operations; it does not indicate asset-management, commercial-banking or insurance activities.",
       "supporting_proposals": [],
       "outcome": "not_applicable"
     },
     {
       "theme": "MT.targets",
       "packet_status": "subject_absent",
-      "note": "Telix states that it has not yet set quantitative emissions reduction targets; it describes future roadmap and target-setting intentions, not a current target.",
+      "note": "Telix states it has not yet set climate-related targets or quantitative emissions-reduction targets. The planned roadmap and future target-setting are not targets already set.",
       "supporting_proposals": [
-        "p9",
-        "p10",
-        "p12"
+        "p8",
+        "p10"
       ],
-      "outcome": "not_disclosed"
+      "outcome": "not_located"
     },
     {
       "theme": "MT.target_performance",
       "packet_status": "silent",
-      "note": "The packet reports no performance or trends against climate-related targets; it states that Telix has not yet set targets.",
+      "note": "The packet reports emissions and baseline information but no performance or trend against climate-related targets. It also states that no targets have yet been set.",
       "supporting_proposals": [],
-      "outcome": "not_disclosed"
+      "outcome": "not_located"
     },
     {
       "theme": "MT.carbon_credits",
@@ -627,14 +570,15 @@
         },
         {
           "n": 2,
-          "status": "absent"
+          "status": "absent",
+          "line": 467
         }
       ],
-      "note": "Telix states it did not use credits or offsets for 2025 emissions, and that it will evaluate their role once targets are established. Future planned reliance and a credit type or verifying/certifying scheme are not specified; integrity, permanence, and transparency are mentioned in general terms.",
+      "note": "Telix says it did not use credits or offsets to offset 2025 emissions and defers evaluating future offset use until targets are established. It gives no credit type or certifying/verification scheme for prospective credits; quality, permanence and transparency are mentioned as future considerations.",
       "supporting_proposals": [
-        "p12"
+        "p10"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         2
       ]
@@ -654,11 +598,11 @@
           "line": 459
         }
       ],
-      "note": "The table quantifies assets or business activities exposed to physical and transition risks as amounts and percentages, and gives the entity's stated judgements for those metrics. The opportunity and capital-deployment rows are also reported, with dashes and accompanying explanations.",
+      "note": "The table quantifies percentages and amounts of assets or business activities vulnerable to physical and transition risks and provides judgments explaining the exposure indicators. It also includes dash entries for aligned activities and capital deployed. Method and input detail, limitations and comparatives are not reported for these metrics.",
       "supporting_proposals": [
-        "p11"
+        "p9"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     }
   ],
   "candidate_cross_references": []

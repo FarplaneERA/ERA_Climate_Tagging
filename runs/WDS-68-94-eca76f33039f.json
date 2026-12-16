@@ -44,7 +44,8 @@
       "end_text": "- Woodside delivered its 2025 net equity Scope 1 and 2 GHG emissions reduction target. Achievement of the target reflected a combination of underlying emissions performance at our facilities and the use of carbon credits. These net equity GHG emissions were 15% below the starting base for the 12-month period ending 31 December 2025. $^{1,2}$",
       "themes": [
         "MT.targets",
-        "MT.target_performance"
+        "MT.target_performance",
+        "MT.carbon_credits"
       ],
       "evidence_role": "primary_statement"
     },
@@ -55,7 +56,8 @@
       "end_line": 14,
       "end_text": "- Gross equity Scope 1 and 2 GHG emissions were 6,616 kt $\\mathrm{C O_{2}-e}$ , 2.5% fewer than in 2024 despite higher production. Gross equity Scope 1 and 2 emissions do not include the use of carbon credits as offsets.",
       "themes": [
-        "MT.ghg_emissions"
+        "MT.ghg_emissions",
+        "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
     },
@@ -126,7 +128,8 @@
       "end_line": 67,
       "end_text": "The emissions efficiency of Woodside's current operations, measured as Scope 1 and 2 GHG emissions per unit of production \uff08kg $\\mathrm{CO}_{2}$ -e/boe) compares well to the global average efficiency data provided by the IEA. $^{3}$ Woodside utilises the IEA data for oil production, natural gas production and natural gas liquefaction, weighted to match Woodside's production of oil, gas and LNG, to provide a benchmark comparator. Woodside's 2025 actual performance was 27% better (or, 12.4 kg $\\mathrm{CO}_{2}$ -e/boe) than the benchmark comparator.",
       "themes": [
-        "MT.other_metrics"
+        "MT.other_metrics",
+        "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
     },
@@ -143,6 +146,17 @@
     },
     {
       "id": "p10",
+      "start_line": 93,
+      "start_text": "In 2024, Woodside joined the OGMP 2.0 which is the flagship oil and gas reporting and mitigation programme of the UNEP.The UNEP states that it is the only comprehensive measurement-based international reporting framework for the sector.During 2025, Woodside submitted its implementation plan to UNEP which has confirmed it meets the requirements as a \"Gold Standard Pathway\". $^{3}$ This methane emissions management plan includes improving our ability to measure methane emissions,taking action to reduce them where identified transparent reporting of data,and supporting the adoption of best practice across industry and regulation.",
+      "end_line": 93,
+      "end_text": "In 2024, Woodside joined the OGMP 2.0 which is the flagship oil and gas reporting and mitigation programme of the UNEP.The UNEP states that it is the only comprehensive measurement-based international reporting framework for the sector.During 2025, Woodside submitted its implementation plan to UNEP which has confirmed it meets the requirements as a \"Gold Standard Pathway\". $^{3}$ This methane emissions management plan includes improving our ability to measure methane emissions,taking action to reduce them where identified transparent reporting of data,and supporting the adoption of best practice across industry and regulation.",
+      "themes": [
+        "MT.ghg_methodology"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p11",
       "start_line": 95,
       "start_text": "As part of the plan, we have also set a five year (to 2029] intensity target to maintain methane emissions intensity below 0.2% of production by volume at operated assets, based on a measurement-based reporting framework. Woodside's reported methane emissions are currently around 0.1%. Our improving ability to directly monitor and measure methane at our facilities is substantiating our confidence in this calculated outcome.",
       "end_line": 95,
@@ -150,18 +164,6 @@
       "themes": [
         "MT.targets",
         "MT.target_performance",
-        "MT.other_metrics",
-        "MT.ghg_methodology"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p11",
-      "start_line": 97,
-      "start_text": "Examples of our monitoring and measurement activities in 2025 include a drone-conveyed methane detection survey at the L\u00e9opold S\u00e9dar Senghor FPSO in Senegal, and a helicopter borne laser detection survey over the KGP. Surveys of this nature allow oil and gas operators to observe methane emissions, compare them with anticipated emissions, and act on unexpected emissions sources. For example the KGP survey identified some unexpected sources which were addressed within 24 hours, and confirmed our confidence in the safe deployment of the technology to measure and validate LNG facility emissions.",
-      "end_line": 97,
-      "end_text": "Examples of our monitoring and measurement activities in 2025 include a drone-conveyed methane detection survey at the L\u00e9opold S\u00e9dar Senghor FPSO in Senegal, and a helicopter borne laser detection survey over the KGP. Surveys of this nature allow oil and gas operators to observe methane emissions, compare them with anticipated emissions, and act on unexpected emissions sources. For example the KGP survey identified some unexpected sources which were addressed within 24 hours, and confirmed our confidence in the safe deployment of the technology to measure and validate LNG facility emissions.",
-      "themes": [
         "MT.ghg_methodology"
       ],
       "evidence_role": "primary_statement"
@@ -170,8 +172,8 @@
       "id": "p12",
       "start_line": 111,
       "start_text": "Woodside uses carbon credits to offset gross equity Scope 1 and 2 GHG emissions that are above our net GHG emissions reduction target trajectory and to meet regulatory requirements in a given year.",
-      "end_line": 121,
-      "end_text": "Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.",
+      "end_line": 111,
+      "end_text": "Woodside uses carbon credits to offset gross equity Scope 1 and 2 GHG emissions that are above our net GHG emissions reduction target trajectory and to meet regulatory requirements in a given year.",
       "themes": [
         "MT.carbon_credits",
         "MT.targets"
@@ -180,19 +182,74 @@
     },
     {
       "id": "p13",
-      "start_line": 123,
-      "start_text": "In Australia, during 2025, Woodside entered into ACCU purchase agreements with third parties and continued to implement its multi-phase Native Reforestation Project which first started in 2020. Under the Native Reforestation Project, Woodside is developing ACCU Scheme projects on properties it owns in WA and New South Wales. In 2025, Woodside undertook its first year of planting in New South Wales of approximately 1,021 hectares of land and planted a further approximately 3,300 hectares of land in WA. As at 31 December 2025, the total area planted under the Native Reforestation Project in WA is around 16,500 hectares. $^{4}$",
-      "end_line": 127,
-      "end_text": "In relation to our 2025 equity Scope 1 and 2 GHG emissions, 1,283 kt $\\mathrm{C O_{2}}$ -e carbon credits were retired in order to meet our target of 5,334 kt $\\mathrm{C O_{2}}$ -e net equity Scope 1 and 2 GHG emissions. $^{5}$ We have published the project details in relation to the carbon credits retired for the 2025 emissions year on our website.",
+      "start_line": 113,
+      "start_text": "We prioritise abatement at facilities before we use carbon credits as offsets. For example our US $80/t CO$_{2}$-e (real terms 2024) carbon price is above the last quarterly reported daily volume weighted average spot price for generic ACCUs of A$ 36.60 approximately US$23.60). In addition, climate related emissions targets within the company scorecard do not include the use of offsets, which helps to focus Woodside's Executive Leadership Team on continued reduction of gross emissions at our operations.",
+      "end_line": 113,
+      "end_text": "We prioritise abatement at facilities before we use carbon credits as offsets. For example our US $80/t CO$_{2}$-e (real terms 2024) carbon price is above the last quarterly reported daily volume weighted average spot price for generic ACCUs of A$ 36.60 approximately US$23.60). In addition, climate related emissions targets within the company scorecard do not include the use of offsets, which helps to focus Woodside's Executive Leadership Team on continued reduction of gross emissions at our operations.",
       "themes": [
         "MT.carbon_credits",
-        "MT.targets",
-        "MT.target_performance"
+        "MT.targets"
       ],
       "evidence_role": "primary_statement"
     },
     {
       "id": "p14",
+      "start_line": 117,
+      "start_text": "As at 31 December 2025, Woodside continues to manage a portfolio of more than 20 million carbon credits sourced from projects registered under established carbon crediting schemes including the ACCU Scheme, Verra, Gold Standard and the Climate Action Reserve. $^{2,3}$",
+      "end_line": 117,
+      "end_text": "As at 31 December 2025, Woodside continues to manage a portfolio of more than 20 million carbon credits sourced from projects registered under established carbon crediting schemes including the ACCU Scheme, Verra, Gold Standard and the Climate Action Reserve. $^{2,3}$",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p15",
+      "start_line": 119,
+      "start_text": "In addition to using carbon credits registered under these established carbon crediting schemes, Woodside undertakes further due diligence based on available project, scheme and method information to inform its purchases, investments and retirements. This due diligence generally considers GHG integrity factors such as additionality and permanence; and environmental, social and governance factors such as human rights, social and local environmental impact and vintage (with vintage being only one of the factors in Woodside's integrity assessment of carbon credits acceptable for retirement).",
+      "end_line": 119,
+      "end_text": "In addition to using carbon credits registered under these established carbon crediting schemes, Woodside undertakes further due diligence based on available project, scheme and method information to inform its purchases, investments and retirements. This due diligence generally considers GHG integrity factors such as additionality and permanence; and environmental, social and governance factors such as human rights, social and local environmental impact and vintage (with vintage being only one of the factors in Woodside's integrity assessment of carbon credits acceptable for retirement).",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p16",
+      "start_line": 121,
+      "start_text": "Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.",
+      "end_line": 121,
+      "end_text": "Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p17",
+      "start_line": 123,
+      "start_text": "In Australia, during 2025, Woodside entered into ACCU purchase agreements with third parties and continued to implement its multi-phase Native Reforestation Project which first started in 2020. Under the Native Reforestation Project, Woodside is developing ACCU Scheme projects on properties it owns in WA and New South Wales. In 2025, Woodside undertook its first year of planting in New South Wales of approximately 1,021 hectares of land and planted a further approximately 3,300 hectares of land in WA. As at 31 December 2025, the total area planted under the Native Reforestation Project in WA is around 16,500 hectares. $^{4}$",
+      "end_line": 125,
+      "end_text": "Woodside has also entered into further transactions in the voluntary carbon market. In Mexico, Woodside contracted to purchase up to two million carbon credits over a ten-year period commencing 2025 from a community-led tropical restoration and improved forest-management project. In Indonesia, Woodside is funding a community-based, phased mangrove restoration initiative project. Woodside is expected to receive up to 4.6 million credits over a 40 year period from this arrangement commencing in 2027.",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p18",
+      "start_line": 127,
+      "start_text": "In relation to our 2025 equity Scope 1 and 2 GHG emissions, 1,283 kt $\\mathrm{C O_{2}}$ -e carbon credits were retired in order to meet our target of 5,334 kt $\\mathrm{C O_{2}}$ -e net equity Scope 1 and 2 GHG emissions. $^{5}$ We have published the project details in relation to the carbon credits retired for the 2025 emissions year on our website.",
+      "end_line": 127,
+      "end_text": "In relation to our 2025 equity Scope 1 and 2 GHG emissions, 1,283 kt $\\mathrm{C O_{2}}$ -e carbon credits were retired in order to meet our target of 5,334 kt $\\mathrm{C O_{2}}$ -e net equity Scope 1 and 2 GHG emissions. $^{5}$ We have published the project details in relation to the carbon credits retired for the 2025 emissions year on our website.",
+      "themes": [
+        "MT.carbon_credits",
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p19",
       "start_line": 153,
       "start_text": "Our analysis of this expected demand is a driver for our recent LNG investments including the Scarborough Energy Project and Louisiana LNG, as well as our Beaumont New Ammonia project which started production in 2025 and is planning to commence the use of CCS in 2026. $^{1}$ Beaumont New Ammonia is expected to account for $2.35 billion (inclusive of final completion payment) of our$ 5 billion Scope 3 investment target, and 1.6 Mtpa of our 5 Mtpa Scope 3 emissions abatement target. $^{2}$ These targets measure our work to bring new lower carbon energy products and services to the market, and their potential impact upon our Scope 3 emissions intensity. $^{3,4}$",
       "end_line": 153,
@@ -203,20 +260,31 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p15",
-      "start_line": 923,
-      "start_text": "Climate-related metrics help Woodside's board, management and stakeholders understand how we are performing relative to the potential impacts of climate-related risks and opportunities over time. For Woodside, relevant metrics and the reason they are relevant are provided in the following table, along with 2025 performance data.Not all metrics have a target attached to them, although external benchmarks provide an indication of relative performance.",
-      "end_line": 923,
-      "end_text": "Climate-related metrics help Woodside's board, management and stakeholders understand how we are performing relative to the potential impacts of climate-related risks and opportunities over time. For Woodside, relevant metrics and the reason they are relevant are provided in the following table, along with 2025 performance data.Not all metrics have a target attached to them, although external benchmarks provide an indication of relative performance.",
+      "id": "p20",
+      "start_line": 458,
+      "start_text": "Woodside monitors and discloses its Scope 1 and 2 GHG per unit of production, and assesses that its performance compares favourably with oil and gas sector comparators. This performance positions Woodside to be able to meet regulatory requirements with lower cost or unanticipated disruption compared to having less efficient operations.",
+      "end_line": 458,
+      "end_text": "Woodside monitors and discloses its Scope 1 and 2 GHG per unit of production, and assesses that its performance compares favourably with oil and gas sector comparators. This performance positions Woodside to be able to meet regulatory requirements with lower cost or unanticipated disruption compared to having less efficient operations.",
       "themes": [
         "MT.other_metrics"
       ],
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p16",
-      "start_line": 925,
-      "start_text": "Additional data including prior year information is also provided in a sustainability data book section of our website at woodside.com.",
+      "id": "p21",
+      "start_line": 462,
+      "start_text": "Woodside holds an inventory of carbon credits that may be used to offset GHG emissions to meet regulatory requirements and corporate targets. Further information on the use of carbon credits as offsets is provided on page 70 of this report and in Section D.3 of the Financial Statements.",
+      "end_line": 462,
+      "end_text": "Woodside holds an inventory of carbon credits that may be used to offset GHG emissions to meet regulatory requirements and corporate targets. Further information on the use of carbon credits as offsets is provided on page 70 of this report and in Section D.3 of the Financial Statements.",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p22",
+      "start_line": 923,
+      "start_text": "Climate-related metrics help Woodside's board, management and stakeholders understand how we are performing relative to the potential impacts of climate-related risks and opportunities over time. For Woodside, relevant metrics and the reason they are relevant are provided in the following table, along with 2025 performance data.Not all metrics have a target attached to them, although external benchmarks provide an indication of relative performance.",
       "end_line": 925,
       "end_text": "Additional data including prior year information is also provided in a sustainability data book section of our website at woodside.com.",
       "themes": [
@@ -225,11 +293,11 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p17",
-      "start_line": 931,
-      "start_text": "- To reduce our net equity Scope 1 and 2 GHG emissions by 15% (in 2025) and 30% (in 2030) below the starting base, which is representative of our gross annual average Scope 1 and 2 emissions over the 2016-2020 period The 2025 target has now been successfully met. $^{1,2}$",
-      "end_line": 933,
-      "end_text": "- We have set two Scope 3 targets. The first is to invest US $5 billion in new energy products and lower-carbon services by year end 2030 (investment target).The second is to take FID on new energy products and lower-carbon services by year end 2030, with total abatement capacity of 5 Mtpa$ \\mathrm{C O_{2}} $-e (GHG emissions abatement target). The investment target tracks our work to develop these projects and bring them to market.The GHG emissions abatement target will track their potential to have an impact on customer GHG emissions.$ ^{3,4,5} $",
+      "id": "p23",
+      "start_line": 929,
+      "start_text": "Woodside has set the following targets:",
+      "end_line": 935,
+      "end_text": "The Board and Sustainability Committee regularly review our progress towards these targets. We also consider the need to adjust these targets in response to our progress, our prospects of successfully meeting them, or in response to external developments.",
       "themes": [
         "MT.targets",
         "MT.target_performance"
@@ -237,18 +305,7 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p18",
-      "start_line": 935,
-      "start_text": "The Board and Sustainability Committee regularly review our progress towards these targets. We also consider the need to adjust these targets in response to our progress, our prospects of successfully meeting them, or in response to external developments.",
-      "end_line": 935,
-      "end_text": "The Board and Sustainability Committee regularly review our progress towards these targets. We also consider the need to adjust these targets in response to our progress, our prospects of successfully meeting them, or in response to external developments.",
-      "themes": [
-        "MT.targets"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p19",
+      "id": "p24",
       "start_line": 937,
       "start_text": "Woodside's Australian facilities have obligations under the SGM which requires us to manage GHG emissions in excess of production-linked baselines. This can include the of use of ACCUs, SGM Credit Units (SMCs) or other compliance options available under the scheme. There were 609 thousand ACCUs surrendered against Woodside's 2025 equity Scope 1 GHG emissions to meet SGM obligations. When offsets are surrendered against Woodside's equity Scope 1 GHG emissions to comply with regulatory obligations, those offsets also contribute to progress toward our net equity Scope 1 and 2 emissions reduction targets.",
       "end_line": 937,
@@ -260,9 +317,20 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p20",
-      "start_line": 941,
-      "start_text": "Woodside routinely discusses its approach and performance in relation to targets with stakeholders, including investors. There is no single view of whether or how Woodside should update its approach,and on some topics different investors hold opposing views. It is the role of the Board to consider these perspectives along with its own experience, knowledge and access to expertise,and to adopt a direction that is in the interests of the company and its shareholders as a whole.",
+      "id": "p25",
+      "start_line": 943,
+      "start_text": "Some investors have asked Woodside if and when it will consider introducing a further target for Scope 1 and 2 GHG emissions, for example in the period to 2035. During late 2025 many national governments including Australia updated their Nationally Determined Contributions (NDCs) to the Paris Agreement, to include targets for 2035 or later. These updated NDCs and associated policy implementation measures such as the Australian SGM are being reviewed by Woodside for their potential impact on our own climate plans, including whether any additional targets in excess of regulatory requirements are suitable, and if so what form they might take. This review is expected to continue into 2026.",
+      "end_line": 945,
+      "end_text": "Some investors have asked Woodside to consider whether its \"aspiration\" to net zero Scope 1 and 2 equity GHG emissions by 2050 or sooner could be expressed more strongly as a \"target\", \"aim\" or \"goal\". Woodside's use of the phrase \"aspiration\" should not be taken as an equivocation as to the desirability of achieving net zero GHG emissions. Rather, it is intended to communicate that the company recognises that both it, and the world as a whole, face significant challenges in achieving net zero by 2050. Woodside's view is that this should be reflected, particularly in forward looking statements, to avoid misleading investors and other stakeholders as to the nature of the challenge and the current definition of plans to address it over the period to 2050.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p26",
+      "start_line": 947,
+      "start_text": "Some investors have asked Woodside to adopt a target to address Scope 3 GHG emissions. Woodside has a strategic intent to develop new energy products and lower carbon services, in addition to LNG, that can allow customers to use energy with fewer GHG emissions (Woodside Scope 3). The pace at which demand for these products and lower-carbon services will emerge remains uncertain. Investors also provide feedback about the need to balance the pursuit of these investments with the achievement of financial returns. Therefore Woodside has set targets that reflect its current contribution to developing them within its capital allocation framework, in respect of the level of capital investment it is targeting and the potential impact of such investments upon enabling customers to avoid or reduce their GHG emissions.",
       "end_line": 947,
       "end_text": "Some investors have asked Woodside to adopt a target to address Scope 3 GHG emissions. Woodside has a strategic intent to develop new energy products and lower carbon services, in addition to LNG, that can allow customers to use energy with fewer GHG emissions (Woodside Scope 3). The pace at which demand for these products and lower-carbon services will emerge remains uncertain. Investors also provide feedback about the need to balance the pursuit of these investments with the achievement of financial returns. Therefore Woodside has set targets that reflect its current contribution to developing them within its capital allocation framework, in respect of the level of capital investment it is targeting and the potential impact of such investments upon enabling customers to avoid or reduce their GHG emissions.",
       "themes": [
@@ -271,31 +339,20 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p21",
+      "id": "p27",
       "start_line": 955,
       "start_text": "This is a measure of our total net equity Scope 1 and 2 GHG emissions i.e. those that arise as a consequence of operating our facilities, adjusted for the use of carbon credits as offsets. It is our primary measure of the GHG emissions impact of our operations. This measure is an absolute volume and does not adjust for production volumes.",
-      "end_line": 955,
-      "end_text": "This is a measure of our total net equity Scope 1 and 2 GHG emissions i.e. those that arise as a consequence of operating our facilities, adjusted for the use of carbon credits as offsets. It is our primary measure of the GHG emissions impact of our operations. This measure is an absolute volume and does not adjust for production volumes.",
-      "themes": [
-        "MT.ghg_emissions",
-        "MT.other_metrics"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p22",
-      "start_line": 957,
-      "start_text": "Reduce by 15% (year to 31 Dec 2025) and 30% (year to 31 Dec 2030) below 2016-2020 gross annual average $^{1}$",
       "end_line": 959,
       "end_text": "15% below 2016-2020 gross annual average $^{1}$",
       "themes": [
+        "MT.other_metrics",
         "MT.targets",
         "MT.target_performance"
       ],
       "evidence_role": "table"
     },
     {
-      "id": "p23",
+      "id": "p28",
       "start_line": 961,
       "start_text": "## Gross equity Scope 1 and 2 GHG emissions (AASB S2 metric)",
       "end_line": 969,
@@ -306,7 +363,7 @@
       "evidence_role": "table"
     },
     {
-      "id": "p24",
+      "id": "p29",
       "start_line": 971,
       "start_text": "## Gross equity Scope 1 and 2 GHG emissions intensity",
       "end_line": 983,
@@ -318,44 +375,43 @@
       "evidence_role": "table"
     },
     {
-      "id": "p25",
+      "id": "p30",
       "start_line": 985,
       "start_text": "## Methane emissions intensity",
       "end_line": 993,
       "end_text": "0. 11% $\\mathrm{S m^{3}} / \\mathrm{S m^{3}}$ marketed gas",
       "themes": [
         "MT.other_metrics",
+        "MT.targets",
         "MT.target_performance"
       ],
       "evidence_role": "table"
     },
     {
-      "id": "p26",
+      "id": "p31",
       "start_line": 995,
       "start_text": "## Scope 1,2 and 3 GHG emissions (life cycle) intensity",
       "end_line": 1005,
       "end_text": "66. 5 g $\\mathrm{C O_{2}-e} / \\mathrm{M J}$",
       "themes": [
-        "MT.other_metrics",
-        "MT.target_performance"
+        "MT.other_metrics"
       ],
       "evidence_role": "table"
     },
     {
-      "id": "p27",
+      "id": "p32",
       "start_line": 1007,
       "start_text": "## Portfolio diversification",
       "end_line": 1021,
       "end_text": "Potential for 1.6 Mtpa $\\mathrm{C O_{2}}-$ e abatement capacity from Beaumont New Ammonia Project Phase $1^{8}$",
       "themes": [
         "MT.targets",
-        "MT.target_performance",
-        "MT.other_metrics"
+        "MT.target_performance"
       ],
       "evidence_role": "table"
     },
     {
-      "id": "p28",
+      "id": "p33",
       "start_line": 1037,
       "start_text": "Woodside is reporting under AASB S2, for the first time in the annual reporting period ended 31 December 2025 and has exercised the relief available with respect to the provision of comparative information and the disclosure of Scope 3 GHG emissions. Woodside voluntarily discloses its 2025 Scope 3 emissions under its existing Greenhouse Gas Protocol (GHG Protocol) aligned methodology in the data table on our website.",
       "end_line": 1037,
@@ -367,19 +423,29 @@
       "evidence_role": "relief_or_exemption"
     },
     {
-      "id": "p29",
+      "id": "p34",
       "start_line": 1105,
       "start_text": "Woodside measures and discloses its GHG emissions in accordance with the GHG Protocol and AASB S2.",
+      "end_line": 1109,
+      "end_text": "Woodside's equity GHG emissions include GHG emissions from non-operated ventures where Woodside has an economic interest. Where GHG emissions information has been provided by the operators of these facilities it has been used directly. Where data is not available estimates have been used based on extrapolation of historic data or from the performance of analogue facilities where historical data is also not available.",
+      "themes": [
+        "MT.ghg_methodology"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p35",
+      "start_line": 1111,
+      "start_text": "Consistent with AASB S2 (29(a)(iv)) Woodside has considered disclosing relevant information on its Scope 1 and 2 GHG emissions disaggregated between the consolidated accounting group and other investees. Entities within the consolidated accounting group include those with ownership of all of Woodside producing assets, projects and developments, such that they represent all of Woodside's Scope 1 and Scope 2 GHG emissions. There are no material Scope 1 or Scope 2 GHG emissions associated with other investees excluded from the consolidated accounting group.",
       "end_line": 1111,
       "end_text": "Consistent with AASB S2 (29(a)(iv)) Woodside has considered disclosing relevant information on its Scope 1 and 2 GHG emissions disaggregated between the consolidated accounting group and other investees. Entities within the consolidated accounting group include those with ownership of all of Woodside producing assets, projects and developments, such that they represent all of Woodside's Scope 1 and Scope 2 GHG emissions. There are no material Scope 1 or Scope 2 GHG emissions associated with other investees excluded from the consolidated accounting group.",
       "themes": [
-        "MT.ghg_methodology",
         "MT.ghg_emissions"
       ],
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p30",
+      "id": "p36",
       "start_line": 1117,
       "start_text": "Woodside estimates Scope 1 GHG emissions using the emissions factors and methodologies that best represent our activities in accordance with the relevant reporting regulations in the jurisdiction where the GHG emissions occur. This includes use of the NGER Measurement Determination in Australia and the EPA Greenhouse Gas Reporting Program (GHGRP) in the US. NGER Measurement Determination emissions factors and methodologies have been used to measure GHG emissions for operations in jurisdictions where regulations do not yet exist.",
       "end_line": 1125,
@@ -390,7 +456,7 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p31",
+      "id": "p37",
       "start_line": 1129,
       "start_text": "No material changes were made to Woodside's Scope 1 GHG emissions measurement approach, inputs and assumptions during the reporting period.",
       "end_line": 1133,
@@ -401,7 +467,7 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p32",
+      "id": "p38",
       "start_line": 1137,
       "start_text": "Woodside utilises certified carbon credits to offset equity Scope 1 and 2 GHG emissions that are above our targets in a given year, after design out and operate out measures have been taken. Woodside's portfolio of carbon credits enables our base business to manage the price risk associated with regulations and our corporate net equity Scope 1 and 2 GHG emissions targets. $^{1}$ This includes retirement of carbon credits subsequent to the period against Woodside's 2025 equity Scope 1 GHG emissions.",
       "end_line": 1139,
@@ -412,11 +478,11 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p33",
+      "id": "p39",
       "start_line": 1143,
       "start_text": "Woodside has stated targets to reduce Scope 1 and Scope 2 net equity GHG emissions by 15% by 2025 and by 30% by 2030 relative to a starting base of 6.27 Mt $\\mathrm{C O_{2}}$ -e which is representative of the portfolio gross annual average equity Scope 1 and 2 GHG emissions over 2016-2020.The starting base has been adjusted for the merger between Woodside and BHP Group's Petroleum business (completed on 1 June 2022) which increased the starting base from 3.59 Mt $\\mathrm{C O_{2}}$ -e to 6.32 Mt $\\mathrm{C O_{2}}$ -e and for the divestment of the Greater Angostura assets completed on 11 July 2025) which subsequently reduced it from 6.32 Mt $\\mathrm{C O_{2}}$ -e to 6.27 Mt $\\mathrm{C O_{2}}$ -e.",
-      "end_line": 1155,
-      "end_text": "Targets were not derived using the sector-specific absolute reduction method (also known as \"sectoral decarbonisation approach\"). Targets have not been validated by a third party.",
+      "end_line": 1145,
+      "end_text": "Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.",
       "themes": [
         "MT.targets",
         "MT.carbon_credits"
@@ -424,13 +490,13 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p34",
-      "start_line": 1145,
-      "start_text": "Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.",
-      "end_line": 1145,
-      "end_text": "Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.",
+      "id": "p40",
+      "start_line": 1153,
+      "start_text": "Woodside's net equity Scope 1 and Scope 2 GHG emissions targets are not accompanied by an associated gross equity GHG emissions target however Woodside routinely establishes an annual gross equity Scope 1 and Scope 2 GHG emissions target for internal management purposes, including to inform executive and employee remuneration.",
+      "end_line": 1155,
+      "end_text": "Targets were not derived using the sector-specific absolute reduction method (also known as \"sectoral decarbonisation approach\"). Targets have not been validated by a third party.",
       "themes": [
-        "MT.carbon_credits"
+        "MT.targets"
       ],
       "evidence_role": "primary_statement"
     }
@@ -509,36 +575,76 @@
       "id": "p9"
     },
     {
+      "start_line": 93,
+      "end_line": 93,
+      "verified": true,
+      "actual_start_text": "In 2024, Woodside joined the OGMP 2.0 which is the flagship oil and gas reporting and mitigation programme of the UNEP.The UNEP states that it is the only comprehensive measurement-based international reporting framework for the sector.During 2025, Woodside submitted its implementation plan to UNEP which has confirmed it meets the requirements as a \"Gold Standard Pathway\". $^{3}$ This methane emissions management plan includes improving our ability to measure methane emissions,taking action to reduce them where identified transparent reporting of data,and supporting the adoption of best practice across industry and regulation.",
+      "actual_end_text": "In 2024, Woodside joined the OGMP 2.0 which is the flagship oil and gas reporting and mitigation programme of the UNEP.The UNEP states that it is the only comprehensive measurement-based international reporting framework for the sector.During 2025, Woodside submitted its implementation plan to UNEP which has confirmed it meets the requirements as a \"Gold Standard Pathway\". $^{3}$ This methane emissions management plan includes improving our ability to measure methane emissions,taking action to reduce them where identified transparent reporting of data,and supporting the adoption of best practice across industry and regulation.",
+      "id": "p10"
+    },
+    {
       "start_line": 95,
       "end_line": 95,
       "verified": true,
       "actual_start_text": "As part of the plan, we have also set a five year (to 2029] intensity target to maintain methane emissions intensity below 0.2% of production by volume at operated assets, based on a measurement-based reporting framework. Woodside's reported methane emissions are currently around 0.1%. Our improving ability to directly monitor and measure methane at our facilities is substantiating our confidence in this calculated outcome.",
       "actual_end_text": "As part of the plan, we have also set a five year (to 2029] intensity target to maintain methane emissions intensity below 0.2% of production by volume at operated assets, based on a measurement-based reporting framework. Woodside's reported methane emissions are currently around 0.1%. Our improving ability to directly monitor and measure methane at our facilities is substantiating our confidence in this calculated outcome.",
-      "id": "p10"
-    },
-    {
-      "start_line": 97,
-      "end_line": 97,
-      "verified": true,
-      "actual_start_text": "Examples of our monitoring and measurement activities in 2025 include a drone-conveyed methane detection survey at the L\u00e9opold S\u00e9dar Senghor FPSO in Senegal, and a helicopter borne laser detection survey over the KGP. Surveys of this nature allow oil and gas operators to observe methane emissions, compare them with anticipated emissions, and act on unexpected emissions sources. For example the KGP survey identified some unexpected sources which were addressed within 24 hours, and confirmed our confidence in the safe deployment of the technology to measure and validate LNG facility emissions.",
-      "actual_end_text": "Examples of our monitoring and measurement activities in 2025 include a drone-conveyed methane detection survey at the L\u00e9opold S\u00e9dar Senghor FPSO in Senegal, and a helicopter borne laser detection survey over the KGP. Surveys of this nature allow oil and gas operators to observe methane emissions, compare them with anticipated emissions, and act on unexpected emissions sources. For example the KGP survey identified some unexpected sources which were addressed within 24 hours, and confirmed our confidence in the safe deployment of the technology to measure and validate LNG facility emissions.",
       "id": "p11"
     },
     {
       "start_line": 111,
-      "end_line": 121,
+      "end_line": 111,
       "verified": true,
       "actual_start_text": "Woodside uses carbon credits to offset gross equity Scope 1 and 2 GHG emissions that are above our net GHG emissions reduction target trajectory and to meet regulatory requirements in a given year.",
-      "actual_end_text": "Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.",
+      "actual_end_text": "Woodside uses carbon credits to offset gross equity Scope 1 and 2 GHG emissions that are above our net GHG emissions reduction target trajectory and to meet regulatory requirements in a given year.",
       "id": "p12"
     },
     {
+      "start_line": 113,
+      "end_line": 113,
+      "verified": true,
+      "actual_start_text": "We prioritise abatement at facilities before we use carbon credits as offsets. For example our US $80/t CO$_{2}$-e (real terms 2024) carbon price is above the last quarterly reported daily volume weighted average spot price for generic ACCUs of A$ 36.60 approximately US$23.60). In addition, climate related emissions targets within the company scorecard do not include the use of offsets, which helps to focus Woodside's Executive Leadership Team on continued reduction of gross emissions at our operations.",
+      "actual_end_text": "We prioritise abatement at facilities before we use carbon credits as offsets. For example our US $80/t CO$_{2}$-e (real terms 2024) carbon price is above the last quarterly reported daily volume weighted average spot price for generic ACCUs of A$ 36.60 approximately US$23.60). In addition, climate related emissions targets within the company scorecard do not include the use of offsets, which helps to focus Woodside's Executive Leadership Team on continued reduction of gross emissions at our operations.",
+      "id": "p13"
+    },
+    {
+      "start_line": 117,
+      "end_line": 117,
+      "verified": true,
+      "actual_start_text": "As at 31 December 2025, Woodside continues to manage a portfolio of more than 20 million carbon credits sourced from projects registered under established carbon crediting schemes including the ACCU Scheme, Verra, Gold Standard and the Climate Action Reserve. $^{2,3}$",
+      "actual_end_text": "As at 31 December 2025, Woodside continues to manage a portfolio of more than 20 million carbon credits sourced from projects registered under established carbon crediting schemes including the ACCU Scheme, Verra, Gold Standard and the Climate Action Reserve. $^{2,3}$",
+      "id": "p14"
+    },
+    {
+      "start_line": 119,
+      "end_line": 119,
+      "verified": true,
+      "actual_start_text": "In addition to using carbon credits registered under these established carbon crediting schemes, Woodside undertakes further due diligence based on available project, scheme and method information to inform its purchases, investments and retirements. This due diligence generally considers GHG integrity factors such as additionality and permanence; and environmental, social and governance factors such as human rights, social and local environmental impact and vintage (with vintage being only one of the factors in Woodside's integrity assessment of carbon credits acceptable for retirement).",
+      "actual_end_text": "In addition to using carbon credits registered under these established carbon crediting schemes, Woodside undertakes further due diligence based on available project, scheme and method information to inform its purchases, investments and retirements. This due diligence generally considers GHG integrity factors such as additionality and permanence; and environmental, social and governance factors such as human rights, social and local environmental impact and vintage (with vintage being only one of the factors in Woodside's integrity assessment of carbon credits acceptable for retirement).",
+      "id": "p15"
+    },
+    {
+      "start_line": 121,
+      "end_line": 121,
+      "verified": true,
+      "actual_start_text": "Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.",
+      "actual_end_text": "Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.",
+      "id": "p16"
+    },
+    {
       "start_line": 123,
-      "end_line": 127,
+      "end_line": 125,
       "verified": true,
       "actual_start_text": "In Australia, during 2025, Woodside entered into ACCU purchase agreements with third parties and continued to implement its multi-phase Native Reforestation Project which first started in 2020. Under the Native Reforestation Project, Woodside is developing ACCU Scheme projects on properties it owns in WA and New South Wales. In 2025, Woodside undertook its first year of planting in New South Wales of approximately 1,021 hectares of land and planted a further approximately 3,300 hectares of land in WA. As at 31 December 2025, the total area planted under the Native Reforestation Project in WA is around 16,500 hectares. $^{4}$",
+      "actual_end_text": "Woodside has also entered into further transactions in the voluntary carbon market. In Mexico, Woodside contracted to purchase up to two million carbon credits over a ten-year period commencing 2025 from a community-led tropical restoration and improved forest-management project. In Indonesia, Woodside is funding a community-based, phased mangrove restoration initiative project. Woodside is expected to receive up to 4.6 million credits over a 40 year period from this arrangement commencing in 2027.",
+      "id": "p17"
+    },
+    {
+      "start_line": 127,
+      "end_line": 127,
+      "verified": true,
+      "actual_start_text": "In relation to our 2025 equity Scope 1 and 2 GHG emissions, 1,283 kt $\\mathrm{C O_{2}}$ -e carbon credits were retired in order to meet our target of 5,334 kt $\\mathrm{C O_{2}}$ -e net equity Scope 1 and 2 GHG emissions. $^{5}$ We have published the project details in relation to the carbon credits retired for the 2025 emissions year on our website.",
       "actual_end_text": "In relation to our 2025 equity Scope 1 and 2 GHG emissions, 1,283 kt $\\mathrm{C O_{2}}$ -e carbon credits were retired in order to meet our target of 5,334 kt $\\mathrm{C O_{2}}$ -e net equity Scope 1 and 2 GHG emissions. $^{5}$ We have published the project details in relation to the carbon credits retired for the 2025 emissions year on our website.",
-      "id": "p13"
+      "id": "p18"
     },
     {
       "start_line": 153,
@@ -546,39 +652,39 @@
       "verified": true,
       "actual_start_text": "Our analysis of this expected demand is a driver for our recent LNG investments including the Scarborough Energy Project and Louisiana LNG, as well as our Beaumont New Ammonia project which started production in 2025 and is planning to commence the use of CCS in 2026. $^{1}$ Beaumont New Ammonia is expected to account for $2.35 billion (inclusive of final completion payment) of our$ 5 billion Scope 3 investment target, and 1.6 Mtpa of our 5 Mtpa Scope 3 emissions abatement target. $^{2}$ These targets measure our work to bring new lower carbon energy products and services to the market, and their potential impact upon our Scope 3 emissions intensity. $^{3,4}$",
       "actual_end_text": "Our analysis of this expected demand is a driver for our recent LNG investments including the Scarborough Energy Project and Louisiana LNG, as well as our Beaumont New Ammonia project which started production in 2025 and is planning to commence the use of CCS in 2026. $^{1}$ Beaumont New Ammonia is expected to account for $2.35 billion (inclusive of final completion payment) of our$ 5 billion Scope 3 investment target, and 1.6 Mtpa of our 5 Mtpa Scope 3 emissions abatement target. $^{2}$ These targets measure our work to bring new lower carbon energy products and services to the market, and their potential impact upon our Scope 3 emissions intensity. $^{3,4}$",
-      "id": "p14"
+      "id": "p19"
+    },
+    {
+      "start_line": 458,
+      "end_line": 458,
+      "verified": true,
+      "actual_start_text": "Woodside monitors and discloses its Scope 1 and 2 GHG per unit of production, and assesses that its performance compares favourably with oil and gas sector comparators. This performance positions Woodside to be able to meet regulatory requirements with lower cost or unanticipated disruption compared to having less efficient operations.",
+      "actual_end_text": "Woodside monitors and discloses its Scope 1 and 2 GHG per unit of production, and assesses that its performance compares favourably with oil and gas sector comparators. This performance positions Woodside to be able to meet regulatory requirements with lower cost or unanticipated disruption compared to having less efficient operations.",
+      "id": "p20"
+    },
+    {
+      "start_line": 462,
+      "end_line": 462,
+      "verified": true,
+      "actual_start_text": "Woodside holds an inventory of carbon credits that may be used to offset GHG emissions to meet regulatory requirements and corporate targets. Further information on the use of carbon credits as offsets is provided on page 70 of this report and in Section D.3 of the Financial Statements.",
+      "actual_end_text": "Woodside holds an inventory of carbon credits that may be used to offset GHG emissions to meet regulatory requirements and corporate targets. Further information on the use of carbon credits as offsets is provided on page 70 of this report and in Section D.3 of the Financial Statements.",
+      "id": "p21"
     },
     {
       "start_line": 923,
-      "end_line": 923,
-      "verified": true,
-      "actual_start_text": "Climate-related metrics help Woodside's board, management and stakeholders understand how we are performing relative to the potential impacts of climate-related risks and opportunities over time. For Woodside, relevant metrics and the reason they are relevant are provided in the following table, along with 2025 performance data.Not all metrics have a target attached to them, although external benchmarks provide an indication of relative performance.",
-      "actual_end_text": "Climate-related metrics help Woodside's board, management and stakeholders understand how we are performing relative to the potential impacts of climate-related risks and opportunities over time. For Woodside, relevant metrics and the reason they are relevant are provided in the following table, along with 2025 performance data.Not all metrics have a target attached to them, although external benchmarks provide an indication of relative performance.",
-      "id": "p15"
-    },
-    {
-      "start_line": 925,
       "end_line": 925,
       "verified": true,
-      "actual_start_text": "Additional data including prior year information is also provided in a sustainability data book section of our website at woodside.com.",
+      "actual_start_text": "Climate-related metrics help Woodside's board, management and stakeholders understand how we are performing relative to the potential impacts of climate-related risks and opportunities over time. For Woodside, relevant metrics and the reason they are relevant are provided in the following table, along with 2025 performance data.Not all metrics have a target attached to them, although external benchmarks provide an indication of relative performance.",
       "actual_end_text": "Additional data including prior year information is also provided in a sustainability data book section of our website at woodside.com.",
-      "id": "p16"
+      "id": "p22"
     },
     {
-      "start_line": 931,
-      "end_line": 933,
-      "verified": true,
-      "actual_start_text": "- To reduce our net equity Scope 1 and 2 GHG emissions by 15% (in 2025) and 30% (in 2030) below the starting base, which is representative of our gross annual average Scope 1 and 2 emissions over the 2016-2020 period The 2025 target has now been successfully met. $^{1,2}$",
-      "actual_end_text": "- We have set two Scope 3 targets. The first is to invest US $5 billion in new energy products and lower-carbon services by year end 2030 (investment target).The second is to take FID on new energy products and lower-carbon services by year end 2030, with total abatement capacity of 5 Mtpa$ \\mathrm{C O_{2}} $-e (GHG emissions abatement target). The investment target tracks our work to develop these projects and bring them to market.The GHG emissions abatement target will track their potential to have an impact on customer GHG emissions.$ ^{3,4,5} $",
-      "id": "p17"
-    },
-    {
-      "start_line": 935,
+      "start_line": 929,
       "end_line": 935,
       "verified": true,
-      "actual_start_text": "The Board and Sustainability Committee regularly review our progress towards these targets. We also consider the need to adjust these targets in response to our progress, our prospects of successfully meeting them, or in response to external developments.",
+      "actual_start_text": "Woodside has set the following targets:",
       "actual_end_text": "The Board and Sustainability Committee regularly review our progress towards these targets. We also consider the need to adjust these targets in response to our progress, our prospects of successfully meeting them, or in response to external developments.",
-      "id": "p18"
+      "id": "p23"
     },
     {
       "start_line": 937,
@@ -586,31 +692,31 @@
       "verified": true,
       "actual_start_text": "Woodside's Australian facilities have obligations under the SGM which requires us to manage GHG emissions in excess of production-linked baselines. This can include the of use of ACCUs, SGM Credit Units (SMCs) or other compliance options available under the scheme. There were 609 thousand ACCUs surrendered against Woodside's 2025 equity Scope 1 GHG emissions to meet SGM obligations. When offsets are surrendered against Woodside's equity Scope 1 GHG emissions to comply with regulatory obligations, those offsets also contribute to progress toward our net equity Scope 1 and 2 emissions reduction targets.",
       "actual_end_text": "Woodside's Australian facilities have obligations under the SGM which requires us to manage GHG emissions in excess of production-linked baselines. This can include the of use of ACCUs, SGM Credit Units (SMCs) or other compliance options available under the scheme. There were 609 thousand ACCUs surrendered against Woodside's 2025 equity Scope 1 GHG emissions to meet SGM obligations. When offsets are surrendered against Woodside's equity Scope 1 GHG emissions to comply with regulatory obligations, those offsets also contribute to progress toward our net equity Scope 1 and 2 emissions reduction targets.",
-      "id": "p19"
+      "id": "p24"
     },
     {
-      "start_line": 941,
+      "start_line": 943,
+      "end_line": 945,
+      "verified": true,
+      "actual_start_text": "Some investors have asked Woodside if and when it will consider introducing a further target for Scope 1 and 2 GHG emissions, for example in the period to 2035. During late 2025 many national governments including Australia updated their Nationally Determined Contributions (NDCs) to the Paris Agreement, to include targets for 2035 or later. These updated NDCs and associated policy implementation measures such as the Australian SGM are being reviewed by Woodside for their potential impact on our own climate plans, including whether any additional targets in excess of regulatory requirements are suitable, and if so what form they might take. This review is expected to continue into 2026.",
+      "actual_end_text": "Some investors have asked Woodside to consider whether its \"aspiration\" to net zero Scope 1 and 2 equity GHG emissions by 2050 or sooner could be expressed more strongly as a \"target\", \"aim\" or \"goal\". Woodside's use of the phrase \"aspiration\" should not be taken as an equivocation as to the desirability of achieving net zero GHG emissions. Rather, it is intended to communicate that the company recognises that both it, and the world as a whole, face significant challenges in achieving net zero by 2050. Woodside's view is that this should be reflected, particularly in forward looking statements, to avoid misleading investors and other stakeholders as to the nature of the challenge and the current definition of plans to address it over the period to 2050.",
+      "id": "p25"
+    },
+    {
+      "start_line": 947,
       "end_line": 947,
       "verified": true,
-      "actual_start_text": "Woodside routinely discusses its approach and performance in relation to targets with stakeholders, including investors. There is no single view of whether or how Woodside should update its approach,and on some topics different investors hold opposing views. It is the role of the Board to consider these perspectives along with its own experience, knowledge and access to expertise,and to adopt a direction that is in the interests of the company and its shareholders as a whole.",
+      "actual_start_text": "Some investors have asked Woodside to adopt a target to address Scope 3 GHG emissions. Woodside has a strategic intent to develop new energy products and lower carbon services, in addition to LNG, that can allow customers to use energy with fewer GHG emissions (Woodside Scope 3). The pace at which demand for these products and lower-carbon services will emerge remains uncertain. Investors also provide feedback about the need to balance the pursuit of these investments with the achievement of financial returns. Therefore Woodside has set targets that reflect its current contribution to developing them within its capital allocation framework, in respect of the level of capital investment it is targeting and the potential impact of such investments upon enabling customers to avoid or reduce their GHG emissions.",
       "actual_end_text": "Some investors have asked Woodside to adopt a target to address Scope 3 GHG emissions. Woodside has a strategic intent to develop new energy products and lower carbon services, in addition to LNG, that can allow customers to use energy with fewer GHG emissions (Woodside Scope 3). The pace at which demand for these products and lower-carbon services will emerge remains uncertain. Investors also provide feedback about the need to balance the pursuit of these investments with the achievement of financial returns. Therefore Woodside has set targets that reflect its current contribution to developing them within its capital allocation framework, in respect of the level of capital investment it is targeting and the potential impact of such investments upon enabling customers to avoid or reduce their GHG emissions.",
-      "id": "p20"
+      "id": "p26"
     },
     {
       "start_line": 955,
-      "end_line": 955,
-      "verified": true,
-      "actual_start_text": "This is a measure of our total net equity Scope 1 and 2 GHG emissions i.e. those that arise as a consequence of operating our facilities, adjusted for the use of carbon credits as offsets. It is our primary measure of the GHG emissions impact of our operations. This measure is an absolute volume and does not adjust for production volumes.",
-      "actual_end_text": "This is a measure of our total net equity Scope 1 and 2 GHG emissions i.e. those that arise as a consequence of operating our facilities, adjusted for the use of carbon credits as offsets. It is our primary measure of the GHG emissions impact of our operations. This measure is an absolute volume and does not adjust for production volumes.",
-      "id": "p21"
-    },
-    {
-      "start_line": 957,
       "end_line": 959,
       "verified": true,
-      "actual_start_text": "Reduce by 15% (year to 31 Dec 2025) and 30% (year to 31 Dec 2030) below 2016-2020 gross annual average $^{1}$",
+      "actual_start_text": "This is a measure of our total net equity Scope 1 and 2 GHG emissions i.e. those that arise as a consequence of operating our facilities, adjusted for the use of carbon credits as offsets. It is our primary measure of the GHG emissions impact of our operations. This measure is an absolute volume and does not adjust for production volumes.",
       "actual_end_text": "15% below 2016-2020 gross annual average $^{1}$",
-      "id": "p22"
+      "id": "p27"
     },
     {
       "start_line": 961,
@@ -618,7 +724,7 @@
       "verified": true,
       "actual_start_text": "## Gross equity Scope 1 and 2 GHG emissions (AASB S2 metric)",
       "actual_end_text": "6,602 kt $\\mathrm{C O_{2}-e}$",
-      "id": "p23"
+      "id": "p28"
     },
     {
       "start_line": 971,
@@ -626,7 +732,7 @@
       "verified": true,
       "actual_start_text": "## Gross equity Scope 1 and 2 GHG emissions intensity",
       "actual_end_text": "33. 3 kg $\\mathrm{C O_{2}-e} / \\mathrm{b o e}$",
-      "id": "p24"
+      "id": "p29"
     },
     {
       "start_line": 985,
@@ -634,7 +740,7 @@
       "verified": true,
       "actual_start_text": "## Methane emissions intensity",
       "actual_end_text": "0. 11% $\\mathrm{S m^{3}} / \\mathrm{S m^{3}}$ marketed gas",
-      "id": "p25"
+      "id": "p30"
     },
     {
       "start_line": 995,
@@ -642,7 +748,7 @@
       "verified": true,
       "actual_start_text": "## Scope 1,2 and 3 GHG emissions (life cycle) intensity",
       "actual_end_text": "66. 5 g $\\mathrm{C O_{2}-e} / \\mathrm{M J}$",
-      "id": "p26"
+      "id": "p31"
     },
     {
       "start_line": 1007,
@@ -650,7 +756,7 @@
       "verified": true,
       "actual_start_text": "## Portfolio diversification",
       "actual_end_text": "Potential for 1.6 Mtpa $\\mathrm{C O_{2}}-$ e abatement capacity from Beaumont New Ammonia Project Phase $1^{8}$",
-      "id": "p27"
+      "id": "p32"
     },
     {
       "start_line": 1037,
@@ -658,15 +764,23 @@
       "verified": true,
       "actual_start_text": "Woodside is reporting under AASB S2, for the first time in the annual reporting period ended 31 December 2025 and has exercised the relief available with respect to the provision of comparative information and the disclosure of Scope 3 GHG emissions. Woodside voluntarily discloses its 2025 Scope 3 emissions under its existing Greenhouse Gas Protocol (GHG Protocol) aligned methodology in the data table on our website.",
       "actual_end_text": "Woodside is reporting under AASB S2, for the first time in the annual reporting period ended 31 December 2025 and has exercised the relief available with respect to the provision of comparative information and the disclosure of Scope 3 GHG emissions. Woodside voluntarily discloses its 2025 Scope 3 emissions under its existing Greenhouse Gas Protocol (GHG Protocol) aligned methodology in the data table on our website.",
-      "id": "p28"
+      "id": "p33"
     },
     {
       "start_line": 1105,
-      "end_line": 1111,
+      "end_line": 1109,
       "verified": true,
       "actual_start_text": "Woodside measures and discloses its GHG emissions in accordance with the GHG Protocol and AASB S2.",
+      "actual_end_text": "Woodside's equity GHG emissions include GHG emissions from non-operated ventures where Woodside has an economic interest. Where GHG emissions information has been provided by the operators of these facilities it has been used directly. Where data is not available estimates have been used based on extrapolation of historic data or from the performance of analogue facilities where historical data is also not available.",
+      "id": "p34"
+    },
+    {
+      "start_line": 1111,
+      "end_line": 1111,
+      "verified": true,
+      "actual_start_text": "Consistent with AASB S2 (29(a)(iv)) Woodside has considered disclosing relevant information on its Scope 1 and 2 GHG emissions disaggregated between the consolidated accounting group and other investees. Entities within the consolidated accounting group include those with ownership of all of Woodside producing assets, projects and developments, such that they represent all of Woodside's Scope 1 and Scope 2 GHG emissions. There are no material Scope 1 or Scope 2 GHG emissions associated with other investees excluded from the consolidated accounting group.",
       "actual_end_text": "Consistent with AASB S2 (29(a)(iv)) Woodside has considered disclosing relevant information on its Scope 1 and 2 GHG emissions disaggregated between the consolidated accounting group and other investees. Entities within the consolidated accounting group include those with ownership of all of Woodside producing assets, projects and developments, such that they represent all of Woodside's Scope 1 and Scope 2 GHG emissions. There are no material Scope 1 or Scope 2 GHG emissions associated with other investees excluded from the consolidated accounting group.",
-      "id": "p29"
+      "id": "p35"
     },
     {
       "start_line": 1117,
@@ -674,7 +788,7 @@
       "verified": true,
       "actual_start_text": "Woodside estimates Scope 1 GHG emissions using the emissions factors and methodologies that best represent our activities in accordance with the relevant reporting regulations in the jurisdiction where the GHG emissions occur. This includes use of the NGER Measurement Determination in Australia and the EPA Greenhouse Gas Reporting Program (GHGRP) in the US. NGER Measurement Determination emissions factors and methodologies have been used to measure GHG emissions for operations in jurisdictions where regulations do not yet exist.",
       "actual_end_text": "Woodside aggregates GHG emissions into $\\mathrm{C O_{2}}$ equivalent values using global warming potentials (GWP) based on a 100-year time horizon for the IPCC Assessment Report 5 as used within the NGER and GHGRP schemes.",
-      "id": "p30"
+      "id": "p36"
     },
     {
       "start_line": 1129,
@@ -682,7 +796,7 @@
       "verified": true,
       "actual_start_text": "No material changes were made to Woodside's Scope 1 GHG emissions measurement approach, inputs and assumptions during the reporting period.",
       "actual_end_text": "Woodside reports Scope 2 GHG emissions on an equity share basis from our facilities and office locations including Australian offices and our Houston corporate office. No material changes were made to Woodside's Scope 2 GHG emissions measurement approach, inputs and assumptions during the reporting period.",
-      "id": "p31"
+      "id": "p37"
     },
     {
       "start_line": 1137,
@@ -690,30 +804,26 @@
       "verified": true,
       "actual_start_text": "Woodside utilises certified carbon credits to offset equity Scope 1 and 2 GHG emissions that are above our targets in a given year, after design out and operate out measures have been taken. Woodside's portfolio of carbon credits enables our base business to manage the price risk associated with regulations and our corporate net equity Scope 1 and 2 GHG emissions targets. $^{1}$ This includes retirement of carbon credits subsequent to the period against Woodside's 2025 equity Scope 1 GHG emissions.",
       "actual_end_text": "Woodside has available carbon credits that can be used in the short and medium term for GHG emissions which are otherwise not technically or economically viable to avoid or reduce. One carbon credit is intended to represent a tonne of GHG emissions avoided, reduced or removed outside of our facilities The Group manages a portfolio of more than 20 million carbon credits from the ACCU scheme, Gold Standard, Climate Action Reserve and Verra as at 31 December 2025.",
-      "id": "p32"
+      "id": "p38"
     },
     {
       "start_line": 1143,
-      "end_line": 1155,
-      "verified": true,
-      "actual_start_text": "Woodside has stated targets to reduce Scope 1 and Scope 2 net equity GHG emissions by 15% by 2025 and by 30% by 2030 relative to a starting base of 6.27 Mt $\\mathrm{C O_{2}}$ -e which is representative of the portfolio gross annual average equity Scope 1 and 2 GHG emissions over 2016-2020.The starting base has been adjusted for the merger between Woodside and BHP Group's Petroleum business (completed on 1 June 2022) which increased the starting base from 3.59 Mt $\\mathrm{C O_{2}}$ -e to 6.32 Mt $\\mathrm{C O_{2}}$ -e and for the divestment of the Greater Angostura assets completed on 11 July 2025) which subsequently reduced it from 6.32 Mt $\\mathrm{C O_{2}}$ -e to 6.27 Mt $\\mathrm{C O_{2}}$ -e.",
-      "actual_end_text": "Targets were not derived using the sector-specific absolute reduction method (also known as \"sectoral decarbonisation approach\"). Targets have not been validated by a third party.",
-      "id": "p33"
-    },
-    {
-      "start_line": 1145,
       "end_line": 1145,
       "verified": true,
-      "actual_start_text": "Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.",
+      "actual_start_text": "Woodside has stated targets to reduce Scope 1 and Scope 2 net equity GHG emissions by 15% by 2025 and by 30% by 2030 relative to a starting base of 6.27 Mt $\\mathrm{C O_{2}}$ -e which is representative of the portfolio gross annual average equity Scope 1 and 2 GHG emissions over 2016-2020.The starting base has been adjusted for the merger between Woodside and BHP Group's Petroleum business (completed on 1 June 2022) which increased the starting base from 3.59 Mt $\\mathrm{C O_{2}}$ -e to 6.32 Mt $\\mathrm{C O_{2}}$ -e and for the divestment of the Greater Angostura assets completed on 11 July 2025) which subsequently reduced it from 6.32 Mt $\\mathrm{C O_{2}}$ -e to 6.27 Mt $\\mathrm{C O_{2}}$ -e.",
       "actual_end_text": "Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.",
-      "id": "p34"
+      "id": "p39"
+    },
+    {
+      "start_line": 1153,
+      "end_line": 1155,
+      "verified": true,
+      "actual_start_text": "Woodside's net equity Scope 1 and Scope 2 GHG emissions targets are not accompanied by an associated gross equity GHG emissions target however Woodside routinely establishes an annual gross equity Scope 1 and Scope 2 GHG emissions target for internal management purposes, including to inform executive and employee remuneration.",
+      "actual_end_text": "Targets were not derived using the sector-specific absolute reduction method (also known as \"sectoral decarbonisation approach\"). Targets have not been validated by a third party.",
+      "id": "p40"
     }
   ],
-  "citation_corrections": [
-    "p21",
-    "p27",
-    "p30"
-  ],
+  "citation_corrections": [],
   "coverage": [
     {
       "theme": "MT.ghg_emissions",
@@ -722,7 +832,7 @@
         {
           "n": 1,
           "status": "present",
-          "line": 14
+          "line": 1037
         },
         {
           "n": 2,
@@ -730,15 +840,15 @@
           "line": 1111
         }
       ],
-      "note": "Gross equity Scope 1 and 2 totals are reported, but the packet does not report a Scope 3 total in its own content; Scope 3 is held out as covered via a website pointer at line 1037, and relief for Scope 3 is also claimed there. Location-based Scope 2 is stated at line 1131. The group/investee statement says other investees have no material Scope 1 or 2 emissions.",
+      "note": "Gross equity Scope 1 and 2 values and annual history are reported; Scope 3 emissions are explicitly pointed to a website data table under a claimed transition relief. Scope 1 and 2 are described as represented by consolidated-group entities, with no material emissions from excluded other investees. No Scope 3 quantity is printed in this packet.",
       "supporting_proposals": [
         "p2",
         "p7",
-        "p23",
         "p28",
-        "p29"
+        "p33",
+        "p35"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.ghg_methodology",
@@ -755,21 +865,21 @@
           "line": 1107
         }
       ],
-      "note": "GHG Protocol and AASB S2 are named, with equity share as organisational boundary. Scope-specific methods, factors, inputs, assumptions and no-material-change statements are described. Scope 3 emissions are pointed to a website data table under the stated relief.",
+      "note": "GHG Protocol/AASB S2 measurement is named; the equity-share organisational boundary and non-operated venture treatment, estimates, jurisdictional methods and Scope 1/2 inputs are described. Scope 3 emissions are said to use GHG Protocol-aligned methodology, with the Scope 3 figure in the referenced website table.",
       "supporting_proposals": [
         "p10",
         "p11",
-        "p28",
-        "p29",
-        "p30",
-        "p31"
+        "p33",
+        "p34",
+        "p36",
+        "p37"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.financed_emissions",
       "packet_status": "out_of_scope",
-      "note": "The packet describes Woodside's oil and gas operations and does not indicate asset-management, commercial-banking or insurance activities.",
+      "note": "Woodside is presented as an energy company with producing oil, gas and new-energy assets; the packet does not describe asset-management, commercial-banking or insurance activities.",
       "supporting_proposals": [],
       "outcome": "not_applicable"
     },
@@ -790,12 +900,12 @@
         {
           "n": 3,
           "status": "present",
-          "line": 933
+          "line": 931
         },
         {
           "n": 4,
           "status": "present",
-          "line": 933
+          "line": 931
         },
         {
           "n": 5,
@@ -810,26 +920,29 @@
         {
           "n": 7,
           "status": "present",
-          "line": 931
+          "line": 1137
         }
       ],
-      "note": "The packet states net equity Scope 1 and 2 emissions-reduction targets for 2025 and 2030, an operated-asset methane intensity ceiling through 2029, and Scope 3 investment and abatement-capacity targets through 2030. The 2025 emissions target's performance is reported. Scope 3 emissions abatement capacity is not a quantity-of-emissions target, so the absolute/intensity and gross/net essentials do not apply to that target. Target coverage includes metric, objective, activity, period, baseline where applicable, and emissions-target basis; details of the Scope 3 target's baseline are inapplicable because it is a capacity/build target.",
+      "note": "The packet states net Scope 1 and 2 reductions for 2025 and 2030 against a 2016\u20132020 baseline, operated-asset methane intensity maintenance, and Scope 3 investment/FID-abatement-capacity targets through 2030. Credits are used toward the net emissions target; internal scorecard targets exclude offsets, and the stated net targets lack an associated gross target. Other emissions targets' net/gross basis and details are not consistently specified.",
       "supporting_proposals": [
         "p1",
         "p5",
         "p6",
-        "p10",
+        "p11",
         "p12",
         "p13",
-        "p14",
-        "p17",
         "p18",
-        "p20",
-        "p22",
+        "p19",
+        "p23",
+        "p25",
+        "p26",
         "p27",
-        "p33"
+        "p30",
+        "p32",
+        "p39",
+        "p40"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.target_performance",
@@ -841,21 +954,23 @@
           "line": 12
         }
       ],
-      "note": "Reported performance includes delivery of the 2025 emissions-reduction target, progress against the investment target, and quantified metric performance/comparisons. The packet also reports the 2025 methane-intensity result.",
+      "note": "Performance and trend information includes achievement of the 2025 emissions target, annual gross emissions and intensity movements, methane intensity performance, and Scope 3 investment/abatement progress.",
       "supporting_proposals": [
         "p1",
+        "p2",
         "p3",
         "p4",
         "p6",
-        "p13",
-        "p17",
-        "p22",
-        "p24",
-        "p25",
-        "p26",
-        "p27"
+        "p7",
+        "p8",
+        "p11",
+        "p23",
+        "p27",
+        "p29",
+        "p30",
+        "p32"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.carbon_credits",
@@ -869,20 +984,26 @@
         {
           "n": 2,
           "status": "present",
-          "line": 121
+          "line": 117
         }
       ],
-      "note": "The packet describes credit use for targets and compliance, reports 1,283 kt retired for the 2025 target, names crediting schemes, and distinguishes avoidance from removal credits. It also describes integrity due diligence, including additionality and permanence. Retired-project details are pointed to the website.",
+      "note": "Credit use is quantified, including 1,283 kt retired for the 2025 net Scope 1 and 2 target and a portfolio exceeding 20 million credits. Schemes and avoidance/removal types are identified; due diligence discusses additionality, permanence and related integrity factors. Retired-project details are pointed to the website.",
       "supporting_proposals": [
+        "p1",
         "p4",
         "p12",
         "p13",
-        "p19",
-        "p32",
-        "p33",
-        "p34"
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p21",
+        "p24",
+        "p38",
+        "p39"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.other_metrics",
@@ -899,20 +1020,20 @@
           "line": 977
         }
       ],
-      "note": "Quantified climate-related metrics include emissions intensity, methane intensity, lifecycle intensity, and portfolio diversification measures. The packet gives definitions or stated relevance/rationale for these metrics. Prior-year data is also pointed to on the website.",
+      "note": "Quantified entity climate metrics include gross Scope 1/2 emissions intensity, methane intensity, life-cycle intensity and portfolio diversification. The packet defines the gross emissions intensity measure and explains its purpose; other metric descriptions and benchmark rationale are also provided. Additional prior-year data is pointed to the website.",
       "supporting_proposals": [
         "p3",
+        "p7",
         "p8",
         "p9",
-        "p10",
-        "p15",
-        "p16",
-        "p24",
-        "p25",
-        "p26",
-        "p27"
+        "p20",
+        "p22",
+        "p27",
+        "p29",
+        "p30",
+        "p31"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     }
   ],
   "review_skill": "review-tagging",
@@ -921,22 +1042,18 @@
     {
       "theme": "MT.ghg_emissions",
       "severity": "high",
-      "note": "The packet reports gross equity Scope 1 (6,602 kt CO2-e at line 969) and Scope 2 (14 kt CO2-e at line 973) absolute figures, and states that other investees have no material emissions (line 1111). However, it does not contain a Scope 3 absolute gross figure. At line 1037 the packet simultaneously claims first-time adoption relief for Scope 3 disclosure and points the reader to a website data table for the Scope 3 figure. Under the rubric\u2019s precedence rule the last matching case applies: a relief claimed together with a pointer to the excused figure results in partially_disclosed because the packet has told the reader the number exists and withheld it (see worked case R1). Essential 1 is therefore missing the Scope 3 absolute gross figure.",
-      "proposal_ids": [
-        "p28",
-        "p2",
-        "p23"
-      ],
-      "suggested_outcome": "partially_disclosed"
+      "note": "The packet claims transition relief for Scope 3 GHG emissions at line 1037 while also pointing the reader to a website data table for the Scope 3 figure. Per the coverage rubric precedence rule and worked case R1 (relief claimed and a pointer to the excused figure), the correct outcome is partially_located, not located. Scope 1 and Scope 2 absolute gross figures are present (lines 14, 969) and the consolidated-group/other-investee split is addressed (line 1111), but the Scope 3 absolute gross figure is pointed to yet withheld from the packet.",
+      "suggested_outcome": "partially_located",
+      "add_cross_reference": {
+        "line": 1037,
+        "refers_to": "Scope 3 emissions data table on Woodside website"
+      }
     },
     {
       "theme": "MT.targets",
       "severity": "high",
-      "note": "The packet states net equity Scope 1 and 2 emissions-reduction targets at lines 931 and 1141. At line 1153, however, it explicitly confirms: 'Woodside\u2019s net equity Scope 1 and 2 GHG emissions targets are not accompanied by an associated gross equity GHG emissions target'. Essential 7 (gross-or-net basis) requires that a target stated on a net basis also have its associated gross target stated in the packet. The absence of that gross companion target means essential 7 is missing.",
-      "proposal_ids": [
-        "p33"
-      ],
-      "suggested_outcome": "partially_disclosed"
+      "note": "Essential 7 (gross-or-net basis requiring the associated gross target to be stated for any net emissions target) is not satisfied. The packet explicitly states at line 1153 that the net equity Scope 1 and 2 GHG emissions targets 'are not accompanied by an associated gross equity GHG emissions target'. Although an internal annual gross target is mentioned as existing for management purposes, the packet does not state the associated gross target that corresponds to the disclosed net target, and indeed disclaims that one exists. The current outcome incorrectly marks essential 7 present at line 1137, which only describes carbon credit use (demonstrating the net basis) but does not state the associated gross target. Proposal p40 (line 1153) directly contradicts the claim that essential 7 is present.",
+      "suggested_outcome": "partially_located"
     }
   ],
   "final_proposals": [
@@ -948,7 +1065,8 @@
       "end_text": "- Woodside delivered its 2025 net equity Scope 1 and 2 GHG emissions reduction target. Achievement of the target reflected a combination of underlying emissions performance at our facilities and the use of carbon credits. These net equity GHG emissions were 15% below the starting base for the 12-month period ending 31 December 2025. $^{1,2}$",
       "themes": [
         "MT.targets",
-        "MT.target_performance"
+        "MT.target_performance",
+        "MT.carbon_credits"
       ],
       "evidence_role": "primary_statement"
     },
@@ -959,7 +1077,8 @@
       "end_line": 14,
       "end_text": "- Gross equity Scope 1 and 2 GHG emissions were 6,616 kt $\\mathrm{C O_{2}-e}$ , 2.5% fewer than in 2024 despite higher production. Gross equity Scope 1 and 2 emissions do not include the use of carbon credits as offsets.",
       "themes": [
-        "MT.ghg_emissions"
+        "MT.ghg_emissions",
+        "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
     },
@@ -1030,7 +1149,8 @@
       "end_line": 67,
       "end_text": "The emissions efficiency of Woodside's current operations, measured as Scope 1 and 2 GHG emissions per unit of production \uff08kg $\\mathrm{CO}_{2}$ -e/boe) compares well to the global average efficiency data provided by the IEA. $^{3}$ Woodside utilises the IEA data for oil production, natural gas production and natural gas liquefaction, weighted to match Woodside's production of oil, gas and LNG, to provide a benchmark comparator. Woodside's 2025 actual performance was 27% better (or, 12.4 kg $\\mathrm{CO}_{2}$ -e/boe) than the benchmark comparator.",
       "themes": [
-        "MT.other_metrics"
+        "MT.other_metrics",
+        "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
     },
@@ -1047,6 +1167,17 @@
     },
     {
       "id": "p10",
+      "start_line": 93,
+      "start_text": "In 2024, Woodside joined the OGMP 2.0 which is the flagship oil and gas reporting and mitigation programme of the UNEP.The UNEP states that it is the only comprehensive measurement-based international reporting framework for the sector.During 2025, Woodside submitted its implementation plan to UNEP which has confirmed it meets the requirements as a \"Gold Standard Pathway\". $^{3}$ This methane emissions management plan includes improving our ability to measure methane emissions,taking action to reduce them where identified transparent reporting of data,and supporting the adoption of best practice across industry and regulation.",
+      "end_line": 93,
+      "end_text": "In 2024, Woodside joined the OGMP 2.0 which is the flagship oil and gas reporting and mitigation programme of the UNEP.The UNEP states that it is the only comprehensive measurement-based international reporting framework for the sector.During 2025, Woodside submitted its implementation plan to UNEP which has confirmed it meets the requirements as a \"Gold Standard Pathway\". $^{3}$ This methane emissions management plan includes improving our ability to measure methane emissions,taking action to reduce them where identified transparent reporting of data,and supporting the adoption of best practice across industry and regulation.",
+      "themes": [
+        "MT.ghg_methodology"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p11",
       "start_line": 95,
       "start_text": "As part of the plan, we have also set a five year (to 2029] intensity target to maintain methane emissions intensity below 0.2% of production by volume at operated assets, based on a measurement-based reporting framework. Woodside's reported methane emissions are currently around 0.1%. Our improving ability to directly monitor and measure methane at our facilities is substantiating our confidence in this calculated outcome.",
       "end_line": 95,
@@ -1054,18 +1185,6 @@
       "themes": [
         "MT.targets",
         "MT.target_performance",
-        "MT.other_metrics",
-        "MT.ghg_methodology"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p11",
-      "start_line": 97,
-      "start_text": "Examples of our monitoring and measurement activities in 2025 include a drone-conveyed methane detection survey at the L\u00e9opold S\u00e9dar Senghor FPSO in Senegal, and a helicopter borne laser detection survey over the KGP. Surveys of this nature allow oil and gas operators to observe methane emissions, compare them with anticipated emissions, and act on unexpected emissions sources. For example the KGP survey identified some unexpected sources which were addressed within 24 hours, and confirmed our confidence in the safe deployment of the technology to measure and validate LNG facility emissions.",
-      "end_line": 97,
-      "end_text": "Examples of our monitoring and measurement activities in 2025 include a drone-conveyed methane detection survey at the L\u00e9opold S\u00e9dar Senghor FPSO in Senegal, and a helicopter borne laser detection survey over the KGP. Surveys of this nature allow oil and gas operators to observe methane emissions, compare them with anticipated emissions, and act on unexpected emissions sources. For example the KGP survey identified some unexpected sources which were addressed within 24 hours, and confirmed our confidence in the safe deployment of the technology to measure and validate LNG facility emissions.",
-      "themes": [
         "MT.ghg_methodology"
       ],
       "evidence_role": "primary_statement"
@@ -1074,8 +1193,8 @@
       "id": "p12",
       "start_line": 111,
       "start_text": "Woodside uses carbon credits to offset gross equity Scope 1 and 2 GHG emissions that are above our net GHG emissions reduction target trajectory and to meet regulatory requirements in a given year.",
-      "end_line": 121,
-      "end_text": "Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.",
+      "end_line": 111,
+      "end_text": "Woodside uses carbon credits to offset gross equity Scope 1 and 2 GHG emissions that are above our net GHG emissions reduction target trajectory and to meet regulatory requirements in a given year.",
       "themes": [
         "MT.carbon_credits",
         "MT.targets"
@@ -1084,19 +1203,74 @@
     },
     {
       "id": "p13",
-      "start_line": 123,
-      "start_text": "In Australia, during 2025, Woodside entered into ACCU purchase agreements with third parties and continued to implement its multi-phase Native Reforestation Project which first started in 2020. Under the Native Reforestation Project, Woodside is developing ACCU Scheme projects on properties it owns in WA and New South Wales. In 2025, Woodside undertook its first year of planting in New South Wales of approximately 1,021 hectares of land and planted a further approximately 3,300 hectares of land in WA. As at 31 December 2025, the total area planted under the Native Reforestation Project in WA is around 16,500 hectares. $^{4}$",
-      "end_line": 127,
-      "end_text": "In relation to our 2025 equity Scope 1 and 2 GHG emissions, 1,283 kt $\\mathrm{C O_{2}}$ -e carbon credits were retired in order to meet our target of 5,334 kt $\\mathrm{C O_{2}}$ -e net equity Scope 1 and 2 GHG emissions. $^{5}$ We have published the project details in relation to the carbon credits retired for the 2025 emissions year on our website.",
+      "start_line": 113,
+      "start_text": "We prioritise abatement at facilities before we use carbon credits as offsets. For example our US $80/t CO$_{2}$-e (real terms 2024) carbon price is above the last quarterly reported daily volume weighted average spot price for generic ACCUs of A$ 36.60 approximately US$23.60). In addition, climate related emissions targets within the company scorecard do not include the use of offsets, which helps to focus Woodside's Executive Leadership Team on continued reduction of gross emissions at our operations.",
+      "end_line": 113,
+      "end_text": "We prioritise abatement at facilities before we use carbon credits as offsets. For example our US $80/t CO$_{2}$-e (real terms 2024) carbon price is above the last quarterly reported daily volume weighted average spot price for generic ACCUs of A$ 36.60 approximately US$23.60). In addition, climate related emissions targets within the company scorecard do not include the use of offsets, which helps to focus Woodside's Executive Leadership Team on continued reduction of gross emissions at our operations.",
       "themes": [
         "MT.carbon_credits",
-        "MT.targets",
-        "MT.target_performance"
+        "MT.targets"
       ],
       "evidence_role": "primary_statement"
     },
     {
       "id": "p14",
+      "start_line": 117,
+      "start_text": "As at 31 December 2025, Woodside continues to manage a portfolio of more than 20 million carbon credits sourced from projects registered under established carbon crediting schemes including the ACCU Scheme, Verra, Gold Standard and the Climate Action Reserve. $^{2,3}$",
+      "end_line": 117,
+      "end_text": "As at 31 December 2025, Woodside continues to manage a portfolio of more than 20 million carbon credits sourced from projects registered under established carbon crediting schemes including the ACCU Scheme, Verra, Gold Standard and the Climate Action Reserve. $^{2,3}$",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p15",
+      "start_line": 119,
+      "start_text": "In addition to using carbon credits registered under these established carbon crediting schemes, Woodside undertakes further due diligence based on available project, scheme and method information to inform its purchases, investments and retirements. This due diligence generally considers GHG integrity factors such as additionality and permanence; and environmental, social and governance factors such as human rights, social and local environmental impact and vintage (with vintage being only one of the factors in Woodside's integrity assessment of carbon credits acceptable for retirement).",
+      "end_line": 119,
+      "end_text": "In addition to using carbon credits registered under these established carbon crediting schemes, Woodside undertakes further due diligence based on available project, scheme and method information to inform its purchases, investments and retirements. This due diligence generally considers GHG integrity factors such as additionality and permanence; and environmental, social and governance factors such as human rights, social and local environmental impact and vintage (with vintage being only one of the factors in Woodside's integrity assessment of carbon credits acceptable for retirement).",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p16",
+      "start_line": 121,
+      "start_text": "Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.",
+      "end_line": 121,
+      "end_text": "Woodside currently uses a mix of avoidance (e.g. landfill gas capture or renewable energy) and removal type carbon credits (e.g. biosequestration such as reforestation), with the current approach seeking to increase the proportion of land-based, removal carbon credits over time.",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p17",
+      "start_line": 123,
+      "start_text": "In Australia, during 2025, Woodside entered into ACCU purchase agreements with third parties and continued to implement its multi-phase Native Reforestation Project which first started in 2020. Under the Native Reforestation Project, Woodside is developing ACCU Scheme projects on properties it owns in WA and New South Wales. In 2025, Woodside undertook its first year of planting in New South Wales of approximately 1,021 hectares of land and planted a further approximately 3,300 hectares of land in WA. As at 31 December 2025, the total area planted under the Native Reforestation Project in WA is around 16,500 hectares. $^{4}$",
+      "end_line": 125,
+      "end_text": "Woodside has also entered into further transactions in the voluntary carbon market. In Mexico, Woodside contracted to purchase up to two million carbon credits over a ten-year period commencing 2025 from a community-led tropical restoration and improved forest-management project. In Indonesia, Woodside is funding a community-based, phased mangrove restoration initiative project. Woodside is expected to receive up to 4.6 million credits over a 40 year period from this arrangement commencing in 2027.",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p18",
+      "start_line": 127,
+      "start_text": "In relation to our 2025 equity Scope 1 and 2 GHG emissions, 1,283 kt $\\mathrm{C O_{2}}$ -e carbon credits were retired in order to meet our target of 5,334 kt $\\mathrm{C O_{2}}$ -e net equity Scope 1 and 2 GHG emissions. $^{5}$ We have published the project details in relation to the carbon credits retired for the 2025 emissions year on our website.",
+      "end_line": 127,
+      "end_text": "In relation to our 2025 equity Scope 1 and 2 GHG emissions, 1,283 kt $\\mathrm{C O_{2}}$ -e carbon credits were retired in order to meet our target of 5,334 kt $\\mathrm{C O_{2}}$ -e net equity Scope 1 and 2 GHG emissions. $^{5}$ We have published the project details in relation to the carbon credits retired for the 2025 emissions year on our website.",
+      "themes": [
+        "MT.carbon_credits",
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p19",
       "start_line": 153,
       "start_text": "Our analysis of this expected demand is a driver for our recent LNG investments including the Scarborough Energy Project and Louisiana LNG, as well as our Beaumont New Ammonia project which started production in 2025 and is planning to commence the use of CCS in 2026. $^{1}$ Beaumont New Ammonia is expected to account for $2.35 billion (inclusive of final completion payment) of our$ 5 billion Scope 3 investment target, and 1.6 Mtpa of our 5 Mtpa Scope 3 emissions abatement target. $^{2}$ These targets measure our work to bring new lower carbon energy products and services to the market, and their potential impact upon our Scope 3 emissions intensity. $^{3,4}$",
       "end_line": 153,
@@ -1107,20 +1281,31 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p15",
-      "start_line": 923,
-      "start_text": "Climate-related metrics help Woodside's board, management and stakeholders understand how we are performing relative to the potential impacts of climate-related risks and opportunities over time. For Woodside, relevant metrics and the reason they are relevant are provided in the following table, along with 2025 performance data.Not all metrics have a target attached to them, although external benchmarks provide an indication of relative performance.",
-      "end_line": 923,
-      "end_text": "Climate-related metrics help Woodside's board, management and stakeholders understand how we are performing relative to the potential impacts of climate-related risks and opportunities over time. For Woodside, relevant metrics and the reason they are relevant are provided in the following table, along with 2025 performance data.Not all metrics have a target attached to them, although external benchmarks provide an indication of relative performance.",
+      "id": "p20",
+      "start_line": 458,
+      "start_text": "Woodside monitors and discloses its Scope 1 and 2 GHG per unit of production, and assesses that its performance compares favourably with oil and gas sector comparators. This performance positions Woodside to be able to meet regulatory requirements with lower cost or unanticipated disruption compared to having less efficient operations.",
+      "end_line": 458,
+      "end_text": "Woodside monitors and discloses its Scope 1 and 2 GHG per unit of production, and assesses that its performance compares favourably with oil and gas sector comparators. This performance positions Woodside to be able to meet regulatory requirements with lower cost or unanticipated disruption compared to having less efficient operations.",
       "themes": [
         "MT.other_metrics"
       ],
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p16",
-      "start_line": 925,
-      "start_text": "Additional data including prior year information is also provided in a sustainability data book section of our website at woodside.com.",
+      "id": "p21",
+      "start_line": 462,
+      "start_text": "Woodside holds an inventory of carbon credits that may be used to offset GHG emissions to meet regulatory requirements and corporate targets. Further information on the use of carbon credits as offsets is provided on page 70 of this report and in Section D.3 of the Financial Statements.",
+      "end_line": 462,
+      "end_text": "Woodside holds an inventory of carbon credits that may be used to offset GHG emissions to meet regulatory requirements and corporate targets. Further information on the use of carbon credits as offsets is provided on page 70 of this report and in Section D.3 of the Financial Statements.",
+      "themes": [
+        "MT.carbon_credits"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p22",
+      "start_line": 923,
+      "start_text": "Climate-related metrics help Woodside's board, management and stakeholders understand how we are performing relative to the potential impacts of climate-related risks and opportunities over time. For Woodside, relevant metrics and the reason they are relevant are provided in the following table, along with 2025 performance data.Not all metrics have a target attached to them, although external benchmarks provide an indication of relative performance.",
       "end_line": 925,
       "end_text": "Additional data including prior year information is also provided in a sustainability data book section of our website at woodside.com.",
       "themes": [
@@ -1129,11 +1314,11 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p17",
-      "start_line": 931,
-      "start_text": "- To reduce our net equity Scope 1 and 2 GHG emissions by 15% (in 2025) and 30% (in 2030) below the starting base, which is representative of our gross annual average Scope 1 and 2 emissions over the 2016-2020 period The 2025 target has now been successfully met. $^{1,2}$",
-      "end_line": 933,
-      "end_text": "- We have set two Scope 3 targets. The first is to invest US $5 billion in new energy products and lower-carbon services by year end 2030 (investment target).The second is to take FID on new energy products and lower-carbon services by year end 2030, with total abatement capacity of 5 Mtpa$ \\mathrm{C O_{2}} $-e (GHG emissions abatement target). The investment target tracks our work to develop these projects and bring them to market.The GHG emissions abatement target will track their potential to have an impact on customer GHG emissions.$ ^{3,4,5} $",
+      "id": "p23",
+      "start_line": 929,
+      "start_text": "Woodside has set the following targets:",
+      "end_line": 935,
+      "end_text": "The Board and Sustainability Committee regularly review our progress towards these targets. We also consider the need to adjust these targets in response to our progress, our prospects of successfully meeting them, or in response to external developments.",
       "themes": [
         "MT.targets",
         "MT.target_performance"
@@ -1141,18 +1326,7 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p18",
-      "start_line": 935,
-      "start_text": "The Board and Sustainability Committee regularly review our progress towards these targets. We also consider the need to adjust these targets in response to our progress, our prospects of successfully meeting them, or in response to external developments.",
-      "end_line": 935,
-      "end_text": "The Board and Sustainability Committee regularly review our progress towards these targets. We also consider the need to adjust these targets in response to our progress, our prospects of successfully meeting them, or in response to external developments.",
-      "themes": [
-        "MT.targets"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p19",
+      "id": "p24",
       "start_line": 937,
       "start_text": "Woodside's Australian facilities have obligations under the SGM which requires us to manage GHG emissions in excess of production-linked baselines. This can include the of use of ACCUs, SGM Credit Units (SMCs) or other compliance options available under the scheme. There were 609 thousand ACCUs surrendered against Woodside's 2025 equity Scope 1 GHG emissions to meet SGM obligations. When offsets are surrendered against Woodside's equity Scope 1 GHG emissions to comply with regulatory obligations, those offsets also contribute to progress toward our net equity Scope 1 and 2 emissions reduction targets.",
       "end_line": 937,
@@ -1164,9 +1338,20 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p20",
-      "start_line": 941,
-      "start_text": "Woodside routinely discusses its approach and performance in relation to targets with stakeholders, including investors. There is no single view of whether or how Woodside should update its approach,and on some topics different investors hold opposing views. It is the role of the Board to consider these perspectives along with its own experience, knowledge and access to expertise,and to adopt a direction that is in the interests of the company and its shareholders as a whole.",
+      "id": "p25",
+      "start_line": 943,
+      "start_text": "Some investors have asked Woodside if and when it will consider introducing a further target for Scope 1 and 2 GHG emissions, for example in the period to 2035. During late 2025 many national governments including Australia updated their Nationally Determined Contributions (NDCs) to the Paris Agreement, to include targets for 2035 or later. These updated NDCs and associated policy implementation measures such as the Australian SGM are being reviewed by Woodside for their potential impact on our own climate plans, including whether any additional targets in excess of regulatory requirements are suitable, and if so what form they might take. This review is expected to continue into 2026.",
+      "end_line": 945,
+      "end_text": "Some investors have asked Woodside to consider whether its \"aspiration\" to net zero Scope 1 and 2 equity GHG emissions by 2050 or sooner could be expressed more strongly as a \"target\", \"aim\" or \"goal\". Woodside's use of the phrase \"aspiration\" should not be taken as an equivocation as to the desirability of achieving net zero GHG emissions. Rather, it is intended to communicate that the company recognises that both it, and the world as a whole, face significant challenges in achieving net zero by 2050. Woodside's view is that this should be reflected, particularly in forward looking statements, to avoid misleading investors and other stakeholders as to the nature of the challenge and the current definition of plans to address it over the period to 2050.",
+      "themes": [
+        "MT.targets"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p26",
+      "start_line": 947,
+      "start_text": "Some investors have asked Woodside to adopt a target to address Scope 3 GHG emissions. Woodside has a strategic intent to develop new energy products and lower carbon services, in addition to LNG, that can allow customers to use energy with fewer GHG emissions (Woodside Scope 3). The pace at which demand for these products and lower-carbon services will emerge remains uncertain. Investors also provide feedback about the need to balance the pursuit of these investments with the achievement of financial returns. Therefore Woodside has set targets that reflect its current contribution to developing them within its capital allocation framework, in respect of the level of capital investment it is targeting and the potential impact of such investments upon enabling customers to avoid or reduce their GHG emissions.",
       "end_line": 947,
       "end_text": "Some investors have asked Woodside to adopt a target to address Scope 3 GHG emissions. Woodside has a strategic intent to develop new energy products and lower carbon services, in addition to LNG, that can allow customers to use energy with fewer GHG emissions (Woodside Scope 3). The pace at which demand for these products and lower-carbon services will emerge remains uncertain. Investors also provide feedback about the need to balance the pursuit of these investments with the achievement of financial returns. Therefore Woodside has set targets that reflect its current contribution to developing them within its capital allocation framework, in respect of the level of capital investment it is targeting and the potential impact of such investments upon enabling customers to avoid or reduce their GHG emissions.",
       "themes": [
@@ -1175,31 +1360,20 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p21",
+      "id": "p27",
       "start_line": 955,
-      "start_text": "This is a measure of our total net equity Scope 1 and 2 GHG emissions i.e. those that arise as a consequence of operating our facilities, adjusted for the use of carbon credits as offsets. It is our primary measure of the GHG emissions impact of our operations. This measure is an absolute volume and does not adjust for production.",
-      "end_line": 955,
-      "end_text": "This is a measure of our total net equity Scope 1 and 2 GHG emissions i.e. those that arise as a consequence of operating our facilities, adjusted for the use of carbon credits as offsets. It is our primary measure of the GHG emissions impact of our operations. This measure is an absolute volume and does not adjust for production.",
-      "themes": [
-        "MT.ghg_emissions",
-        "MT.other_metrics"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p22",
-      "start_line": 957,
-      "start_text": "Reduce by 15% (year to 31 Dec 2025) and 30% (year to 31 Dec 2030) below 2016-2020 gross annual average $^{1}$",
+      "start_text": "This is a measure of our total net equity Scope 1 and 2 GHG emissions i.e. those that arise as a consequence of operating our facilities, adjusted for the use of carbon credits as offsets. It is our primary measure of the GHG emissions impact of our operations. This measure is an absolute volume and does not adjust for production volumes.",
       "end_line": 959,
       "end_text": "15% below 2016-2020 gross annual average $^{1}$",
       "themes": [
+        "MT.other_metrics",
         "MT.targets",
         "MT.target_performance"
       ],
       "evidence_role": "table"
     },
     {
-      "id": "p23",
+      "id": "p28",
       "start_line": 961,
       "start_text": "## Gross equity Scope 1 and 2 GHG emissions (AASB S2 metric)",
       "end_line": 969,
@@ -1210,7 +1384,7 @@
       "evidence_role": "table"
     },
     {
-      "id": "p24",
+      "id": "p29",
       "start_line": 971,
       "start_text": "## Gross equity Scope 1 and 2 GHG emissions intensity",
       "end_line": 983,
@@ -1222,44 +1396,43 @@
       "evidence_role": "table"
     },
     {
-      "id": "p25",
+      "id": "p30",
       "start_line": 985,
       "start_text": "## Methane emissions intensity",
       "end_line": 993,
       "end_text": "0. 11% $\\mathrm{S m^{3}} / \\mathrm{S m^{3}}$ marketed gas",
       "themes": [
         "MT.other_metrics",
+        "MT.targets",
         "MT.target_performance"
       ],
       "evidence_role": "table"
     },
     {
-      "id": "p26",
+      "id": "p31",
       "start_line": 995,
       "start_text": "## Scope 1,2 and 3 GHG emissions (life cycle) intensity",
       "end_line": 1005,
       "end_text": "66. 5 g $\\mathrm{C O_{2}-e} / \\mathrm{M J}$",
       "themes": [
-        "MT.other_metrics",
-        "MT.target_performance"
-      ],
-      "evidence_role": "table"
-    },
-    {
-      "id": "p27",
-      "start_line": 1007,
-      "start_text": "## Portfolio diversification",
-      "end_line": 1021,
-      "end_text": "Potential for 1.6 Mtpa $\\mathrm{C O_{2}-$ e abatement capacity from Beaumont New Ammonia Project Phase $1^{8}$",
-      "themes": [
-        "MT.targets",
-        "MT.target_performance",
         "MT.other_metrics"
       ],
       "evidence_role": "table"
     },
     {
-      "id": "p28",
+      "id": "p32",
+      "start_line": 1007,
+      "start_text": "## Portfolio diversification",
+      "end_line": 1021,
+      "end_text": "Potential for 1.6 Mtpa $\\mathrm{C O_{2}}-$ e abatement capacity from Beaumont New Ammonia Project Phase $1^{8}$",
+      "themes": [
+        "MT.targets",
+        "MT.target_performance"
+      ],
+      "evidence_role": "table"
+    },
+    {
+      "id": "p33",
       "start_line": 1037,
       "start_text": "Woodside is reporting under AASB S2, for the first time in the annual reporting period ended 31 December 2025 and has exercised the relief available with respect to the provision of comparative information and the disclosure of Scope 3 GHG emissions. Woodside voluntarily discloses its 2025 Scope 3 emissions under its existing Greenhouse Gas Protocol (GHG Protocol) aligned methodology in the data table on our website.",
       "end_line": 1037,
@@ -1271,30 +1444,40 @@
       "evidence_role": "relief_or_exemption"
     },
     {
-      "id": "p29",
+      "id": "p34",
       "start_line": 1105,
       "start_text": "Woodside measures and discloses its GHG emissions in accordance with the GHG Protocol and AASB S2.",
-      "end_line": 1111,
-      "end_text": "Consistent with AASB S2 (29(a)(iv)) Woodside has considered disclosing relevant information on its Scope 1 and 2 GHG emissions disaggregated between the consolidated accounting group and other investees. Entities within the consolidated accounting group include those with ownership of all of Woodside producing assets, projects and developments, such that they represent all of Woodside's Scope 1 and Scope 2 GHG emissions. There are no material Scope 1 or Scope 2 GHG emissions associated with other investees excluded from the consolidated accounting group.",
-      "themes": [
-        "MT.ghg_methodology",
-        "MT.ghg_emissions"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p30",
-      "start_line": 1117,
-      "start_text": "Woodside estimates Scope 1 GHG emissions using the emissions factors and methodologies that best represent our activities in accordance with the relevant reporting regulations in the jurisdiction where the GHG emissions occur. This includes use of the NGER Measurement Determination in Australia and the EPA Greenhouse Gas Reporting Program (GHGRP) in the US. NGER Measurement Determination emissions factors and methodologies have been used to measure GHG emissions for operations in jurisdictions where regulations do not yet exist.",
-      "end_line": 1125,
-      "end_text": "Woodside aggregates GHG emissions into $\\mathrm{C O_{2}} equivalent values using global warming potentials (GWP) based on a 100-year time horizon for the IPCC Assessment Report 5 as used within the NGER and GHGRP schemes.",
+      "end_line": 1109,
+      "end_text": "Woodside's equity GHG emissions include GHG emissions from non-operated ventures where Woodside has an economic interest. Where GHG emissions information has been provided by the operators of these facilities it has been used directly. Where data is not available estimates have been used based on extrapolation of historic data or from the performance of analogue facilities where historical data is also not available.",
       "themes": [
         "MT.ghg_methodology"
       ],
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p31",
+      "id": "p35",
+      "start_line": 1111,
+      "start_text": "Consistent with AASB S2 (29(a)(iv)) Woodside has considered disclosing relevant information on its Scope 1 and 2 GHG emissions disaggregated between the consolidated accounting group and other investees. Entities within the consolidated accounting group include those with ownership of all of Woodside producing assets, projects and developments, such that they represent all of Woodside's Scope 1 and Scope 2 GHG emissions. There are no material Scope 1 or Scope 2 GHG emissions associated with other investees excluded from the consolidated accounting group.",
+      "end_line": 1111,
+      "end_text": "Consistent with AASB S2 (29(a)(iv)) Woodside has considered disclosing relevant information on its Scope 1 and 2 GHG emissions disaggregated between the consolidated accounting group and other investees. Entities within the consolidated accounting group include those with ownership of all of Woodside producing assets, projects and developments, such that they represent all of Woodside's Scope 1 and Scope 2 GHG emissions. There are no material Scope 1 or Scope 2 GHG emissions associated with other investees excluded from the consolidated accounting group.",
+      "themes": [
+        "MT.ghg_emissions"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p36",
+      "start_line": 1117,
+      "start_text": "Woodside estimates Scope 1 GHG emissions using the emissions factors and methodologies that best represent our activities in accordance with the relevant reporting regulations in the jurisdiction where the GHG emissions occur. This includes use of the NGER Measurement Determination in Australia and the EPA Greenhouse Gas Reporting Program (GHGRP) in the US. NGER Measurement Determination emissions factors and methodologies have been used to measure GHG emissions for operations in jurisdictions where regulations do not yet exist.",
+      "end_line": 1125,
+      "end_text": "Woodside aggregates GHG emissions into $\\mathrm{C O_{2}}$ equivalent values using global warming potentials (GWP) based on a 100-year time horizon for the IPCC Assessment Report 5 as used within the NGER and GHGRP schemes.",
+      "themes": [
+        "MT.ghg_methodology"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p37",
       "start_line": 1129,
       "start_text": "No material changes were made to Woodside's Scope 1 GHG emissions measurement approach, inputs and assumptions during the reporting period.",
       "end_line": 1133,
@@ -1305,7 +1488,7 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p32",
+      "id": "p38",
       "start_line": 1137,
       "start_text": "Woodside utilises certified carbon credits to offset equity Scope 1 and 2 GHG emissions that are above our targets in a given year, after design out and operate out measures have been taken. Woodside's portfolio of carbon credits enables our base business to manage the price risk associated with regulations and our corporate net equity Scope 1 and 2 GHG emissions targets. $^{1}$ This includes retirement of carbon credits subsequent to the period against Woodside's 2025 equity Scope 1 GHG emissions.",
       "end_line": 1139,
@@ -1316,11 +1499,11 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p33",
+      "id": "p39",
       "start_line": 1143,
       "start_text": "Woodside has stated targets to reduce Scope 1 and Scope 2 net equity GHG emissions by 15% by 2025 and by 30% by 2030 relative to a starting base of 6.27 Mt $\\mathrm{C O_{2}}$ -e which is representative of the portfolio gross annual average equity Scope 1 and 2 GHG emissions over 2016-2020.The starting base has been adjusted for the merger between Woodside and BHP Group's Petroleum business (completed on 1 June 2022) which increased the starting base from 3.59 Mt $\\mathrm{C O_{2}}$ -e to 6.32 Mt $\\mathrm{C O_{2}}$ -e and for the divestment of the Greater Angostura assets completed on 11 July 2025) which subsequently reduced it from 6.32 Mt $\\mathrm{C O_{2}}$ -e to 6.27 Mt $\\mathrm{C O_{2}}$ -e.",
-      "end_line": 1155,
-      "end_text": "Targets were not derived using the sector-specific absolute reduction method (also known as \"sectoral decarbonisation approach\"). Targets have not been validated by a third party.",
+      "end_line": 1145,
+      "end_text": "Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.",
       "themes": [
         "MT.targets",
         "MT.carbon_credits"
@@ -1328,13 +1511,13 @@
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p34",
-      "start_line": 1145,
-      "start_text": "Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.",
-      "end_line": 1145,
-      "end_text": "Woodside prioritises reducing GHG emissions through design and operations and subsequently utilises its portfolio of certified carbon credits to meet these regulatory obligations and voluntary targets having regard to its internal carbon price of US $80/t$ CO_{2}-e.",
+      "id": "p40",
+      "start_line": 1153,
+      "start_text": "Woodside's net equity Scope 1 and Scope 2 GHG emissions targets are not accompanied by an associated gross equity GHG emissions target however Woodside routinely establishes an annual gross equity Scope 1 and Scope 2 GHG emissions target for internal management purposes, including to inform executive and employee remuneration.",
+      "end_line": 1155,
+      "end_text": "Targets were not derived using the sector-specific absolute reduction method (also known as \"sectoral decarbonisation approach\"). Targets have not been validated by a third party.",
       "themes": [
-        "MT.carbon_credits"
+        "MT.targets"
       ],
       "evidence_role": "primary_statement"
     }
@@ -1347,7 +1530,7 @@
         {
           "n": 1,
           "status": "present",
-          "line": 14
+          "line": 1037
         },
         {
           "n": 2,
@@ -1355,17 +1538,17 @@
           "line": 1111
         }
       ],
-      "note": "The packet reports gross equity Scope 1 (6,602 kt CO2-e at line 969) and Scope 2 (14 kt CO2-e at line 973) absolute figures, and states that other investees have no material emissions (line 1111). However, it does not contain a Scope 3 absolute gross figure. At line 1037 the packet simultaneously claims first-time adoption relief for Scope 3 disclosure and points the reader to a website data table for the Scope 3 figure. Under the rubric\u2019s precedence rule the last matching case applies: a relief claimed together with a pointer to the excused figure results in partially_disclosed because the packet has told the reader the number exists and withheld it (see worked case R1). Essential 1 is therefore missing the Scope 3 absolute gross figure.",
+      "note": "The packet claims transition relief for Scope 3 GHG emissions at line 1037 while also pointing the reader to a website data table for the Scope 3 figure. Per the coverage rubric precedence rule and worked case R1 (relief claimed and a pointer to the excused figure), the correct outcome is partially_located, not located. Scope 1 and Scope 2 absolute gross figures are present (lines 14, 969) and the consolidated-group/other-investee split is addressed (line 1111), but the Scope 3 absolute gross figure is pointed to yet withheld from the packet.",
       "supporting_proposals": [
         "p2",
         "p7",
-        "p23",
         "p28",
-        "p29"
+        "p33",
+        "p35"
       ],
-      "outcome": "partially_disclosed",
-      "superseded_note": "Gross equity Scope 1 and 2 totals are reported, but the packet does not report a Scope 3 total in its own content; Scope 3 is held out as covered via a website pointer at line 1037, and relief for Scope 3 is also claimed there. Location-based Scope 2 is stated at line 1131. The group/investee statement says other investees have no material Scope 1 or 2 emissions.",
-      "outcome_changed_from": "disclosed"
+      "outcome": "partially_located",
+      "superseded_note": "Gross equity Scope 1 and 2 values and annual history are reported; Scope 3 emissions are explicitly pointed to a website data table under a claimed transition relief. Scope 1 and 2 are described as represented by consolidated-group entities, with no material emissions from excluded other investees. No Scope 3 quantity is printed in this packet.",
+      "outcome_changed_from": "located"
     },
     {
       "theme": "MT.ghg_methodology",
@@ -1382,21 +1565,21 @@
           "line": 1107
         }
       ],
-      "note": "GHG Protocol and AASB S2 are named, with equity share as organisational boundary. Scope-specific methods, factors, inputs, assumptions and no-material-change statements are described. Scope 3 emissions are pointed to a website data table under the stated relief.",
+      "note": "GHG Protocol/AASB S2 measurement is named; the equity-share organisational boundary and non-operated venture treatment, estimates, jurisdictional methods and Scope 1/2 inputs are described. Scope 3 emissions are said to use GHG Protocol-aligned methodology, with the Scope 3 figure in the referenced website table.",
       "supporting_proposals": [
         "p10",
         "p11",
-        "p28",
-        "p29",
-        "p30",
-        "p31"
+        "p33",
+        "p34",
+        "p36",
+        "p37"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.financed_emissions",
       "packet_status": "out_of_scope",
-      "note": "The packet describes Woodside's oil and gas operations and does not indicate asset-management, commercial-banking or insurance activities.",
+      "note": "Woodside is presented as an energy company with producing oil, gas and new-energy assets; the packet does not describe asset-management, commercial-banking or insurance activities.",
       "supporting_proposals": [],
       "outcome": "not_applicable"
     },
@@ -1417,12 +1600,12 @@
         {
           "n": 3,
           "status": "present",
-          "line": 933
+          "line": 931
         },
         {
           "n": 4,
           "status": "present",
-          "line": 933
+          "line": 931
         },
         {
           "n": 5,
@@ -1437,28 +1620,31 @@
         {
           "n": 7,
           "status": "present",
-          "line": 931
+          "line": 1137
         }
       ],
-      "note": "The packet states net equity Scope 1 and 2 emissions-reduction targets at lines 931 and 1141. At line 1153, however, it explicitly confirms: 'Woodside\u2019s net equity Scope 1 and 2 GHG emissions targets are not accompanied by an associated gross equity GHG emissions target'. Essential 7 (gross-or-net basis) requires that a target stated on a net basis also have its associated gross target stated in the packet. The absence of that gross companion target means essential 7 is missing.",
+      "note": "Essential 7 (gross-or-net basis requiring the associated gross target to be stated for any net emissions target) is not satisfied. The packet explicitly states at line 1153 that the net equity Scope 1 and 2 GHG emissions targets 'are not accompanied by an associated gross equity GHG emissions target'. Although an internal annual gross target is mentioned as existing for management purposes, the packet does not state the associated gross target that corresponds to the disclosed net target, and indeed disclaims that one exists. The current outcome incorrectly marks essential 7 present at line 1137, which only describes carbon credit use (demonstrating the net basis) but does not state the associated gross target. Proposal p40 (line 1153) directly contradicts the claim that essential 7 is present.",
       "supporting_proposals": [
         "p1",
         "p5",
         "p6",
-        "p10",
+        "p11",
         "p12",
         "p13",
-        "p14",
-        "p17",
         "p18",
-        "p20",
-        "p22",
+        "p19",
+        "p23",
+        "p25",
+        "p26",
         "p27",
-        "p33"
+        "p30",
+        "p32",
+        "p39",
+        "p40"
       ],
-      "outcome": "partially_disclosed",
-      "superseded_note": "The packet states net equity Scope 1 and 2 emissions-reduction targets for 2025 and 2030, an operated-asset methane intensity ceiling through 2029, and Scope 3 investment and abatement-capacity targets through 2030. The 2025 emissions target's performance is reported. Scope 3 emissions abatement capacity is not a quantity-of-emissions target, so the absolute/intensity and gross/net essentials do not apply to that target. Target coverage includes metric, objective, activity, period, baseline where applicable, and emissions-target basis; details of the Scope 3 target's baseline are inapplicable because it is a capacity/build target.",
-      "outcome_changed_from": "disclosed"
+      "outcome": "partially_located",
+      "superseded_note": "The packet states net Scope 1 and 2 reductions for 2025 and 2030 against a 2016\u20132020 baseline, operated-asset methane intensity maintenance, and Scope 3 investment/FID-abatement-capacity targets through 2030. Credits are used toward the net emissions target; internal scorecard targets exclude offsets, and the stated net targets lack an associated gross target. Other emissions targets' net/gross basis and details are not consistently specified.",
+      "outcome_changed_from": "located"
     },
     {
       "theme": "MT.target_performance",
@@ -1470,21 +1656,23 @@
           "line": 12
         }
       ],
-      "note": "Reported performance includes delivery of the 2025 emissions-reduction target, progress against the investment target, and quantified metric performance/comparisons. The packet also reports the 2025 methane-intensity result.",
+      "note": "Performance and trend information includes achievement of the 2025 emissions target, annual gross emissions and intensity movements, methane intensity performance, and Scope 3 investment/abatement progress.",
       "supporting_proposals": [
         "p1",
+        "p2",
         "p3",
         "p4",
         "p6",
-        "p13",
-        "p17",
-        "p22",
-        "p24",
-        "p25",
-        "p26",
-        "p27"
+        "p7",
+        "p8",
+        "p11",
+        "p23",
+        "p27",
+        "p29",
+        "p30",
+        "p32"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.carbon_credits",
@@ -1498,20 +1686,26 @@
         {
           "n": 2,
           "status": "present",
-          "line": 121
+          "line": 117
         }
       ],
-      "note": "The packet describes credit use for targets and compliance, reports 1,283 kt retired for the 2025 target, names crediting schemes, and distinguishes avoidance from removal credits. It also describes integrity due diligence, including additionality and permanence. Retired-project details are pointed to the website.",
+      "note": "Credit use is quantified, including 1,283 kt retired for the 2025 net Scope 1 and 2 target and a portfolio exceeding 20 million credits. Schemes and avoidance/removal types are identified; due diligence discusses additionality, permanence and related integrity factors. Retired-project details are pointed to the website.",
       "supporting_proposals": [
+        "p1",
         "p4",
         "p12",
         "p13",
-        "p19",
-        "p32",
-        "p33",
-        "p34"
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p21",
+        "p24",
+        "p38",
+        "p39"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.other_metrics",
@@ -1528,42 +1722,47 @@
           "line": 977
         }
       ],
-      "note": "Quantified climate-related metrics include emissions intensity, methane intensity, lifecycle intensity, and portfolio diversification measures. The packet gives definitions or stated relevance/rationale for these metrics. Prior-year data is also pointed to on the website.",
+      "note": "Quantified entity climate metrics include gross Scope 1/2 emissions intensity, methane intensity, life-cycle intensity and portfolio diversification. The packet defines the gross emissions intensity measure and explains its purpose; other metric descriptions and benchmark rationale are also provided. Additional prior-year data is pointed to the website.",
       "supporting_proposals": [
         "p3",
+        "p7",
         "p8",
         "p9",
-        "p10",
-        "p15",
-        "p16",
-        "p24",
-        "p25",
-        "p26",
-        "p27"
+        "p20",
+        "p22",
+        "p27",
+        "p29",
+        "p30",
+        "p31"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     }
   ],
   "candidate_cross_references": [
     {
       "theme": "MT.ghg_emissions",
       "line": 1037,
-      "refers_to": "the data table on Woodside's website containing 2025 Scope 3 emissions"
+      "refers_to": "the data table on Woodside's website containing voluntarily disclosed 2025 Scope 3 emissions"
     },
     {
       "theme": "MT.carbon_credits",
       "line": 127,
-      "refers_to": "project details for carbon credits retired for the 2025 emissions year on Woodside's website"
+      "refers_to": "Woodside's website for project details relating to carbon credits retired for the 2025 emissions year"
     },
     {
       "theme": "MT.other_metrics",
       "line": 925,
-      "refers_to": "a sustainability data book section of Woodside's website containing additional data including prior-year information"
+      "refers_to": "the sustainability data book section of Woodside's website for additional data including prior-year information"
     },
     {
       "theme": "MT.carbon_credits",
       "line": 462,
       "refers_to": "page 70 of this report and Section D.3 of the Financial Statements for further information on carbon credits as offsets"
+    },
+    {
+      "theme": "MT.ghg_emissions",
+      "line": 1037,
+      "refers_to": "Scope 3 emissions data table on Woodside website"
     }
   ]
 }

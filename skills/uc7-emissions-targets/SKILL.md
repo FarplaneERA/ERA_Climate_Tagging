@@ -174,4 +174,4 @@ The harness records that as a failure, which is the correct outcome (UC-7 §6).
 
 Read `references/extensions.md` — worked examples for the cases known to cause mistakes:
 duplicate figures, aggregate-versus-itemised emissions, net-versus-gross targets,
-not-applicable versus not-disclosed for financed emissions, and more.
+not-applicable versus not-located for financed emissions, and more.

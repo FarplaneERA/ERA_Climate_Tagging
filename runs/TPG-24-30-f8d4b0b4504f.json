@@ -24,6 +24,7 @@
       "end_text": "TPG Telecom discloses its climate-related metrics through this report and within the notes to the climate statements, located on the Investor Relations section of our website. Calculation methodologies and definitions of relevant terms can be found in the notes to the climate statements.",
       "themes": [
         "MT.ghg_methodology",
+        "MT.targets",
         "MT.other_metrics"
       ],
       "evidence_role": "primary_statement"
@@ -105,7 +106,8 @@
       "end_line": 181,
       "end_text": "- committed to reaching net zero GHG emissions across our value chain by 2050.",
       "themes": [
-        "MT.targets"
+        "MT.targets",
+        "MT.carbon_credits"
       ],
       "evidence_role": "primary_statement"
     },
@@ -182,8 +184,8 @@
       "end_line": 199,
       "end_text": "We do not currently intend to use carbon offsets to meet our science-based targets. However, under the SBTi Corporate Net-Zero Standard, up to 10 per cent of residual emissions may be neutralised through high-quality carbon credits to achieve our net-zero target in 2050.",
       "themes": [
-        "MT.carbon_credits",
-        "MT.targets"
+        "MT.targets",
+        "MT.carbon_credits"
       ],
       "evidence_role": "primary_statement"
     },
@@ -194,122 +196,117 @@
       "end_line": 203,
       "end_text": "- Emissions from our customers using the products and services we provide.",
       "themes": [
-        "MT.ghg_emissions",
-        "MT.targets"
+        "MT.ghg_emissions"
       ],
       "evidence_role": "primary_statement"
     },
     {
       "id": "p17",
-      "start_line": 205,
-      "start_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
-      "end_line": 205,
-      "end_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
-      "themes": [
-        "MT.targets"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p18",
       "start_line": 211,
       "start_text": "The below table shows the progress made to date against the emissions reduction targets.",
-      "end_line": 211,
-      "end_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "end_line": 226,
+      "end_text": "Note: Detailed calculation methodology can be found within the notes to the climate statements, located on the Investor Relations section of our website.",
       "themes": [
+        "MT.ghg_emissions",
+        "MT.ghg_methodology",
+        "MT.targets",
         "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p19",
-      "start_line": 213,
-      "start_text": "Energy (TJ) and GHG emissions $\\mathrm{(k t C O_{2}-e)}$",
-      "end_line": 226,
-      "end_text": "Note: Detailed calculation methodology can be found within the notes to the climate statements, located on the Investor Relations section of our website.",
+      "id": "p18",
+      "start_line": 216,
+      "start_text": "| CATEGORY | 2025 | 2024 | 2021(BASE YEAR) |",
+      "end_line": 223,
+      "end_text": "| Scope 3 emissions3,4 | 1,122.4 | 1,217.5 | 1,327.9 |",
       "themes": [
         "MT.ghg_emissions",
-        "MT.target_performance",
-        "MT.ghg_methodology"
+        "MT.targets",
+        "MT.target_performance"
       ],
       "evidence_role": "table"
     },
     {
-      "id": "p20",
+      "id": "p19",
       "start_line": 228,
       "start_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
       "end_line": 228,
       "end_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
       "themes": [
-        "MT.ghg_emissions"
+        "MT.ghg_methodology"
       ],
       "evidence_role": "footnote"
     },
     {
-      "id": "p21",
+      "id": "p20",
       "start_line": 230,
       "start_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
       "end_line": 230,
       "end_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
       "themes": [
         "MT.ghg_emissions",
+        "MT.targets",
         "MT.target_performance"
       ],
       "evidence_role": "footnote"
     },
     {
-      "id": "p22",
+      "id": "p21",
       "start_line": 232,
       "start_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
       "end_line": 232,
       "end_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
       "themes": [
-        "MT.ghg_emissions"
+        "MT.ghg_methodology",
+        "UC-9"
       ],
       "evidence_role": "footnote"
     },
     {
-      "id": "p23",
+      "id": "p22",
       "start_line": 234,
       "start_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
       "end_line": 234,
       "end_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
       "themes": [
+        "MT.ghg_emissions",
         "MT.ghg_methodology",
-        "MT.ghg_emissions"
+        "UC-9"
       ],
       "evidence_role": "relief_or_exemption"
     },
     {
-      "id": "p24",
+      "id": "p23",
       "start_line": 236,
       "start_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
       "end_line": 236,
       "end_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
       "themes": [
-        "MT.other_metrics",
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p24",
+      "start_line": 238,
+      "start_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "end_line": 238,
+      "end_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "themes": [
+        "MT.ghg_emissions",
         "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
     },
     {
       "id": "p25",
-      "start_line": 238,
-      "start_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
-      "end_line": 238,
-      "end_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
-      "themes": [
-        "MT.target_performance"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p26",
       "start_line": 240,
       "start_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
       "end_line": 240,
       "end_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
       "themes": [
+        "MT.ghg_emissions",
         "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
@@ -445,28 +442,20 @@
       "id": "p16"
     },
     {
-      "start_line": 205,
-      "end_line": 205,
+      "start_line": 211,
+      "end_line": 226,
       "verified": true,
-      "actual_start_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
-      "actual_end_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
+      "actual_start_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "actual_end_text": "Note: Detailed calculation methodology can be found within the notes to the climate statements, located on the Investor Relations section of our website.",
       "id": "p17"
     },
     {
-      "start_line": 211,
-      "end_line": 211,
+      "start_line": 216,
+      "end_line": 223,
       "verified": true,
-      "actual_start_text": "The below table shows the progress made to date against the emissions reduction targets.",
-      "actual_end_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "actual_start_text": "| CATEGORY | 2025 | 2024 | 2021(BASE YEAR) |",
+      "actual_end_text": "| Scope 3 emissions3,4 | 1,122.4 | 1,217.5 | 1,327.9 |",
       "id": "p18"
-    },
-    {
-      "start_line": 213,
-      "end_line": 226,
-      "verified": true,
-      "actual_start_text": "Energy (TJ) and GHG emissions $\\mathrm{(k t C O_{2}-e)}$",
-      "actual_end_text": "Note: Detailed calculation methodology can be found within the notes to the climate statements, located on the Investor Relations section of our website.",
-      "id": "p19"
     },
     {
       "start_line": 228,
@@ -474,7 +463,7 @@
       "verified": true,
       "actual_start_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
       "actual_end_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
-      "id": "p20"
+      "id": "p19"
     },
     {
       "start_line": 230,
@@ -482,7 +471,7 @@
       "verified": true,
       "actual_start_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
       "actual_end_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
-      "id": "p21"
+      "id": "p20"
     },
     {
       "start_line": 232,
@@ -490,7 +479,7 @@
       "verified": true,
       "actual_start_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
       "actual_end_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
-      "id": "p22"
+      "id": "p21"
     },
     {
       "start_line": 234,
@@ -498,7 +487,7 @@
       "verified": true,
       "actual_start_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
       "actual_end_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
-      "id": "p23"
+      "id": "p22"
     },
     {
       "start_line": 236,
@@ -506,7 +495,7 @@
       "verified": true,
       "actual_start_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
       "actual_end_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
-      "id": "p24"
+      "id": "p23"
     },
     {
       "start_line": 238,
@@ -514,7 +503,7 @@
       "verified": true,
       "actual_start_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
       "actual_end_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
-      "id": "p25"
+      "id": "p24"
     },
     {
       "start_line": 240,
@@ -522,11 +511,11 @@
       "verified": true,
       "actual_start_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
       "actual_end_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
-      "id": "p26"
+      "id": "p25"
     }
   ],
   "citation_corrections": [
-    "p19"
+    "p18"
   ],
   "coverage": [
     {
@@ -535,25 +524,26 @@
       "essentials": [
         {
           "n": 1,
-          "status": "present",
-          "line": 219
+          "status": "excused_by_relief",
+          "line": 234
         },
         {
           "n": 2,
           "status": "absent"
         }
       ],
-      "note": "The table reports Scope 1, location- and market-based Scope 2, and Scope 3 emissions for 2025, 2024 and the 2021 base year. Group versus other-investee split for Scopes 1 and 2 is not stated. Scope 3 transition relief is claimed at line 234.",
+      "note": "The emissions table reports Scope 1 and Scope 2 (location- and market-based) and Scope 3 totals, with FY25, FY24 and base-year figures. Scope 3 is expressly covered by the C4 transition relief. The packet does not state a consolidated-group versus other-investee split for Scope 1 and Scope 2. Scope 3 profile details are also given.",
       "supporting_proposals": [
         "p14",
         "p16",
-        "p19",
+        "p17",
+        "p18",
         "p20",
-        "p21",
         "p22",
-        "p23"
+        "p24",
+        "p25"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         2
       ]
@@ -572,13 +562,15 @@
           "status": "absent"
         }
       ],
-      "note": "Calculation methodology is pointed to in the notes, and Scope 3 methodology is stated to remain the same as prior years under the claimed transition relief. The measurement basis/standard actually used and the general boundary are not otherwise specified in this packet.",
+      "note": "The calculation methodology is pointed to in the climate-statement notes; no measurement basis or general emissions boundary is described in this packet. Scope 3's stated C4 relief applies to preparation in accordance with AASB S2, but this packet does not provide a Scope 1/2 measurement basis.",
       "supporting_proposals": [
         "p1",
+        "p17",
         "p19",
-        "p23"
+        "p21",
+        "p22"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         1,
         2
@@ -587,7 +579,7 @@
     {
       "theme": "MT.financed_emissions",
       "packet_status": "out_of_scope",
-      "note": "The packet identifies TPG Telecom as a telecommunications company, not an asset manager, commercial bank or insurer.",
+      "note": "The packet identifies TPG Telecom as a telecommunications company; financed-emissions disclosures for asset managers, commercial banks and insurers are outside the theme's scope.",
       "supporting_proposals": [],
       "outcome": "not_applicable"
     },
@@ -631,7 +623,7 @@
           "line": 199
         }
       ],
-      "note": "The packet states group-wide renewable electricity and GHG targets, including scope, objective, endpoints and base year for emissions-reduction targets. The net-zero target is stated, and line 199 says carbon offsets are not currently intended for the science-based targets while allowing possible credits for residual emissions toward the 2050 net-zero target.",
+      "note": "The packet describes renewable-electricity and GHG targets, including group-wide net-zero and interim emissions reductions. The emissions reductions are absolute, with scopes, objectives, periods and baselines stated. It says no offsets are currently intended for science-based targets; the separately stated possible neutralisation of residual emissions is a capped allowance for the net-zero target.",
       "supporting_proposals": [
         "p2",
         "p3",
@@ -645,9 +637,12 @@
         "p11",
         "p12",
         "p13",
-        "p15"
+        "p15",
+        "p17",
+        "p18",
+        "p20"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.target_performance",
@@ -656,22 +651,22 @@
         {
           "n": 1,
           "status": "present",
-          "line": 211
+          "line": 169
         }
       ],
-      "note": "The packet reports renewable electricity target achievement and emissions figures over multiple years, with narrative changes in energy and emissions. It does not give an individual performance update for every stated target.",
+      "note": "The packet reports achievement of the renewable electricity target and trends in energy consumption and Scope 2 and Scope 3 emissions; the target progress table compares FY25, FY24 and base-year data.",
       "supporting_proposals": [
         "p2",
         "p4",
         "p5",
+        "p17",
         "p18",
-        "p19",
-        "p21",
+        "p20",
+        "p23",
         "p24",
-        "p25",
-        "p26"
+        "p25"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.carbon_credits",
@@ -687,12 +682,13 @@
           "status": "absent"
         }
       ],
-      "note": "The packet says offsets are not currently intended for the science-based targets, while up to 10 per cent of residual emissions may be neutralised with high-quality carbon credits for the 2050 net-zero target. Credit type and certifying/verification scheme are not stated.",
+      "note": "The company says it does not currently intend to use offsets for its science-based targets, while up to 10 per cent of residual emissions may be neutralised with high-quality carbon credits for the 2050 net-zero target. It does not specify the credit type or a third-party verification/certification scheme.",
       "supporting_proposals": [
         "p4",
+        "p8",
         "p15"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         2
       ]
@@ -704,20 +700,19 @@
         {
           "n": 1,
           "status": "present",
-          "line": 236
+          "line": 169
         },
         {
           "n": 2,
-          "status": "pointer_only",
-          "line": 156
+          "status": "absent"
         }
       ],
-      "note": "The quantified 8 per cent energy-consumption reduction is presented as a climate-related metric, but its own definition or the entity's stated judgement/rationale for using it is not given in-packet. Methodologies and definitions are generically pointed to elsewhere.",
+      "note": "The packet quantifies renewable-electricity share and climate-related exposure figures such as vulnerable assets and climate-related capital deployment. It points generally to external notes for methodologies and definitions but gives no in-packet definition or judgement specific to these metrics.",
       "supporting_proposals": [
         "p1",
-        "p24"
+        "p5"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         2
       ]
@@ -729,12 +724,14 @@
     {
       "theme": "MT.carbon_credits",
       "severity": "medium",
-      "note": "Proposal p4 (line 164) discusses renewable power purchase agreements and Large-scale Generation Certificates (LGCs). LGCs are renewable energy certificates, not carbon credits, and the passage contains no discussion of offsetting, carbon credits, or neutralisation of emissions. It is therefore not valid supporting evidence for MT.carbon_credits and should be dropped from its supporting proposals. The partially_disclosed outcome remains grounded on p15 (line 199), which is independently verified and correctly addresses essential 1.",
+      "note": "Proposal p4 (line 164) discusses Large-scale Generation Certificates (LGCs) and renewable power purchase agreements (PPAs) used to meet the renewable electricity target. LGCs are renewable energy certificates, not carbon credits for offsetting GHG emissions, so p4 is not valid evidence for MT.carbon_credits. Proposal p8 (line 181) states the net-zero target but does not mention carbon credits, offsets or planned reliance on them, so it also does not support this theme\u2019s essential sub-elements.",
       "proposal_ids": [
-        "p4"
+        "p4",
+        "p8"
       ],
       "invalid_supporting_proposals": [
-        "p4"
+        "p4",
+        "p8"
       ]
     }
   ],
@@ -747,6 +744,7 @@
       "end_text": "TPG Telecom discloses its climate-related metrics through this report and within the notes to the climate statements, located on the Investor Relations section of our website. Calculation methodologies and definitions of relevant terms can be found in the notes to the climate statements.",
       "themes": [
         "MT.ghg_methodology",
+        "MT.targets",
         "MT.other_metrics"
       ],
       "evidence_role": "primary_statement"
@@ -828,7 +826,8 @@
       "end_line": 181,
       "end_text": "- committed to reaching net zero GHG emissions across our value chain by 2050.",
       "themes": [
-        "MT.targets"
+        "MT.targets",
+        "MT.carbon_credits"
       ],
       "evidence_role": "primary_statement"
     },
@@ -905,8 +904,8 @@
       "end_line": 199,
       "end_text": "We do not currently intend to use carbon offsets to meet our science-based targets. However, under the SBTi Corporate Net-Zero Standard, up to 10 per cent of residual emissions may be neutralised through high-quality carbon credits to achieve our net-zero target in 2050.",
       "themes": [
-        "MT.carbon_credits",
-        "MT.targets"
+        "MT.targets",
+        "MT.carbon_credits"
       ],
       "evidence_role": "primary_statement"
     },
@@ -917,122 +916,117 @@
       "end_line": 203,
       "end_text": "- Emissions from our customers using the products and services we provide.",
       "themes": [
-        "MT.ghg_emissions",
-        "MT.targets"
+        "MT.ghg_emissions"
       ],
       "evidence_role": "primary_statement"
     },
     {
       "id": "p17",
-      "start_line": 205,
-      "start_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
-      "end_line": 205,
-      "end_text": "To reduce these emissions, in addition to local and international decarbonisation trends, we aim to work with suppliers to set and achieve their own emissions reduction targets.",
-      "themes": [
-        "MT.targets"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p18",
       "start_line": 211,
       "start_text": "The below table shows the progress made to date against the emissions reduction targets.",
-      "end_line": 211,
-      "end_text": "The below table shows the progress made to date against the emissions reduction targets.",
+      "end_line": 226,
+      "end_text": "Note: Detailed calculation methodology can be found within the notes to the climate statements, located on the Investor Relations section of our website.",
       "themes": [
+        "MT.ghg_emissions",
+        "MT.ghg_methodology",
+        "MT.targets",
         "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
     },
     {
-      "id": "p19",
-      "start_line": 213,
-      "start_text": "Energy (TJ) and GHG emissions $\\mathrm{(k t C O_{2}-e)}$",
-      "end_line": 227,
-      "end_text": "Note: Detailed calculation methodology can be found within the notes to the climate statements, located on the Investor Relations section of our website.",
+      "id": "p18",
+      "start_line": 216,
+      "start_text": "| CATEGORY | 2025 | 2024 | 2021(BASE YEAR) |",
+      "end_line": 224,
+      "end_text": "| Scope 3 emissions3,4 | 1,122.4 | 1,217.5 | 1,327.9 |",
       "themes": [
         "MT.ghg_emissions",
-        "MT.target_performance",
-        "MT.ghg_methodology"
+        "MT.targets",
+        "MT.target_performance"
       ],
       "evidence_role": "table"
     },
     {
-      "id": "p20",
+      "id": "p19",
       "start_line": 228,
       "start_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
       "end_line": 228,
       "end_text": "1 Prior year figures revised to account for additional reporting requirements of AASB S2. Base year figures not updated due to data unavailability.",
       "themes": [
-        "MT.ghg_emissions"
+        "MT.ghg_methodology"
       ],
       "evidence_role": "footnote"
     },
     {
-      "id": "p21",
+      "id": "p20",
       "start_line": 230,
       "start_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
       "end_line": 230,
       "end_text": "2 Market-based scope 2 emissions are the primary method by which scope1 and 2 emissions reduction target progress is measured.",
       "themes": [
         "MT.ghg_emissions",
+        "MT.targets",
         "MT.target_performance"
       ],
       "evidence_role": "footnote"
     },
     {
-      "id": "p22",
+      "id": "p21",
       "start_line": 232,
       "start_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
       "end_line": 232,
       "end_text": "3 Prior year figures revised due to a supplier restating its prior reporting period emissions and other error corrections. The impact of these changes is immaterial.",
       "themes": [
-        "MT.ghg_emissions"
+        "MT.ghg_methodology",
+        "UC-9"
       ],
       "evidence_role": "footnote"
     },
     {
-      "id": "p23",
+      "id": "p22",
       "start_line": 234,
       "start_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
       "end_line": 234,
       "end_text": "4 Scope 3 emissions have not been prepared in accordance with AASB S2, in line with the transitional relief provisions permitted under section C4 of the standard. The calculation methodology remains the same as in prior years",
       "themes": [
+        "MT.ghg_emissions",
         "MT.ghg_methodology",
-        "MT.ghg_emissions"
+        "UC-9"
       ],
       "evidence_role": "relief_or_exemption"
     },
     {
-      "id": "p24",
+      "id": "p23",
       "start_line": 236,
       "start_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
       "end_line": 236,
       "end_text": "Energy consumption reduced 8 per cent in 2025, largely due to the implementation of the regional mobile network sharing agreement and the sale of the fibre infrastructure assets and EGW Fixed operations. These arrangements resulted in TPG Telecom replacing Company-owned network operations with access to other companies' networks.",
       "themes": [
-        "MT.other_metrics",
+        "MT.target_performance"
+      ],
+      "evidence_role": "primary_statement"
+    },
+    {
+      "id": "p24",
+      "start_line": 238,
+      "start_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "end_line": 238,
+      "end_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
+      "themes": [
+        "MT.ghg_emissions",
         "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
     },
     {
       "id": "p25",
-      "start_line": 238,
-      "start_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
-      "end_line": 238,
-      "end_text": "Scope 2 (market based) emissions decreased 44 per cent in 2025, primarily because of the significant increase in voluntary procurement of renewable electricity (PPAs and purchased LGCs).",
-      "themes": [
-        "MT.target_performance"
-      ],
-      "evidence_role": "primary_statement"
-    },
-    {
-      "id": "p26",
       "start_line": 240,
       "start_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
       "end_line": 240,
       "end_text": "Scope 3 emissions decreased by 8 per cent, driven by supplier emissions reductions, as well as shifts in spending and emission factors.",
       "themes": [
+        "MT.ghg_emissions",
         "MT.target_performance"
       ],
       "evidence_role": "primary_statement"
@@ -1045,25 +1039,26 @@
       "essentials": [
         {
           "n": 1,
-          "status": "present",
-          "line": 219
+          "status": "excused_by_relief",
+          "line": 234
         },
         {
           "n": 2,
           "status": "absent"
         }
       ],
-      "note": "The table reports Scope 1, location- and market-based Scope 2, and Scope 3 emissions for 2025, 2024 and the 2021 base year. Group versus other-investee split for Scopes 1 and 2 is not stated. Scope 3 transition relief is claimed at line 234.",
+      "note": "The emissions table reports Scope 1 and Scope 2 (location- and market-based) and Scope 3 totals, with FY25, FY24 and base-year figures. Scope 3 is expressly covered by the C4 transition relief. The packet does not state a consolidated-group versus other-investee split for Scope 1 and Scope 2. Scope 3 profile details are also given.",
       "supporting_proposals": [
         "p14",
         "p16",
-        "p19",
+        "p17",
+        "p18",
         "p20",
-        "p21",
         "p22",
-        "p23"
+        "p24",
+        "p25"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         2
       ]
@@ -1082,13 +1077,15 @@
           "status": "absent"
         }
       ],
-      "note": "Calculation methodology is pointed to in the notes, and Scope 3 methodology is stated to remain the same as prior years under the claimed transition relief. The measurement basis/standard actually used and the general boundary are not otherwise specified in this packet.",
+      "note": "The calculation methodology is pointed to in the climate-statement notes; no measurement basis or general emissions boundary is described in this packet. Scope 3's stated C4 relief applies to preparation in accordance with AASB S2, but this packet does not provide a Scope 1/2 measurement basis.",
       "supporting_proposals": [
         "p1",
+        "p17",
         "p19",
-        "p23"
+        "p21",
+        "p22"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         1,
         2
@@ -1097,7 +1094,7 @@
     {
       "theme": "MT.financed_emissions",
       "packet_status": "out_of_scope",
-      "note": "The packet identifies TPG Telecom as a telecommunications company, not an asset manager, commercial bank or insurer.",
+      "note": "The packet identifies TPG Telecom as a telecommunications company; financed-emissions disclosures for asset managers, commercial banks and insurers are outside the theme's scope.",
       "supporting_proposals": [],
       "outcome": "not_applicable"
     },
@@ -1141,7 +1138,7 @@
           "line": 199
         }
       ],
-      "note": "The packet states group-wide renewable electricity and GHG targets, including scope, objective, endpoints and base year for emissions-reduction targets. The net-zero target is stated, and line 199 says carbon offsets are not currently intended for the science-based targets while allowing possible credits for residual emissions toward the 2050 net-zero target.",
+      "note": "The packet describes renewable-electricity and GHG targets, including group-wide net-zero and interim emissions reductions. The emissions reductions are absolute, with scopes, objectives, periods and baselines stated. It says no offsets are currently intended for science-based targets; the separately stated possible neutralisation of residual emissions is a capped allowance for the net-zero target.",
       "supporting_proposals": [
         "p2",
         "p3",
@@ -1155,9 +1152,12 @@
         "p11",
         "p12",
         "p13",
-        "p15"
+        "p15",
+        "p17",
+        "p18",
+        "p20"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.target_performance",
@@ -1166,22 +1166,22 @@
         {
           "n": 1,
           "status": "present",
-          "line": 211
+          "line": 169
         }
       ],
-      "note": "The packet reports renewable electricity target achievement and emissions figures over multiple years, with narrative changes in energy and emissions. It does not give an individual performance update for every stated target.",
+      "note": "The packet reports achievement of the renewable electricity target and trends in energy consumption and Scope 2 and Scope 3 emissions; the target progress table compares FY25, FY24 and base-year data.",
       "supporting_proposals": [
         "p2",
         "p4",
         "p5",
+        "p17",
         "p18",
-        "p19",
-        "p21",
+        "p20",
+        "p23",
         "p24",
-        "p25",
-        "p26"
+        "p25"
       ],
-      "outcome": "disclosed"
+      "outcome": "located"
     },
     {
       "theme": "MT.carbon_credits",
@@ -1197,11 +1197,11 @@
           "status": "absent"
         }
       ],
-      "note": "The packet says offsets are not currently intended for the science-based targets, while up to 10 per cent of residual emissions may be neutralised with high-quality carbon credits for the 2050 net-zero target. Credit type and certifying/verification scheme are not stated. [corrected by reflection: Proposal p4 (line 164) discusses renewable power purchase agreements and Large-scale Generation Certificates (LGCs). LGCs are renewable energy certificates, not carbon credits, and the passage contains no discussion of offsetting, carbon credits, or neutralisation of emissions. It is therefore not valid supporting evidence for MT.carbon_credits and should be dropped from its supporting proposals. The partially_disclosed outcome remains grounded on p15 (line 199), which is independently verified and correctly addresses essential 1.]",
+      "note": "The company says it does not currently intend to use offsets for its science-based targets, while up to 10 per cent of residual emissions may be neutralised with high-quality carbon credits for the 2050 net-zero target. It does not specify the credit type or a third-party verification/certification scheme. [corrected by reflection: Proposal p4 (line 164) discusses Large-scale Generation Certificates (LGCs) and renewable power purchase agreements (PPAs) used to meet the renewable electricity target. LGCs are renewable energy certificates, not carbon credits for offsetting GHG emissions, so p4 is not valid evidence for MT.carbon_credits. Proposal p8 (line 181) states the net-zero target but does not mention carbon credits, offsets or planned reliance on them, so it also does not support this theme\u2019s essential sub-elements.]",
       "supporting_proposals": [
         "p15"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         2
       ]
@@ -1213,20 +1213,19 @@
         {
           "n": 1,
           "status": "present",
-          "line": 236
+          "line": 169
         },
         {
           "n": 2,
-          "status": "pointer_only",
-          "line": 156
+          "status": "absent"
         }
       ],
-      "note": "The quantified 8 per cent energy-consumption reduction is presented as a climate-related metric, but its own definition or the entity's stated judgement/rationale for using it is not given in-packet. Methodologies and definitions are generically pointed to elsewhere.",
+      "note": "The packet quantifies renewable-electricity share and climate-related exposure figures such as vulnerable assets and climate-related capital deployment. It points generally to external notes for methodologies and definitions but gives no in-packet definition or judgement specific to these metrics.",
       "supporting_proposals": [
         "p1",
-        "p24"
+        "p5"
       ],
-      "outcome": "partially_disclosed",
+      "outcome": "partially_located",
       "unmet_essentials": [
         2
       ]
@@ -1236,12 +1235,12 @@
     {
       "theme": "MT.ghg_methodology",
       "line": 156,
-      "refers_to": "the notes to the climate statements, located on the Investor Relations section of the TPG Telecom website"
+      "refers_to": "the notes to the climate statements on the Investor Relations section of the TPG Telecom website for calculation methodologies and definitions of relevant terms"
     },
     {
       "theme": "MT.ghg_methodology",
       "line": 226,
-      "refers_to": "the notes to the climate statements, located on the Investor Relations section of the website"
+      "refers_to": "the notes to the climate statements on the Investor Relations section of the website for detailed calculation methodology"
     }
   ]
 }

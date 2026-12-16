@@ -54,14 +54,14 @@ sound work is a complete and correct answer, not a failure to contribute.
 
 ## Steps
 
-1. **Grounding.** Every `disclosed` or `partially_disclosed` outcome needs at least one supporting
+1. **Grounding.** Every `located` or `partially_located` outcome needs at least one supporting
    proposal with `independently_verified: true`. An outcome resting only on unverified citations is
    not grounded, whatever its note claims.
-2. **Missed coverage.** For each `not_disclosed`, look again — tables, table notes, footnotes,
+2. **Missed coverage.** For each `not_located`, look again — tables, table notes, footnotes,
    itemised breakdowns. Report a possible miss only with the line(s) you found. A suspicion is not a
    finding.
-3. **Completeness, in both directions.** For each `disclosed`, work the theme's whole `essential`
-   list and confirm each item is present or inapplicable. For each `partially_disclosed`, confirm the
+3. **Completeness, in both directions.** For each `located`, work the theme's whole `essential`
+   list and confirm each item is present or inapplicable. For each `partially_located`, confirm the
    essential its note names is genuinely absent.
 4. **Theme tagging.** Flag any proposal tagged to the wrong theme, or missing a theme it also
    addresses.
@@ -71,7 +71,7 @@ sound work is a complete and correct answer, not a failure to contribute.
 
 A `suggested_outcome` is earned the same way the tagger's outcome was.
 
-- **Raising to `disclosed`** asserts that *every* one of the theme's essential sub-elements is present
+- **Raising to `located`** asserts that *every* one of the theme's essential sub-elements is present
   or inapplicable — not merely the one the note discussed. Work the whole list and record what
   settles each in `essential_evidence`. Evidence filed under another theme counts, per the rubric's
   rule on shared evidence, but you must cite it. An upgrade whose `essential_evidence` does not cover
@@ -80,7 +80,7 @@ A `suggested_outcome` is earned the same way the tagger's outcome was.
 - **If you cannot cite the passage, leave the outcome alone.** The tagger's note stands.
 - **A wrong reason does not make a wrong outcome.** Where the note names the wrong missing element,
   correct the reasoning in your own note and leave the outcome where it belongs.
-- `partially_disclosed` is the right answer on a great many real disclosures. It is not timidity, and
+- `partially_located` is the right answer on a great many real disclosures. It is not timidity, and
   how thoroughly the packet treats a theme is not evidence that the theme is complete. An upgrade you
   cannot cite makes the pipeline report compliance the packet does not contain.
 
@@ -116,10 +116,10 @@ to flag — an empty `findings` list is a valid, complete answer:
 Allowed `severity`: `high`, `medium`, `low`.
 
 Allowed `suggested_outcome`: the rubric's six outcome names, spelled exactly — `not_applicable`,
-`not_disclosed`, `ambiguous`, `disclosed_by_cross_reference`, `disclosed`, `partially_disclosed`.
+`not_located`, `ambiguous`, `located_by_cross_reference`, `located`, `partially_located`.
 The harness records the value verbatim.
 
-`essential_evidence` is required when `suggested_outcome` is `disclosed`, and omitted otherwise. Key
+`essential_evidence` is required when `suggested_outcome` is `located`, and omitted otherwise. Key
 it by the theme's essential sub-elements numbered from 1 in the order its definition lists them, with
 every one present. Each value is the line number that settles it, or `"inapplicable"`.
 
