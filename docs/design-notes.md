@@ -220,6 +220,99 @@ transcriptions:
 
 ---
 
+## Joining Jamie's financials pipeline — agreed 2026-12-16
+
+Jamie's pipeline (`govai__financials_split`, the split-first variant) now cuts every climate
+statement out of a report into `work/{doc}/sections/climate_NN.md` and records it in
+`sections.json`. Agreed with him by email and in conversation:
+
+- each isolated climate statement can have bespoke processing;
+- climate statements are rendered in the same viewer as the financial statements;
+- the tags are applied at the end, to his assembled output, rather than inside his extraction.
+
+**The join is free because both sides already address text the same way.** Each refers to a passage
+by its line numbers in a frozen, hashed copy of the source. His `assemble.py` stores a climate
+statement's marker-free `narrative_text` beside `span.start_anchor`, `span.end_anchor` and
+`span.ranges`; this project's proposals are line ranges verified character for character against
+its own frozen source. So a tag is a line range plus a label, and applying the tags at the end is
+not a compromise but the natural place for them.
+
+**The seam already exists in his code.** `pipeline/climate.py` holds a `PROCESSORS` list, empty on
+purpose, whose members are called as `(source, statement, lines, out_dir)`. `source.cut(lines,
+keep_markers=True)` is byte-for-byte the section file, and crucially its markers carry the frozen
+source's ORIGINAL line numbers, so an anchor returned against a section verifies against
+`source.md` like any other. Only statements with status `present` are offered. Our processor is one
+function appended to that list; nothing in the financial stages changes.
+
+**Two outputs, not one.** "Tagged chunks" names one thing and this project produces two, which
+should land as two tables both keyed on the line range: a *proposal* (a located passage, with its
+themes and `evidence_role`) and a *coverage record* (one per theme, built from several proposals,
+saying what is present and what is missing). Flattening them loses the second, which is the one a
+standard setter asks for, because it names what is absent and not only what is there.
+
+### What Jamie is actually after, and the half this project does not cover
+
+His pipeline recreates financial statements in a standardised form so entities can be compared:
+the printed face is reconstructed faithfully from anchors (`v_statement_line`), and a closed
+concept taxonomy (`config/concepts.json`, the `concept` pass) is laid over it as a join key, with
+scale and period normalisation making figures comparable across reports. He wants the same for
+climate disclosures, which are currently presented in bespoke ways that defeat comparison.
+
+That goal splits the climate problem in two, and this project covers one half plus the index to the
+other.
+
+- **The narrative half** — Governance, Strategy, Risk management, and much of General: sixteen of
+  the twenty-seven themes. There is no face to reconstruct; the text is prose and stays prose.
+  Standardising it means indexing it against the structure of the standard, so the question
+  "which entities address this requirement, and what did they say" becomes answerable. That is
+  what the theme tagging does.
+
+- **The quantitative half** — the eleven `MT.*` themes. This genuinely is a face in his sense:
+  Scope 1, Scope 2, Scope 3 by category, intensity metrics, targets with baselines and target
+  years. Comparison here means figures in comparable units, and **the tagging does not deliver
+  that.** The Telix emissions proposal is the illustration:
+
+  ```
+  p2  lines 301-305  evidence_role: table  themes: MT.ghg_emissions, MT.ghg_methodology
+      end_text: "| Total Scope1+2 Emissions(Baseline) | 7,155.46 | Global operations… |"
+  ```
+
+  The figure sits in the anchor text and nothing holds it as a value. A proposal says *where* a
+  figure is, never *what* it is. For a coverage finding that is correct and sufficient; for
+  cross-entity comparison it is not.
+
+**His table reader is reusable as it stands.** Pass 2c takes a line range and returns the column
+headings plus a row per line with a value per column, checking every `as_printed` value character
+for character against the frozen source via `row_anchor`, and keeping a figure it cannot find
+rather than dropping it. It is currently driven by pass 2b's per-note table list, but its unit is
+only ever a line range inside a verified span — which is exactly what a proposal with
+`evidence_role: table` is. There are 13 of those across the three pilot reports, from 2 to 19
+lines each (TLX 4, TPG 2, WDS 7). They can feed that reader with no change to the anchor contract
+on either side.
+
+**Units are the same problem he has already solved.** Emissions are printed in tCO2-e, kt and Mt,
+and an intensity metric is the direct analogue of the per-share failure already in his corpus,
+where every per-share line is wrong because the scale was taken from a column heading or a
+document-level declaration while the figure is printed in cents. His `value_base`, `scale_source`,
+`scale_conflict` and `value_kind` machinery, and his posture of withholding a comparable figure
+rather than correcting one (`comparable_block_reason`), transfer directly. Do not build a climate
+version of any of it.
+
+**One problem has no financial analogue.** Scope 2 is reported twice over, location-based and
+market-based, and Scope 3 is fifteen categories of which any subset may be reported on differing
+boundaries. The basis therefore has to sit inside the concept key rather than beside it — the same
+argument his concept note makes for carrying current and non-current in the key, because one
+balance sheet prints `Derivative financial instruments` four times under four headings.
+
+**Next step:** a closed climate-metric taxonomy, the analogue of his `concepts.json`, drafted from
+the eleven `MT.*` themes and the tables in the three pilot reports, with the table proposals routed
+through pass 2c. The `PROCESSORS` function is step one of two, not the whole integration.
+
+Note the tension already recorded under "Related work from Jamie Cattell": his climate segmentation
+pipeline fails OPEN on an unverified anchor, where his financials pipeline and this project both
+fail closed. Routing our proposals into his financial machinery puts the two conventions in one
+pipeline, and which one governs needs deciding rather than inheriting.
+
 ## Later — the full design, parked until the pilot works
 
 Everything below is written down so it isn't lost, not because it needs building now.
@@ -367,7 +460,11 @@ deliverable. Two of Jamie's artifacts are referenced above rather than duplicate
 - Exact format of the pillar packet (UC-1 §13, open issue 1).
 - ~~Model deployment per agent (open issue 2)~~ -- resolved, see "Reflection for the pilot": `gpt-6-luna`.
 - Max line length and retry limit values (open issue 3).
-- Sample size for analyst spot-checks of "not disclosed" outcomes (open issue 4).
+- Sample size for analyst spot-checks of `not_located` outcomes (open issue 4).
 - Whether UC-1 extension 8a's feedback loop is enabled beyond the pilot (open issue 5) -- built
   and always on for the pilot as of `retry_unverified_proposals`.
 - When to bring in the other two reports (TLX, WDS) and the remaining pillar/theme agents.
+- Whether the climate metric values land in Jamie's database beside the financial facts or in
+  a separate store joined to it (see "Joining Jamie's financials pipeline").
+- Which anchor convention governs once our proposals feed his pipeline: his climate
+  segmentation fails open, his financials pipeline and this project fail closed.
