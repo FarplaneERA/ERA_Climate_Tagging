@@ -1,0 +1,7 @@
+# eval/score.py writes CSVs with csv.DictWriter: CRLF terminates each RECORD,
+# but the quoted prose fields (gold_quote, gold_rationale, the notes) carry bare
+# LFs inside them -- 22 CRLFs against 438 embedded LFs in gold_standard.csv.
+# Git's eol conversion is byte-level and knows nothing about CSV quoting, so
+# both autocrlf and `eol=crlf` rewrite the newlines inside the quoted text too.
+# No conversion, exact bytes. (-text, not `binary`: diffs stay readable.)
+*.csv -text
