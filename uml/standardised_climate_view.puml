@@ -50,7 +50,7 @@ by line number into a frozen, hashed file. Nothing has
 to be translated.
 end note
 
-== Our processor is called: one function in his empty list ==
+== Our processor is called: one function in Jamie's empty list ==
 
 Hook -> Tag: process this statement\n(source, statement, lines, out_dir)
 
@@ -143,7 +143,7 @@ note right of Concept
 <b>Copied from Jamie's concept pass</b>, which solves exactly
 this problem for financials. Every company captions the same
 thing differently, so nothing joins on the printed words.
-Three rules taken straight from his:
+Three rules taken straight from Jamie's:
 
 * the list is <b>closed</b> — the model cannot invent a row;
 * only the concepts for <b>this theme</b> are offered, so a
@@ -155,7 +155,7 @@ worklist, a wrong guess silently joins two unlike things.
 The one addition: the <b>basis</b> is read off the row label
 here — Scope 2 location-based or market-based, gross or net,
 equity or operational control. A balance sheet prints that
-sort of thing as a section heading his pass 1 already caught.
+sort of thing as a section heading Jamie's pass 1 already caught.
 A climate report prints it only inside the row label, so it
 is ours to capture.
 end note
@@ -210,7 +210,7 @@ the grid table reader, the unit resolution, the database and views.
 <b>Already built here:</b> the theme tagging, the line verification, the taxonomy.
 
 <b>New:</b> the layout sorter, the panel reader, the concept assignment pass,
-and the one function that plugs into his empty hook.
+and the one function that plugs into Jamie's empty hook.
 
 <b>Still missing:</b> an agent for 4 of the 11 metrics themes (vulnerability,
 capital deployment, internal carbon price, climate-linked pay), which is why
