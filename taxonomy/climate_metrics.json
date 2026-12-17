@@ -1,0 +1,423 @@
+{
+  "_closure": "Closed by AASB S2, not by the corpus. Every concept below carries the paragraphs that require it, and a concept with no s2 ref is a mistake. The one exception is MT.other_metrics: D49, D50 and D53 require entity-specific metrics without saying what they are, so those rows are genuinely open and the corpus does drive them -- Woodside's methane intensity and life cycle intensity are two, and a fourth report may add a third. Everywhere else a report cannot introduce a required row; it can only fill one or leave it missing.",
+  "_comment": "The closed taxonomy a climate-metric assignment pass chooses from, the analogue of the financials pipeline's config/concepts.json. A proposal says where a figure is; this says what it is. This file is yours to edit: add, remove, rename and re-parent freely. `python -m taxonomy.refresh_climate_metrics` recounts the evidence block against the table proposals in runs/ without touching anything else, and reports every printed row label no concept claims. `seeds` are high-precision regexes over a label normalised by the financials pipeline's derive.normalise_label -- a sanity check on this taxonomy's shape, NOT a classifier; the model pass does the assigning and may disagree with a seed.",
+  "taxonomy_version": "0.1.0-draft",
+  "derived_from": [
+    "runs/TLX-22-36-8dc2b1981da8.json",
+    "runs/TPG-24-30-f8d4b0b4504f.json",
+    "runs/WDS-68-94-eca76f33039f.json",
+    "taxonomy/aasb_s2_taxonomy_themes.json"
+  ],
+
+  "value_kinds": {
+    "_comment": "Extends the financials pipeline's value_kind for the same reason it exists there: a naive SUM(value) over a table mixing kt CO2-e and % columns must not silently return a wrong answer. Only emissions_mass is ever scaled to a canonical base; an intensity carries two units and is never rescaled.",
+    "values": {
+      "emissions_mass": "a quantity of greenhouse gas, scaled to tonnes CO2-e in value_base",
+      "emissions_intensity": "emissions per unit of something else; carries numerator_unit and denominator_unit, value_base always null",
+      "energy": "a quantity of energy, scaled to GJ in value_base",
+      "percentage": "a share, including a percentage reduction against a baseline",
+      "monetary": "a currency amount; scaled by the financials pipeline's own resolve_scale, not by anything here",
+      "carbon_price": "a price per tonne, scaled to currency per tonne CO2-e",
+      "abatement_capacity": "a rate of avoided emissions, typically Mtpa CO2-e, scaled to tonnes CO2-e per year",
+      "count": "a countable quantity, such as a number of sites",
+      "year": "a calendar or financial year used as a target or baseline date, not a measurement",
+      "none": "the row carries no figure -- a methodology or reference row whose cells are text",
+      "unresolved": "a figure whose unit could not be resolved; value and the printed text are both kept so the arithmetic can be redone by hand"
+    }
+  },
+
+  "units": {
+    "_comment": "Mass and energy multipliers only. Currency scale is the financials pipeline's problem and resolve_scale already solves it -- do not build a climate copy. Precedence for choosing which declaration governs is also its: column heading, then the table's own printed units, then the document-level declaration, with a less specific source that disagrees recorded in scale_conflict rather than thrown away. TPG prints Scope 1 as a bare 9.1 with no unit anywhere in the table, so the document-level case is live in this corpus, not hypothetical.",
+    "mass_base": "t CO2-e",
+    "mass_multiplier": {
+      "g CO2-e": 0.000001,
+      "kg CO2-e": 0.001,
+      "t CO2-e": 1,
+      "kt CO2-e": 1000,
+      "Mt CO2-e": 1000000,
+      "Gt CO2-e": 1000000000
+    },
+    "energy_base": "GJ",
+    "energy_multiplier": { "MJ": 0.001, "GJ": 1, "TJ": 1000, "MWh": 3.6, "GWh": 3600 },
+    "intensity_denominators_seen": ["boe", "MJ", "Sm3 marketed gas", "revenue", "production"]
+  },
+
+  "basis_fields": {
+    "_comment": "Read off the source during extraction and carried BESIDE the concept, never folded into it -- the financials pipeline's own rule, which types `Derivative financial instruments` as one concept even where a balance sheet prints it four times, because the section heading already says which is which and re-deriving it would replace verified structure with a judgement. Its shipped taxonomy has one such concept with a null group, not four. (One paragraph of that pipeline's CLAUDE.md argues the reverse, that current and non-current are carried in the key; the code, the README and the taxonomy's own comment all say otherwise. Recorded here because this file was first drafted from the paragraph rather than the code.) These fields are part of the COMPOSITE JOIN KEY a comparison query groups on -- concept plus basis plus period -- which is a different thing from the concept's identity. TPG prints location-based Scope 2, market-based Scope 2 and a market-based Scope 1+2 as three rows: one concept each, told apart by scope2_basis, and comparing across entities without it compares two different figures. Unlike the financial case nothing upstream supplies these -- there is no section heading to read them from, only the row label itself -- so capturing them is a job for the table reader, not an attribute anything else already holds.",
+    "scope": ["scope_1", "scope_2", "scope_1_2", "scope_3", "scope_1_2_3", "not_applicable"],
+    "scope2_basis": ["location_based", "market_based", "unstated", "not_applicable"],
+    "scope3_category": [
+      "c1_purchased_goods_services", "c2_capital_goods",
+      "c3_fuel_energy_related", "c4_upstream_transport_distribution",
+      "c5_waste_generated_in_operations", "c6_business_travel",
+      "c7_employee_commuting", "c8_upstream_leased_assets",
+      "c9_downstream_transport_distribution", "c10_processing_of_sold_products",
+      "c11_use_of_sold_products", "c12_end_of_life_of_sold_products",
+      "c13_downstream_leased_assets", "c14_franchises", "c15_investments",
+      "all_categories", "unstated_subset", "not_applicable"
+    ],
+    "gross_net": ["gross", "net_of_credits", "unstated", "not_applicable"],
+    "consolidation": ["equity_share", "operational_control", "consolidated_group", "other_investees", "unstated"],
+    "_consolidation_note": "AASB S2 29(a)(iv) requires the consolidated-group vs other-investee split for Scope 1 and 2. Woodside reports on an equity basis and Telix on operational control, so the GHG Protocol consolidation approach and the S2 reporting split are two different facts and both have to be captured -- one basis field cannot carry both."
+  },
+
+  "period_roles": {
+    "_comment": "Reuses the financials pipeline's period machinery. A climate table is more often a multi-year series than a two-column current/comparative pair -- Woodside prints 2021 through 2025 in one table -- so series_year exists alongside the pair, and base_period and target_period are what a target needs.",
+    "values": ["current", "comparative", "series_year", "base_period", "target_period"]
+  },
+
+  "roles": {
+    "metric": "an ordinary reported figure",
+    "component": "a part of a metric reported above or below it, such as Scope 1 split by emission source",
+    "total": "a figure printed as the sum of other rows, such as Total Scope 1+2",
+    "target": "a figure that states an intention, not an outcome",
+    "performance": "an outcome reported explicitly against a target",
+    "comparator": "a figure printed as a benchmark rather than as the entity's own result",
+    "reference": "a row whose cells are text, carrying no figure"
+  },
+
+  "concepts": [
+    {
+      "key": "scope_1_emissions",
+      "label": "Scope 1 greenhouse gas emissions",
+      "theme": "MT.ghg_emissions",
+      "s2": ["29(a)(i)", "29(a)(iv)"],
+      "value_kind": "emissions_mass",
+      "role": "metric",
+      "basis_fields": ["gross_net", "consolidation"],
+      "seeds": ["^scope ?1( direct)?( ghg)?( emissions)?$", "^scope ?1 direct emissions$", "^gross equity scope ?1 ghg emissions$", "^direct emissions scope ?1$"],
+      "evidence": { "reports": 3, "examples": ["Scope1-Direct Emissions", "Scope 1 emissions1", "Gross equity Scope 1 GHG emissions"] }
+    },
+    {
+      "key": "scope_2_emissions",
+      "label": "Scope 2 greenhouse gas emissions",
+      "theme": "MT.ghg_emissions",
+      "s2": ["29(a)(i)", "29(a)(iv)", "29(a)(v)", "B30-B31"],
+      "value_kind": "emissions_mass",
+      "role": "metric",
+      "basis_fields": ["scope2_basis", "gross_net", "consolidation"],
+      "_note": "scope2_basis is never optional here: a packet that prints both bases prints two rows whose labels normalise identically, and nothing but the basis tells them apart. One concept, two rows, two values of scope2_basis -- not two concepts.",
+      "seeds": ["^scope ?2( indirect)?( ghg)?( emissions)?( location based| market based)?$", "^scope ?2 indirect emissions location based$", "^gross equity scope ?2 ghg emissions$"],
+      "evidence": { "reports": 3, "examples": ["Scope2-Indirect Emissions(location-based)", "Scope 2 emissions(location-based)", "Scope 2 emissions(market-based)2", "Gross equity Scope 2 GHG emissions"] }
+    },
+    {
+      "key": "scope_1_2_emissions",
+      "label": "Combined Scope 1 and 2 greenhouse gas emissions",
+      "theme": "MT.ghg_emissions",
+      "s2": ["29(a)(i)"],
+      "value_kind": "emissions_mass",
+      "role": "total",
+      "basis_fields": ["scope2_basis", "gross_net", "consolidation"],
+      "seeds": ["^total scope ?1 ?2 emissions( baseline)?$", "^scope ?1 and ?2 emissions( market based| location based)?$", "^scope ?1 and ?2 gross equity ghg emissions.*$", "^gross equity scope ?1 and ?2 ghg emissions$"],
+      "evidence": { "reports": 3, "examples": ["Total Scope1+2 Emissions(Baseline)", "Scope 1 and 2 emissions(market-based)", "Scope 1 and 2 gross equity GHG emissions(kt CO2-e)"] }
+    },
+    {
+      "key": "scope_3_emissions",
+      "label": "Scope 3 greenhouse gas emissions",
+      "theme": "MT.ghg_emissions",
+      "s2": ["29(a)(i)", "29(a)(vi)(1)"],
+      "value_kind": "emissions_mass",
+      "role": "metric",
+      "basis_fields": ["scope3_category", "gross_net"],
+      "_note": "A total Scope 3 figure takes scope3_category all_categories only where the packet says so; where it names some categories and totals them, the honest value is unstated_subset. Woodside's Scope 3 is a different subset from TPG's and the two are not comparable without it.",
+      "seeds": ["^scope ?3( ghg)?( emissions ?\\d*)?$", "^total scope ?3 emissions$"],
+      "evidence": { "reports": 1, "examples": ["Scope 3 emissions3,4"] }
+    },
+    {
+      "key": "net_emissions",
+      "label": "Net greenhouse gas emissions after carbon credits",
+      "theme": "MT.ghg_emissions",
+      "s2": ["29(a)(i)", "36(e)(i)-(iv)", "B68-B69"],
+      "value_kind": "emissions_mass",
+      "role": "metric",
+      "basis_fields": ["scope", "consolidation"],
+      "_note": "Carried as its own concept rather than as gross_net on the gross figure, because AASB S2 B68-B69 requires the gross figure to stand beside it. Both are reported; neither replaces the other.",
+      "seeds": ["^total net equity scope ?1 and ?2 ghg emissions$", "^net (equity )?(scope ?1 and ?2 )?ghg emissions$"],
+      "evidence": { "reports": 1, "examples": ["total net equity Scope 1 and 2 GHG emissions"] }
+    },
+    {
+      "key": "emissions_by_source",
+      "label": "Emissions split by source",
+      "theme": "MT.ghg_emissions",
+      "s2": ["29(a)(i)"],
+      "value_kind": "percentage",
+      "role": "component",
+      "basis_fields": ["scope"],
+      "_note": "Telix publishes this split as a pie chart, which the transcription renders as bare percentages and detached labels with no row structure. See blocked_on_block_kind below.",
+      "seeds": ["^fugitive emissions refrigeration$", "^mobile sources$", "^stationary combustion$"],
+      "evidence": { "reports": 1, "examples": ["Fugitive emissions – Refrigeration", "Mobile sources", "Stationary combustion"] }
+    },
+    {
+      "key": "energy_consumed",
+      "closure": "open -- entity-specific metric under D49/D50/D53",
+      "label": "Energy consumed",
+      "theme": "MT.other_metrics",
+      "s2": ["D49", "D50"],
+      "value_kind": "energy",
+      "role": "metric",
+      "basis_fields": [],
+      "seeds": ["^energy consumed$", "^total energy consumption$", "^energy consumption$"],
+      "evidence": { "reports": 1, "examples": ["Energy consumed"] }
+    },
+    {
+      "key": "emissions_intensity_production",
+      "closure": "open -- entity-specific metric under D49/D50/D53",
+      "label": "Emissions intensity per unit of production",
+      "theme": "MT.other_metrics",
+      "s2": ["D49", "D53"],
+      "value_kind": "emissions_intensity",
+      "role": "metric",
+      "basis_fields": ["scope", "scope2_basis", "gross_net", "consolidation"],
+      "_note": "The per-share failure in the financial corpus is the exact analogue: every per-share line is wrong because the scale came from a column heading while the figure is printed in cents. Withhold a comparable figure rather than correct one -- value_base stays null and the reason goes in comparable_block_reason.",
+      "seeds": ["^scope ?1 and ?2 gross equity ghg emissions intensity.*$", "^ghg emissions intensity$", "^(gross equity )?emissions intensity$"],
+      "evidence": { "reports": 1, "examples": ["Scope 1 and 2 gross equity GHG emissions intensity(kg CO2-e/boe)", "Gross equity Scope 1 and 2 GHG emissions intensity"] }
+    },
+    {
+      "key": "emissions_intensity_lifecycle",
+      "closure": "open -- entity-specific metric under D49/D50/D53",
+      "label": "Life cycle emissions intensity",
+      "theme": "MT.other_metrics",
+      "s2": ["D49", "D53"],
+      "value_kind": "emissions_intensity",
+      "role": "metric",
+      "basis_fields": ["scope"],
+      "seeds": ["^scope ?1 ?2 and ?3 ghg emissions life cycle intensity$", "^life cycle (ghg )?(emissions )?intensity$"],
+      "evidence": { "reports": 1, "examples": ["Scope 1,2 and 3 GHG emissions (life cycle) intensity"] }
+    },
+    {
+      "key": "methane_intensity",
+      "closure": "open -- entity-specific metric under D49/D50/D53",
+      "label": "Methane emissions intensity",
+      "theme": "MT.other_metrics",
+      "s2": ["D49", "D53"],
+      "value_kind": "emissions_intensity",
+      "role": "metric",
+      "basis_fields": [],
+      "_note": "Printed as a volume ratio (Sm3/Sm3 marketed gas) expressed as a percentage, so numerator_unit and denominator_unit are the same and value_kind percentage would also be defensible. Kept as an intensity because the denominator is a production volume, which is what makes it incomparable with a bare percentage.",
+      "seeds": ["^methane (emissions )?intensity$"],
+      "evidence": { "reports": 1, "examples": ["Methane emissions intensity"] }
+    },
+    {
+      "key": "emission_factor_source",
+      "label": "Emission factor source",
+      "theme": "MT.ghg_methodology",
+      "s2": ["29(a)(ii)-(iii)", "B19-B29"],
+      "value_kind": "none",
+      "role": "reference",
+      "basis_fields": [],
+      "_note": "A real, well-formed table whose cells are all text. It belongs in the taxonomy because it is the evidence for a methodology coverage finding, but it yields no comparable figure and must not be routed anywhere that expects one.",
+      "applies_to": "table",
+      "seeds": ["^database organization$", "^emission factor sources?$"],
+      "evidence": { "reports": 1, "examples": ["U.S. Environmental Protection Agency(EPA)-GHG Factors(2024)", "Australian National Greenhouse Accounts(NGA)(2023)"] }
+    },
+    {
+      "key": "consolidation_approach",
+      "label": "GHG consolidation approach",
+      "theme": "MT.ghg_methodology",
+      "s2": ["29(a)(ii)-(iii)", "B19-B22"],
+      "value_kind": "none",
+      "role": "reference",
+      "basis_fields": [],
+      "applies_to": "table",
+      "seeds": ["^methodology reference$", "^coverage boundary$", "^operational control approach$"],
+      "evidence": { "reports": 2, "examples": ["GHG Protocol(2004);Operational Control Approach", "Coverage/Boundary"] }
+    },
+    {
+      "key": "financed_emissions",
+      "label": "Financed emissions",
+      "theme": "MT.financed_emissions",
+      "s2": ["29(a)(vi)(2)", "B37", "B58-AusB63.1"],
+      "value_kind": "emissions_mass",
+      "role": "metric",
+      "basis_fields": ["scope3_category"],
+      "_note": "No evidence in the pilot corpus: none of the three entities is an asset manager, bank or insurer. Kept because the theme exists and the concept is needed the moment a financial entity enters the corpus, not because a table was seen.",
+      "seeds": ["^financed emissions$", "^facilitated emissions$"],
+      "evidence": { "reports": 0, "examples": [] }
+    },
+    {
+      "key": "assets_vulnerable_physical_risk",
+      "label": "Assets or business activities vulnerable to physical risk",
+      "theme": "MT.vulnerability_alignment",
+      "s2": ["29(b)", "30"],
+      "value_kind": "monetary",
+      "role": "metric",
+      "basis_fields": [],
+      "_note": "Telix prints this row with both an amount and a percentage column, so one row yields two facts with different value_kinds. The percentage is the same concept measured as a share -- carry it as a second cell under this key, not as a separate concept.",
+      "seeds": ["^assets or business activities vulnerable to climate related physical risks?$"],
+      "evidence": { "reports": 1, "examples": ["Assets or business activities vulnerable to climate-related physical risks"] }
+    },
+    {
+      "key": "assets_vulnerable_transition_risk",
+      "label": "Assets or business activities vulnerable to transition risk",
+      "theme": "MT.vulnerability_alignment",
+      "s2": ["29(c)", "30"],
+      "value_kind": "monetary",
+      "role": "metric",
+      "basis_fields": [],
+      "seeds": ["^assets or business activities vulnerable to climate related transition risks?$"],
+      "evidence": { "reports": 1, "examples": ["Assets or business activities vulnerable to climate-related transition risks"] }
+    },
+    {
+      "key": "assets_aligned_opportunities",
+      "label": "Assets or business activities aligned with climate-related opportunities",
+      "theme": "MT.vulnerability_alignment",
+      "s2": ["29(d)", "30"],
+      "value_kind": "monetary",
+      "role": "metric",
+      "basis_fields": [],
+      "_note": "Telix prints an em dash in both value columns with a judgement explaining why. A dash is not zero: nil_reason carries the distinction between nothing to report and nothing reported.",
+      "seeds": ["^assets or business activities aligned with climate related opportunit(y|ies)$"],
+      "evidence": { "reports": 1, "examples": ["Assets or business activities aligned with climate-related opportunities"] }
+    },
+    {
+      "key": "capital_deployed_climate",
+      "label": "Capital deployed towards climate-related risks and opportunities",
+      "theme": "MT.capital_deployment",
+      "s2": ["29(e)"],
+      "value_kind": "monetary",
+      "role": "metric",
+      "basis_fields": [],
+      "seeds": ["^amount of capital expenditure financing or investment deployed towards climate related risks and opportunities$", "^capital deployed.*climate.*$"],
+      "evidence": { "reports": 1, "examples": ["Amount of capital expenditure, financing or investment deployed towards climate-related risks and opportunities"] }
+    },
+    {
+      "key": "internal_carbon_price",
+      "label": "Internal carbon price",
+      "theme": "MT.internal_carbon_price",
+      "s2": ["29(f)"],
+      "value_kind": "carbon_price",
+      "role": "metric",
+      "basis_fields": [],
+      "_note": "No evidence in the pilot corpus. The unit is currency per tonne CO2-e, so it needs both the financials pipeline's currency resolution and this file's mass base -- the only concept here that needs both.",
+      "seeds": ["^internal carbon price$", "^shadow carbon price$", "^carbon price assumption$"],
+      "evidence": { "reports": 0, "examples": [] }
+    },
+    {
+      "key": "climate_linked_remuneration",
+      "label": "Remuneration linked to climate-related considerations",
+      "theme": "MT.remuneration",
+      "s2": ["29(g)(i)", "29(g)(ii)", "6(a)(v)"],
+      "value_kind": "percentage",
+      "role": "metric",
+      "basis_fields": [],
+      "_note": "No evidence in the pilot corpus pages, which cover the climate statement only. This metric is usually printed in the remuneration report, outside the frozen packet -- a concrete instance of the cross-reference case the coverage outcomes already handle.",
+      "seeds": ["^percentage of (executive )?(management )?remuneration (recognised|linked).*climate.*$", "^climate linked remuneration$"],
+      "evidence": { "reports": 0, "examples": [] }
+    },
+    {
+      "key": "target_emissions_reduction",
+      "label": "Emissions reduction target",
+      "theme": "MT.targets",
+      "s2": ["33", "34", "36(a)-(d)", "B68-B69", "AusB67.1"],
+      "value_kind": "percentage",
+      "role": "target",
+      "basis_fields": ["scope", "scope2_basis", "gross_net", "consolidation"],
+      "_note": "Needs base_period and target_period populated from period_roles. Woodside's is stated against a five-year averaged baseline (2016-2020 gross annual average), not a single base year, so base_period must admit a range.",
+      "seeds": ["^reduce by \\d+.*below.*$", "^\\d+ ?% below.*$", "^emissions reduction target$"],
+      "evidence": { "reports": 2, "examples": ["Reduce by 15% (year to 31 Dec 2025) and 30% (year to 31 Dec 2030) below 2016-2020 gross annual average", "15% below 2016-2020 gross annual average"] }
+    },
+    {
+      "key": "target_renewable_electricity",
+      "label": "Renewable electricity target",
+      "theme": "MT.targets",
+      "s2": ["33", "34"],
+      "value_kind": "percentage",
+      "role": "target",
+      "basis_fields": [],
+      "_note": "Not an emissions target: its metric is a share of electricity, so absolute-or-intensity and gross-or-net are both inapplicable. This is the case the UC-7 themes file spells out, and the taxonomy has to encode it so a comparison pass does not treat it as an emissions reduction.",
+      "seeds": ["^of renewable electricity.*$", "^renewable electricity( target)?$"],
+      "evidence": { "reports": 1, "examples": ["% of renewable electricity – Australia (as at 31 December 2025)"] }
+    },
+    {
+      "key": "target_investment_amount",
+      "label": "Climate-related investment target",
+      "theme": "MT.targets",
+      "s2": ["33", "34", "29(e)"],
+      "value_kind": "monetary",
+      "role": "target",
+      "basis_fields": [],
+      "seeds": ["^us\\$?\\d+ billion investment in new energy.*$", "^investment target.*$"],
+      "evidence": { "reports": 1, "examples": ["US$5 billion investment in new energy products and lowercarbon services by 2030"] }
+    },
+    {
+      "key": "target_abatement_capacity",
+      "label": "Abatement capacity target",
+      "theme": "MT.targets",
+      "s2": ["33", "34"],
+      "value_kind": "abatement_capacity",
+      "role": "target",
+      "basis_fields": [],
+      "_note": "Printed in Mtpa CO2-e. A capacity is a rate, not a stock, so it must not be scaled into the same column as an emissions mass even though both are quoted in CO2-e -- the distinction value_kind exists to protect.",
+      "seeds": ["^take fid on new energy.*abatement capacity.*$", "^.*abatement capacity of \\d+.*$"],
+      "evidence": { "reports": 1, "examples": ["Take FID on new energy products and lower-carbon services by 2030,with total abatement capacity of 5 Mtpa CO2-e"] }
+    },
+    {
+      "key": "target_performance",
+      "label": "Performance against a stated target",
+      "theme": "MT.target_performance",
+      "s2": ["35"],
+      "value_kind": "unresolved",
+      "role": "performance",
+      "basis_fields": [],
+      "_note": "Takes its value_kind and units from the target it reports against, which is why it cannot declare one here. It must carry a pointer to that target's key; an unpaired performance figure is the inconsistency the review agent is meant to catch, not a fact to store.",
+      "seeds": ["^2025 performance$", "^performance against targets?$", "^\\$?[\\d.]+ billion cumulative$"],
+      "evidence": { "reports": 2, "examples": ["2025 Performance", "$2.6 billion cumulative", "Potential for 1.6 Mtpa CO2-e abatement capacity from Beaumont New Ammonia Project Phase 1"] }
+    },
+    {
+      "key": "carbon_credits_used",
+      "label": "Carbon credits used or retired",
+      "theme": "MT.carbon_credits",
+      "s2": ["36(e)(i)-(iv)", "B70-B71"],
+      "value_kind": "emissions_mass",
+      "role": "metric",
+      "basis_fields": [],
+      "_note": "Woodside's net measure is explicitly adjusted for carbon credits but the volume itself is not printed in any proposal in the pilot corpus. The gap between net_emissions and its gross counterpart implies it; an implied figure is not a reported one and must not be stored as though it were.",
+      "seeds": ["^carbon credits (used|retired|surrendered)$", "^offsets (used|retired)$"],
+      "evidence": { "reports": 0, "examples": [] }
+    }
+  ],
+
+  "blocked_on_block_kind": {
+    "_comment": "Seven of the thirteen evidence_role: table proposals in the pilot corpus are not grids and cannot feed a table reader that expects column headings and one row per line. evidence_role records what a passage is FOR, not how it is laid out, so it cannot be the routing signal on its own. A layout classifier -- the analogue of the segmentation pipeline's block_kinds -- has to sit between the proposals and the reader.",
+    "grid": ["TLX p2", "TLX p6", "TLX p9", "TPG p5", "TPG p18", "WDS p7"],
+    "not_grid": {
+      "chart_as_text": ["TLX p4"],
+      "infographic_panel": ["WDS p27", "WDS p28", "WDS p29", "WDS p30", "WDS p31", "WDS p32"]
+    },
+    "_note": "The infographic panels are where most of Woodside's headline metrics live -- a heading, a paragraph of explanation, and the figure on its own line. Those figures are extractable, but by a different reader from the grid one."
+  },
+
+  "unclaimed_by_any_seed": {
+    "_comment": "Printed row labels in the pilot corpus that no seed claims. This is the backlog, not a defect: the model pass is what types a row, and a label here that MANY entities print is the signal that a concept is missing from the list above. Regenerate with the refresh script.",
+    "as_at": "2026-12-16",
+    "grid_row_labels": 28,
+    "claimed": 15,
+    "count": 13,
+    "labels": [
+      { "label": "Metric", "where": ["TLX 301", "TLX 457"], "why": "column-header row, not a data row" },
+      { "label": "CATEGORY", "where": ["TPG 216"], "why": "column-header row, not a data row" },
+      { "label": "Year", "where": ["WDS 27"], "why": "column-header row; this table is a year series, so the row key is the period, not a concept" },
+      { "label": "emission factor source names", "where": ["TLX 355-363"], "count": 9,
+        "why": "an open set of publishers (EPA, IEA, NGA, DBEIS, CARB, TCR and others). No seed can enumerate it and none should try: the concept is emission_factor_source and it applies to the table, not to its rows." }
+    ],
+    "_note": "Every row carrying a figure is claimed. What remains is four header rows and one open set. Read this as a statement about the SEEDS and not about the concepts: a fourth report will certainly print a label no seed matches, because printed wording is open-ended, and that is a seed to add. It cannot add a required concept. The concepts are a reading of what AASB S2 requires -- see each one's s2 refs -- so the list is closed by the standard rather than discovered from the corpus, and its completeness is checked against the standard text, not against how many reports have been seen. MT.other_metrics is the exception and is marked open."
+  },
+
+  "known_transcription_defects": {
+    "_comment": "Defects in the page transcriptions that bite the quantitative half specifically and do not matter to the narrative half, where the anchor text verifies regardless. A value reader must survive these or refuse the figure; it must not guess.",
+    "split_decimals": {
+      "examples": ["45. 6 kg CO2-e/boe", "0. 11%", "71. 7 g CO2-e/MJ", "33. 3 kg CO2-e/boe"],
+      "where": "WDS 973-1005",
+      "_note": "A space after the decimal point. Numerically recoverable, but a reader that strips whitespace turns 45. 6 into 456."
+    },
+    "substituted_characters": {
+      "examples": ["和 for and", "的 for 's"],
+      "where": "WDS 30-33",
+      "_note": "In the notes column, which is prose. No figure is affected in this corpus, but the same transcription pass produced the figures."
+    },
+    "latex_wrapped_units": {
+      "examples": ["kt $\\mathrm{C O_{2}-e}$", "$\\mathrm{S m^{3}}$"],
+      "_note": "Units arrive as LaTeX with spaces inside the macro, so unit matching has to normalise the macro, not the printed string."
+    }
+  }
+}

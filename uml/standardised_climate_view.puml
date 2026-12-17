@@ -1,0 +1,220 @@
+    @startuml
+title How a "standardised" view of a climate disclosure gets made
+
+skinparam maxMessageSize 220
+skinparam noteFontSize 12
+
+actor Analyst
+
+box "Jamie's pipeline — already built and working" #E8F0FB
+  participant "prepare\nnumber every line,\nfreeze the file" as Prep
+  participant "split\ncut the climate statement\nout of the report" as Split
+  participant "climate stage\nthe empty hook\nwaiting for us" as Hook
+  participant "pass2c\nread the figures out\nof one grid table" as P2c
+  participant "resolve_scale\nwork out what a figure\nmust be multiplied by" as Scale
+  participant "database + views\nthe comparable tables" as DB
+end box
+
+box "This project — what we build" #FFF6E0
+  participant "theme tagging\nthe skills: 27 themes,\n11 of them metrics" as Tag
+  participant "verify_lines\ndoes the quoted line\nreally say that?" as Verify
+  participant "layout sorter\nNEW — grid, panel\nor chart?" as Layout
+  participant "panel reader\nNEW — for Woodside-style\nposter panels" as Panel
+  participant "concept assignment\nNEW — which row of the\nstandard statement is this?" as Concept
+end box
+
+note over Analyst, DB
+<b>The idea in one line.</b>
+AASB S2 already says what a climate disclosure must contain.
+That list of requirements <i>is</i> the standardised statement.
+Each company's report either fills a row of it, in whatever
+bespoke shape they printed, or leaves that row empty.
+Nothing is invented: a row is either <b>reconstructed</b>
+from the page, or <b>missing</b>.
+end note
+
+== Jamie's pipeline runs first, unchanged ==
+
+Analyst -> Prep: run the pipeline on a report
+Prep -> Prep: number every line,\nhash it, freeze it
+Prep -> Split: the frozen, numbered report
+Split -> Hook: the climate statement: its line\nnumbers, status "present"
+
+note right of Hook
+<b>Why the join is free.</b>
+The cut-out section keeps the ORIGINAL line numbers
+from the whole report. So a line reference we return
+against the section still checks out against the full
+source. Both sides already point at text the same way,
+by line number into a frozen, hashed file. Nothing has
+to be translated.
+end note
+
+== Our processor is called: one function in his empty list ==
+
+Hook -> Tag: process this statement\n(source, statement, lines, out_dir)
+
+== Step 1: find the passages, theme by theme ==
+
+Tag -> Tag: tag each passage with\nthe themes it covers
+Tag -> Verify: every quoted passage,\nwith the lines it claims
+Verify --> Tag: verified, or not
+Tag -> Tag: not verified? ask once more,\nthen discard it
+
+note right of Verify
+<b>Text fails closed.</b>
+A line reference that does not match is thrown away,
+never guessed at. A wrong reference then shows up as
+missing text, which is obvious, instead of the
+right-looking text of the wrong passage, which is not.
+This is Jamie's rule and ours already.
+end note
+
+Tag -> Tag: produce <b>two results, not one</b>
+
+note over Tag, Concept
+<b>(a) Filled rows</b> — a passage, its line range, its themes.
+<b>(b) Missing rows</b> — one record per theme, saying the
+requirement was not located here, and why.
+
+(b) is the half a standard setter actually asks for, because
+it names what is absent. The 16 narrative themes stop here:
+prose has no figures, and indexing it against the standard
+is all the standardising it can get.
+end note
+
+Tag -> DB: the 16 narrative themes end here:\nwhat was found, and what was not located
+
+== Step 2: the 11 metrics themes only — turn figures into values ==
+
+Tag -> Layout: each passage tagged as a table
+Layout -> Layout: sort by shape
+
+note right of Layout
+<b>Why this step is needed.</b>
+Of the 13 table passages in the three pilot reports, only
+6 are real grids. One is a pie chart transcribed as loose
+percentages, and 6 are Woodside poster panels: a heading,
+a paragraph, a figure on its own line. Our tag says what a
+passage is FOR, not how it is laid out, so something has to
+look at the shape before choosing a reader.
+end note
+
+alt one table, one of three shapes: it is a grid — 6 of 13
+  Layout -> P2c: these lines are a grid
+  P2c --> Concept: a row per line, each figure as\nprinted, with the line it sits on
+  note left of P2c
+  <b>Jamie's code, reused as it stands.</b>
+  It is already told never to compute, correct or
+  complete a figure, and every figure it returns is
+  checked character by character against the page.
+  A figure that is not there is kept and flagged,
+  not dropped: <b>figures fail open</b>, because
+  hiding a disputed number hides the disagreement.
+  The new panel reader has to obey the same rule.
+  end note
+
+else it is a poster panel — 6 of 13
+  Layout -> Panel: these lines are a panel
+  Panel --> Concept: label and figure pairs
+  note right of Panel
+  The transcription detaches labels from their figures
+  here. Read naively, Woodside's whole Scope 1 total
+  lands on Scope 2. The arithmetic check below is what
+  catches that, which is why the panels are not safe to
+  read without it.
+  end note
+
+else it is a chart — 1 of 13
+  Layout -> DB: unreadable, not guessed at
+  note right of Layout
+  This is why an empty cell has to say <i>which</i> kind
+  of empty it is. "Not disclosed" and "we could not read
+  it" are different findings, and only one of them is
+  about the company.
+  end note
+end
+
+== Step 3: say which row of the standard statement each figure is ==
+
+Concept -> Concept: pick a concept from\ntaxonomy/climate_metrics.json
+
+note right of Concept
+<b>Copied from Jamie's concept pass</b>, which solves exactly
+this problem for financials. Every company captions the same
+thing differently, so nothing joins on the printed words.
+Three rules taken straight from his:
+
+* the list is <b>closed</b> — the model cannot invent a row;
+* only the concepts for <b>this theme</b> are offered, so a
+targets concept is not merely discouraged on an emissions
+table, it is not in the vocabulary;
+* <b>"unclassified" is a real answer</b> — a gap goes on a
+worklist, a wrong guess silently joins two unlike things.
+
+The one addition: the <b>basis</b> is read off the row label
+here — Scope 2 location-based or market-based, gross or net,
+equity or operational control. A balance sheet prints that
+sort of thing as a section heading his pass 1 already caught.
+A climate report prints it only inside the row label, so it
+is ours to capture.
+end note
+
+Concept -> Scale: the figure, its column heading, the\ntable's units, the document's declaration
+Scale --> Concept: the multiplier, and any\ndisagreement between those three
+
+note left of Scale
+<b>Units are a solved problem. Inherit it, do not rebuild it.</b>
+Most specific wins: column heading, then the table's own
+units, then the document-level declaration. A less specific
+source that disagrees is recorded, not discarded. We add only
+the mass multipliers (g, kg, t, kt, Mt of CO2-e) so everything
+lands in tonnes. TPG prints Scope 1 as a bare "9.1" with no
+unit in the table at all, so this is live, not hypothetical.
+end note
+
+Concept -> Concept: check the arithmetic:\nScope 1 + Scope 2 = Scope 1 and 2
+
+note right of Concept
+The climate statement can check itself, like a balance sheet.
+Telix: 3,750.32 plus 3,405.14 gives 7,155.46, exact.
+TPG: 9.1 plus 126.9 gives 136.0, exact.
+Woodside looked contradictory, 6,616 in the year table against
+6,602 in a panel, and is not: the panels split Scope 1 (6,602)
+and Scope 2 (14), and 6,602 plus 14 gives 6,616.
+end note
+
+== Step 4: the standardised view ==
+
+Concept -> DB: filled rows and missing rows,\nboth keyed on the line range
+DB -> DB: build the views
+
+DB --> Analyst: one row per requirement, per company, per\nperiod: either a figure in tonnes with its basis\nand its source line, or "missing", with a reason
+
+note over Analyst, Hook
+<b>What makes it comparable, and what makes it honest.</b>
+Comparable: the same row list for every company, figures in
+the same units, the basis carried alongside so a location-based
+Scope 2 is never silently compared with a market-based one.
+Honest: every figure still points at the line it was printed
+on, and an empty cell says whether the company did not disclose
+it or we could not read it.
+end note
+
+legend bottom
+<b>What is reused and what is new.</b>
+
+<b>Reused unchanged:</b> numbering and freezing, cutting the climate statement out,
+the grid table reader, the unit resolution, the database and views.
+
+<b>Already built here:</b> the theme tagging, the line verification, the taxonomy.
+
+<b>New:</b> the layout sorter, the panel reader, the concept assignment pass,
+and the one function that plugs into his empty hook.
+
+<b>Still missing:</b> an agent for 4 of the 11 metrics themes (vulnerability,
+capital deployment, internal carbon price, climate-linked pay), which is why
+Telix's assets table currently lands under "other metrics".
+endlegend
+
+@enduml

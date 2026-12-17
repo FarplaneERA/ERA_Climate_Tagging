@@ -300,13 +300,74 @@ version of any of it.
 
 **One problem has no financial analogue.** Scope 2 is reported twice over, location-based and
 market-based, and Scope 3 is fifteen categories of which any subset may be reported on differing
-boundaries. The basis therefore has to sit inside the concept key rather than beside it — the same
-argument his concept note makes for carrying current and non-current in the key, because one
-balance sheet prints `Derivative financial instruments` four times under four headings.
+boundaries. The basis therefore has to be captured and carried beside the concept, and it has to be
+part of the composite join key a comparison groups on — concept plus basis plus period.
+
+This paragraph previously said the basis belongs *inside* the concept key, citing his handling of
+current and non-current as the precedent. That was wrong, and wrong about him. His `CLAUDE.md` has
+one paragraph saying current and non-current are carried in the concept key; his README, his
+`concepts.json` comment and the shipped taxonomy all say the opposite, and the taxonomy settles it —
+there is one `derivative_financial_instruments` concept with a null group, not four. His rule is
+that the model is shown the section heading and asked only what kind of thing the line is, because
+re-deriving verified structure as a judgement is a downgrade. The genuine difference for climate is
+not that the basis belongs in the key; it is that **nothing upstream supplies it.** A balance sheet
+prints current and non-current as a section heading that pass 1 has already captured. A climate
+report prints the basis inside the row label and nowhere else, so capturing it is work the table
+reader has to do.
 
 **Next step:** a closed climate-metric taxonomy, the analogue of his `concepts.json`, drafted from
 the eleven `MT.*` themes and the tables in the three pilot reports, with the table proposals routed
 through pass 2c. The `PROCESSORS` function is step one of two, not the whole integration.
+
+### Climate metric taxonomy — drafted 2026-12-16
+
+Drafted at `taxonomy/climate_metrics.json`: 25 concepts across all eleven `MT.*` themes, mirroring
+`concepts.json`'s shape (`key`/`label`/`group`/`role`/`seeds`/`evidence`) with `value_kind`,
+`units` and `basis_fields` added. Seeds run over the same `normalise_label` his pipeline uses, so
+a seed written here is checkable against his corpus without translation. Against the pilot corpus
+they claim 15 of 28 grid row labels; the 13 unclaimed are four column headers and the nine
+emission-factor publishers, an open set no seed should enumerate. Every row carrying a figure is
+claimed.
+
+**The concepts are closed by the standard; only the seeds are open.** An earlier version of this
+paragraph said three reports is weak evidence and to expect misses on the fourth. That is true of
+the seeds — printed wording is open-ended and a fourth report will certainly print a label no seed
+matches — and false of the concepts. Each one carries the AASB S2 paragraphs that require it, so
+the list is checked against the standard text rather than against the corpus, and a new report
+cannot introduce a required row: it can only fill one or leave it missing. The exception is
+`MT.other_metrics`, where D49/D50/D53 require entity-specific metrics without saying what they are;
+those four concepts are marked `closure: open` and the corpus does drive them.
+
+Three things the draft settled or found:
+
+- **The basis is captured beside the concept, not folded into it** — `basis_fields` in the file,
+  after the correction recorded above. `scope`, `scope2_basis`, `scope3_category`, `gross_net` and
+  `consolidation` are read off the row label during extraction and travel with the value; they are
+  part of the composite join key a comparison groups on, which is not the same as being part of the
+  concept's identity. TPG's table is why they cannot be dropped: it prints location-based Scope 2,
+  market-based Scope 2 and a market-based Scope 1+2 as three rows, two of which normalise to the
+  same label. `consolidation` carries two distinct facts — the GHG Protocol approach (Woodside
+  equity, Telix operational control) and S2 29(a)(iv)'s consolidated-group vs other-investee split.
+- **`evidence_role: table` cannot route to pass 2c.** Only six of the thirteen table proposals are
+  pipe-grid tables. One is a pie chart transcribed as detached percentages (TLX 310-328) and six
+  are Woodside infographic panels — heading, explanatory paragraph, figure on its own line
+  (WDS 955-1021). `evidence_role` records what a passage is *for*, not how it is laid out, so a
+  layout classifier — the analogue of Jamie's `block_kinds` — has to sit between the proposals and
+  the reader. This contradicts "his table reader is reusable as it stands" above: it is reusable,
+  but for six proposals, not thirteen, and most of Woodside's headline metrics are in the other
+  seven.
+- **A concept can attach to a table rather than a row.** His concepts key off row labels, which
+  works because a balance-sheet row label is a closed set. A methodology table's rows are source
+  names, so `emission_factor_source` and `consolidation_approach` carry `applies_to: "table"`.
+  Both have `value_kind: "none"` — real tables that yield no comparable figure and must not be
+  routed anywhere expecting one.
+
+Also recorded there, because it bites the quantitative half and not the narrative one: the
+transcriptions split decimals across a space (`45. 6`, `0. 11%`, `71. 7` in WDS 973-1005), wrap
+units in LaTeX with spaces inside the macro, and in WDS 30-33 substitute Chinese characters for
+English words. A reader that strips whitespace turns `45. 6` into `456`. No figure is wrong in the
+narrative anchors because the anchor text verifies either way — which is exactly why this did not
+show up until figures became the unit.
 
 Note the tension already recorded under "Related work from Jamie Cattell": his climate segmentation
 pipeline fails OPEN on an unverified anchor, where his financials pipeline and this project both
