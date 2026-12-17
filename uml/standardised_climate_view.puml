@@ -70,25 +70,35 @@ right-looking text of the wrong passage, which is not.
 This is Jamie's rule and ours already.
 end note
 
-Tag -> Tag: produce <b>two results, not one</b>
+Tag -> Tag: record an outcome for <b>every</b> requirement,\nnot only the ones it found
 
 note over Tag, Concept
-<b>(a) Filled rows</b> — a passage, its line range, its themes.
-<b>(b) Missing rows</b> — one record per theme, saying the
-requirement was not located here, and why.
+Every requirement ends in exactly one of three outcomes, and
+these three names are used for the rest of the diagram:
 
-(b) is the half a standard setter actually asks for, because
-it names what is absent. The 16 narrative themes stop here:
-prose has no figures, and indexing it against the standard
-is all the standardising it can get.
+<b>located</b> — a passage, its line range, its themes.
+<b>not_located</b> — the requirement was not found here, and why.
+<b>not_readable</b> — the passage is there, but its shape defeats
+the reader. Only Step 2 can produce this one.
+
+not_located is the half a standard setter actually asks for,
+because it names what is absent. It is a finding about the
+company. not_readable is a finding about us, and the two must
+never be allowed to look alike.
+
+The 16 narrative themes stop here: prose has no figures, and
+indexing it against the standard is all the standardising
+it can get.
 end note
 
-Tag -> DB: the 16 narrative themes end here:\nwhat was found, and what was not located
+Tag -> DB: the 16 narrative themes end here:\nlocated and not_located records
 
 == Step 2: the 11 metrics themes only — turn figures into values ==
 
-Tag -> Layout: each passage tagged as a table
-Layout -> Layout: sort by shape
+Tag -> Layout: every passage tagged as a table\n(13 across the three pilot reports)
+
+loop once for each of those tables
+Layout -> Layout: what shape is this one?
 
 note right of Layout
 <b>Why this step is needed.</b>
@@ -100,7 +110,7 @@ passage is FOR, not how it is laid out, so something has to
 look at the shape before choosing a reader.
 end note
 
-alt one table, one of three shapes: it is a grid — 6 of 13
+  alt it is a grid — 6 of the 13
   Layout -> P2c: these lines are a grid
   P2c --> Concept: a row per line, each figure as\nprinted, with the line it sits on
   note left of P2c
@@ -114,7 +124,7 @@ alt one table, one of three shapes: it is a grid — 6 of 13
   The new panel reader has to obey the same rule.
   end note
 
-else it is a poster panel — 6 of 13
+  else it is a poster panel — 6 of the 13
   Layout -> Panel: these lines are a panel
   Panel --> Concept: label and figure pairs
   note right of Panel
@@ -125,14 +135,15 @@ else it is a poster panel — 6 of 13
   read without it.
   end note
 
-else it is a chart — 1 of 13
-  Layout -> DB: unreadable, not guessed at
+  else it is a chart — 1 of the 13
+  Layout -> DB: not_readable, not guessed at
   note right of Layout
-  This is why an empty cell has to say <i>which</i> kind
-  of empty it is. "Not disclosed" and "we could not read
-  it" are different findings, and only one of them is
-  about the company.
+  A chart is not a table. Reading it would mean inferring
+  figures from a picture, so it is recorded not_readable
+  and left alone. This is the outcome that must never be
+  mistaken for not_located.
   end note
+  end
 end
 
 == Step 3: say which row of the standard statement each figure is ==
@@ -173,7 +184,7 @@ lands in tonnes. TPG prints Scope 1 as a bare "9.1" with no
 unit in the table at all, so this is live, not hypothetical.
 end note
 
-Concept -> Concept: check the arithmetic:\nScope 1 + Scope 2 = Scope 1 and 2
+Concept -> Concept: once every table in the report is read:\nScope 1 + Scope 2 = Scope 1 and 2?
 
 note right of Concept
 The climate statement can check itself, like a balance sheet.
@@ -186,19 +197,22 @@ end note
 
 == Step 4: the standardised view ==
 
-Concept -> DB: filled rows and missing rows,\nboth keyed on the line range
+Concept -> DB: located, not_located and not_readable,\nall three keyed on the line range
 DB -> DB: build the views
 
-DB --> Analyst: one row per requirement, per company, per\nperiod: either a figure in tonnes with its basis\nand its source line, or "missing", with a reason
+DB --> Analyst: one row per requirement, per company, per period:\na figure in tonnes with its basis and its source line,\nor an empty cell naming which outcome left it empty
 
 note over Analyst, Hook
 <b>What makes it comparable, and what makes it honest.</b>
 Comparable: the same row list for every company, figures in
 the same units, the basis carried alongside so a location-based
 Scope 2 is never silently compared with a market-based one.
-Honest: every figure still points at the line it was printed
-on, and an empty cell says whether the company did not disclose
-it or we could not read it.
+Honest: every figure still points at the line it was printed on,
+and no cell is merely blank. not_located says the company did not
+disclose it; not_readable says we could not read what they printed.
+Collapsing those two into one blank is the one failure that would
+make the whole view untrustworthy, because it would quietly turn
+our limitation into their omission.
 end note
 
 legend bottom
